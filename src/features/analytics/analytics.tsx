@@ -5,12 +5,15 @@ const SRC = process.env.NEXT_PUBLIC_UMAMI_SRC;
 const WEBSITE_ID = process.env.NEXT_PUBLIC_UMAMI_WEBSITE_ID;
 const DOMAINS = process.env.NEXT_PUBLIC_UMAMI_DOMAINS;
 
+// Pages jamais mesurées. L'inscription l'est, réduite à son chemin, pour suivre son entonnoir.
+const UNTRACKED = PRIVATE_PATHS.filter((path) => path !== "/inscription");
+
 /**
  * FE-A06 — mesure d'audience par Umami, auto-hébergé à côté du back-end.
  *
  * Umami ne dépose aucun cookie et ne garde aucun identifiant persistant : pas de bandeau
- * bloquant. Il ne mesure que les pages publiques. Les espaces privés et l'autorisation OIDC ne
- * sont jamais envoyés. Les paramètres d'URL non plus : ils portent des jetons d'invitation ou
+ * bloquant. Les espaces membre et agent, la connexion et l'autorisation OIDC ne sont jamais
+ * mesurés ; l'inscription l'est, sans paramètres. Les paramètres d'URL non plus : ils portent des jetons d'invitation ou
  * des codes d'autorisation.
  *
  * Sans configuration (développement, préproduction), rien n'est chargé.
@@ -18,16 +21,33 @@ const DOMAINS = process.env.NEXT_PUBLIC_UMAMI_DOMAINS;
 export function Analytics() {
   if (!SRC || !WEBSITE_ID) return null;
 
-  // Filtre exécuté par Umami avant chaque envoi : null annule l'envoi.
-  const beforeSend = `window.__dcBeforeSend = function (type, payload) {
-  var path = (payload && payload.url) || location.pathname;
-  path = path.replace(/^\\/en(?=\\/|$)/, "") || "/";
-  var blocked = ${JSON.stringify(PRIVATE_PATHS)};
-  for (var i = 0; i < blocked.length; i++) {
-    if (path === blocked[i] || path.indexOf(blocked[i] + "/") === 0) return null;
+  // Filtre exécuté par Umami avant chaque envoi : null annule l'envoi. L'URL est relue par le
+  // parseur du navigateur (pas de comparaison de chaînes brutes) ; en cas de doute, rien ne part.
+  const beforeSend = `(function () {
+  var blocked = ${JSON.stringify(UNTRACKED)};
+  function clean(raw) {
+    if (!raw) return { path: "", private: false };
+    var u = new URL(raw, location.origin);
+    var path = u.pathname.replace(/^\\/en(?=\\/|$)/, "").replace(/\\/+$/, "") || "/";
+    var priv = blocked.some(function (b) { return path === b || path.indexOf(b + "/") === 0; });
+    return { path: u.origin === location.origin ? u.pathname : u.origin + u.pathname, private: priv && u.origin === location.origin };
   }
-  return payload;
-};`;
+  window.__dcBeforeSend = function (type, payload) {
+    try {
+      var page = clean(payload.url || location.href);
+      if (page.private) return null;
+      payload.url = page.path;
+      if (payload.referrer) {
+        var ref = clean(payload.referrer);
+        if (ref.private) delete payload.referrer;
+        else payload.referrer = ref.path;
+      }
+      return payload;
+    } catch (e) {
+      return null;
+    }
+  };
+})();`;
 
   return (
     <>
