@@ -3,6 +3,7 @@ import type { CSSProperties } from "react";
 import { ButtonLink } from "@/components/ui/button";
 import { Link } from "@/i18n/navigation";
 import { GlobeStage } from "./globe/globe-stage";
+import { signupStartAttributes } from "@/features/analytics/track";
 
 const delay = (ms: number) => ({ "--delay": `${ms}ms` }) as CSSProperties;
 
@@ -45,7 +46,9 @@ export async function Hero() {
           {t("lead")}
         </p>
         <div className="mt-10 flex settle flex-wrap gap-3" style={delay(760)}>
-          <ButtonLink href="/inscription">{t("primary")}</ButtonLink>
+          <ButtonLink href="/inscription" {...signupStartAttributes("hero")}>
+            {t("primary")}
+          </ButtonLink>
           <ButtonLink href="/ecosysteme" variant="quiet">
             {t("secondary")}
           </ButtonLink>

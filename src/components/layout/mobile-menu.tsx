@@ -6,6 +6,7 @@ import { usePathname } from "@/i18n/navigation";
 import { ButtonLink } from "@/components/ui/button";
 import { LanguageSwitcher } from "./language-switcher";
 import { NavLinks } from "./nav-links";
+import { signupStartAttributes } from "@/features/analytics/track";
 
 export function MobileMenu() {
   const t = useTranslations("Nav");
@@ -69,7 +70,7 @@ export function MobileMenu() {
           <ButtonLink href="/connexion" variant="quiet">
             {t("login")}
           </ButtonLink>
-          <ButtonLink href="/inscription" variant="gold">
+          <ButtonLink href="/inscription" variant="gold" {...signupStartAttributes("menu")}>
             {t("register")}
           </ButtonLink>
           <div className="pt-2 text-center">

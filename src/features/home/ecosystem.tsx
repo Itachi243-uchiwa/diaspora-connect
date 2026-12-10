@@ -5,6 +5,7 @@ import { useId, useState, type FormEvent, type ReactNode } from "react";
 import { Button } from "@/components/ui/button";
 import { Dialog } from "@/components/ui/dialog";
 import { Field } from "@/components/ui/field";
+import { EVENTS, track } from "@/features/analytics/track";
 
 /**
  * FE-B03 / FE-B04 — les onze services de l'écosystème, tous « à venir ».
@@ -162,7 +163,10 @@ export function Ecosystem() {
             <li key={key} className="bg-canvas">
               <button
                 type="button"
-                onClick={() => setOpen(key)}
+                onClick={() => {
+                  setOpen(key);
+                  track(EVENTS.moduleOpen, { module: key });
+                }}
                 aria-haspopup="dialog"
                 className="group flex h-full min-h-56 w-full flex-col justify-between gap-10 p-7 text-left transition-colors duration-500 hover:bg-raised"
               >

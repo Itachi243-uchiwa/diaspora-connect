@@ -7,6 +7,7 @@ import { useEffect, useRef, useState } from "react";
 import { BrandMark } from "@/components/layout/brand-mark";
 import { ButtonLink } from "@/components/ui/button";
 import { cn } from "@/lib/cn";
+import { signupStartAttributes } from "@/features/analytics/track";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -154,7 +155,7 @@ export function DiasporaIdSection() {
               );
             })}
           </ol>
-          <ButtonLink href="/inscription" className="mt-12">
+          <ButtonLink href="/inscription" className="mt-12" {...signupStartAttributes("diaspora-id")}>
             {t("cta")}
           </ButtonLink>
         </div>

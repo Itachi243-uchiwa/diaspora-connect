@@ -1,6 +1,7 @@
 import { getTranslations } from "next-intl/server";
 import { BrandMark } from "@/components/layout/brand-mark";
 import { ButtonLink } from "@/components/ui/button";
+import { signupStartAttributes } from "@/features/analytics/track";
 
 export async function Closing() {
   const t = await getTranslations("Home.closing");
@@ -16,7 +17,9 @@ export async function Closing() {
           </h2>
         </div>
         <div className="flex flex-wrap gap-3">
-          <ButtonLink href="/inscription">{t("cta")}</ButtonLink>
+          <ButtonLink href="/inscription" {...signupStartAttributes("closing")}>
+            {t("cta")}
+          </ButtonLink>
           <ButtonLink href="/contact" variant="quiet">
             {t("secondary")}
           </ButtonLink>

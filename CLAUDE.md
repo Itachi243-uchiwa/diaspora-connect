@@ -18,7 +18,7 @@ emblème). `BrandMark` reprend les tracés de `diaspora-embleme.svg`. Or du logo
 (`lib/seo` : `pageMetadata` pour chaque page, sitemap, robots, JSON-LD, `/og/<langue>.png`), **A07**
 (manifeste, `public/sw.js`, invitation à installer) et **A08** livrés.
 
-**FE-A06** (mesure d'audience) attend le choix de l'outil par le client.
+**FE-A06** (mesure d'audience) livré : Umami auto-hébergé (pile du back-end, `stats.<domaine>`), sans cookie. Script chargé seulement si `NEXT_PUBLIC_UMAMI_*` est défini ; pages privées et paramètres d'URL jamais envoyés. Événements : `src/features/analytics/track.ts` — le parcours d'inscription (FE-C) doit appeler `track(EVENTS.signupComplete)`.
 
 ## Règles
 

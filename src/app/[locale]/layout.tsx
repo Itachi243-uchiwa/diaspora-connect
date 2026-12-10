@@ -6,6 +6,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Footer } from "@/components/layout/footer";
 import { Header } from "@/components/layout/header";
 import { OrganizationJsonLd } from "@/components/seo/organization-json-ld";
+import { Analytics } from "@/features/analytics/analytics";
 import { ThemeProvider } from "@/components/theme/theme-provider";
 import { RevealObserver } from "@/features/motion/reveal-observer";
 import { SmoothScroll } from "@/features/motion/smooth-scroll";
@@ -76,6 +77,7 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
             <InstallPrompt />
             <SmoothScroll />
             <RevealObserver />
+            <Analytics />
           </NextIntlClientProvider>
         </ThemeProvider>
         <ServiceWorkerRegistrar />
