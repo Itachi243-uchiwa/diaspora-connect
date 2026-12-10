@@ -6,7 +6,7 @@ type Variant = "gold" | "ghost" | "ink" | "outline";
 type Size = "md" | "sm";
 
 const base =
-  "inline-flex items-center justify-center gap-2 rounded-pill border border-transparent font-display font-semibold uppercase tracking-button transition duration-200 disabled:pointer-events-none disabled:opacity-50";
+  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-pill border border-transparent font-display font-semibold uppercase tracking-button transition duration-200 disabled:pointer-events-none disabled:opacity-50";
 
 const variants: Record<Variant, string> = {
   gold: "bg-gold text-navy-900 hover:-translate-y-0.5 hover:bg-gold-soft",
