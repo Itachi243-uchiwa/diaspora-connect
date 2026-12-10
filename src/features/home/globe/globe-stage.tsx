@@ -1,6 +1,7 @@
 "use client";
 
 import dynamic from "next/dynamic";
+import Image from "next/image";
 import { useTheme } from "next-themes";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import type { GlobePalette } from "./globe-scene";
@@ -36,7 +37,7 @@ function supportsWebGL() {
  *
  * Mouvement réduit : globe immobile, fils déjà tendus. Hors écran : animation suspendue.
  */
-export function GlobeStage() {
+export function GlobeStage({ focus = null }: { focus?: number | null }) {
   const { resolvedTheme } = useTheme();
   const host = useRef<HTMLDivElement>(null);
   const [ready, setReady] = useState(false);
@@ -61,11 +62,26 @@ export function GlobeStage() {
     return () => observer.disconnect();
   }, []);
 
-  const palette = PALETTES[resolvedTheme === "light" ? "light" : "dark"];
+  const theme = resolvedTheme === "light" ? "light" : "dark";
+  const palette = PALETTES[theme];
 
+  // Image fixe du globe : affichée avant le chargement de la 3D, et à demeure si WebGL manque
+  // (vieux Android, économie d'énergie). La moitié du hero n'est jamais vide.
   return (
     <div ref={host} className="absolute inset-0">
-      {ready ? <GlobeScene palette={palette} animate={!reducedMotion && visible} /> : null}
+      {/* Le thème est choisi par CSS, sans attendre JavaScript : pas d'éclair de mauvais thème. */}
+      {(["light", "dark"] as const).map((variant) => (
+        <Image
+          key={variant}
+          src={`/images/globe-${variant}.webp`}
+          alt=""
+          fill
+          loading="eager"
+          sizes="(min-width: 1024px) 53vw, 100vw"
+          className={`object-contain transition-opacity duration-1000 ${variant === "light" ? "dark:hidden" : "hidden dark:block"} ${ready ? "opacity-0" : "opacity-100"}`}
+        />
+      ))}
+      {ready ? <GlobeScene palette={palette} animate={!reducedMotion && visible} focus={focus} /> : null}
     </div>
   );
 }

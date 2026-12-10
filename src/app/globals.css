@@ -21,6 +21,8 @@
   --color-navy-300: #8fa0c4;
   --color-navy-200: #b9c6e2;
 
+  /* Latérite : la terre rouge du pays. Réservée aux moments humains (solidarité, voix). */
+  --color-laterite: #a8432a;
   --color-gold: #c4822b;
   --color-gold-soft: #e2b877;
   --color-gold-deep: #94601a;
@@ -53,7 +55,9 @@
   --color-line: var(--line);
   --color-accent: var(--accent);
   --font-sans: var(--font-jakarta), system-ui, sans-serif;
-  --font-display: var(--font-montserrat), system-ui, sans-serif;
+  --font-display: var(--font-fraunces), Georgia, serif;
+  /* Montserrat reste la voix du logo : marque, carte Diaspora ID. */
+  --font-brand: var(--font-montserrat), system-ui, sans-serif;
 }
 
 :root {
@@ -91,7 +95,8 @@
   h1,
   h2,
   h3 {
-    @apply font-display font-light tracking-[-0.02em] text-balance;
+    @apply font-display font-normal tracking-[-0.015em] text-balance;
+    font-variation-settings: "SOFT" 50;
   }
 
   p {
@@ -178,4 +183,11 @@
     clip-path: inset(14% 10% 14% 10% round 28px);
     transform: scale(1.03);
   }
+}
+
+/* Trame inspirée des velours du Kasaï (Kuba) : losanges et chevrons entrelacés, en or, à peine
+   visible. Pour les fonds sombres et la carte Diaspora ID, jamais sous du texte courant clair. */
+@utility bg-kuba {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 48 48' fill='none' stroke='%23c4822b' stroke-width='1.2'%3E%3Cpath d='M0 24 12 12l12 12 12-12 12 12M0 24l12 12 12-12 12 12 12-12'/%3E%3Cpath d='M12 12 24 0l12 12M12 36l12 12 12-12'/%3E%3Cpath d='M20 24h8M24 20v8'/%3E%3C/svg%3E");
+  background-size: 48px 48px;
 }

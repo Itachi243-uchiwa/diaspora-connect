@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Montserrat, Plus_Jakarta_Sans } from "next/font/google";
+import { Fraunces, Montserrat, Plus_Jakarta_Sans } from "next/font/google";
 import { notFound } from "next/navigation";
 import { hasLocale, NextIntlClientProvider } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
@@ -20,8 +20,16 @@ import "../globals.css";
 
 const montserrat = Montserrat({
   subsets: ["latin"],
-  weight: ["200", "300", "400", "500"],
+  weight: ["300", "400"],
   variable: "--font-montserrat",
+  display: "swap",
+});
+
+// Titres : un caractère à empattements, chaleureux et lisible dès la graisse normale.
+const fraunces = Fraunces({
+  subsets: ["latin"],
+  axes: ["opsz", "SOFT"],
+  variable: "--font-fraunces",
   display: "swap",
 });
 
@@ -59,7 +67,11 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
   const t = await getTranslations("Nav");
 
   return (
-    <html lang={locale} className={`${montserrat.variable} ${jakarta.variable}`} suppressHydrationWarning>
+    <html
+      lang={locale}
+      className={`${montserrat.variable} ${fraunces.variable} ${jakarta.variable}`}
+      suppressHydrationWarning
+    >
       <body className="flex min-h-dvh flex-col">
         <ThemeProvider>
           <NextIntlClientProvider>

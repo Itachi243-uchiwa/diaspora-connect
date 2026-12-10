@@ -23,7 +23,8 @@
     "closeMenu": "Fermer le menu",
     "skipToContent": "Aller au contenu",
     "language": "Langue",
-    "switchTo": "English"
+    "switchTo": "English",
+    "events": "Événements"
   },
   "Footer": {
     "label": "Liens légaux",
@@ -35,18 +36,43 @@
     "institution": "Une initiative de l'Ambassade de la Jeunesse RDC, ministère de la Jeunesse et de l'Éveil patriotique.",
     "site": "Le site",
     "siteLabel": "Le site",
-    "legal": "Informations légales"
+    "legal": "Informations légales",
+    "follow": "Nous suivre",
+    "write": "Nous écrire"
   },
   "Home": {
     "hero": {
       "institution": "Ambassade de la Jeunesse RDC, ministère de la Jeunesse et de l'Éveil patriotique",
-      "title": "Un seul endroit pour tous vos projets en République démocratique du Congo.",
-      "lead": "Revenir, entreprendre, investir, étudier, recruter, contribuer. Créez votre Diaspora ID et accédez aux bons interlocuteurs et aux opportunités réelles, sans chercher partout.",
+      "title": "Le Congo, depuis là où vous êtes.",
       "primary": "Créer mon Diaspora ID",
-      "secondary": "Découvrir l'écosystème",
-      "event": "Grande finale de Pitch ton projet le 12 décembre à Kinshasa",
+      "secondary": "Voir mon parcours",
       "globe": "Globe : des fils d'or relient Bruxelles, Paris, Londres, Montréal, Washington, Johannesburg et Dubaï à Kinshasa.",
-      "titleLines": ["Un seul endroit pour tous", "vos projets en République", "démocratique du Congo."]
+      "titleLines": ["Le Congo,", "depuis là où vous êtes."],
+      "welcome": "Boyei malamu",
+      "welcomeGloss": "Bienvenue, en lingala.",
+      "livePrefix": "Je vis à",
+      "wantPrefix": "et je veux",
+      "suffix": "en RDC.",
+      "cityLabel": "Ville de résidence",
+      "intentLabel": "Ce que je veux faire",
+      "cities": {
+        "brussels": "Bruxelles",
+        "paris": "Paris",
+        "london": "Londres",
+        "montreal": "Montréal",
+        "washington": "Washington",
+        "johannesburg": "Johannesburg",
+        "dubai": "Dubaï",
+        "elsewhere": "une autre ville"
+      },
+      "intents": {
+        "return": "rentrer au pays",
+        "business": "entreprendre",
+        "job": "trouver un emploi",
+        "invest": "investir",
+        "study": "étudier",
+        "project": "développer un projet"
+      }
     },
     "event": {
       "kicker": "Événement",
@@ -67,7 +93,11 @@
       "source": "Chiffres : ministère de la Jeunesse et de l'Éveil patriotique, octobre 2026.",
       "logoAlt": "Pitch ton projet",
       "finalistsTitle": "Les six finalistes de la grande finale",
-      "finalistsNote": "194 lauréats récompensés en demi-finale. Source : pitchtonprojet.com"
+      "finalistsNote": "194 lauréats récompensés en demi-finale. Source : pitchtonprojet.com",
+      "banner": "Grande finale de Pitch ton projet, samedi 12 décembre à Kinshasa.",
+      "bannerCta": "Voir les finalistes",
+      "pageTitle": "Événements",
+      "pageLead": "Les rendez-vous de la jeunesse congolaise, au pays et dans la diaspora."
     },
     "journeys": {
       "title": "Dites ce que vous voulez faire. La plateforme vous emmène au bon endroit.",
@@ -97,7 +127,8 @@
           "name": "Développer un projet",
           "body": "Appels à projets, mentors, partenaires techniques et financements. Publiez votre projet, l'écosystème vient à vous."
         }
-      }
+      },
+      "start": "Commencer ce parcours"
     },
     "id": {
       "kicker": "Diaspora ID",
@@ -129,45 +160,46 @@
         "sectorValue": "Numérique",
         "since": "Membre depuis 2026",
         "alt": "Exemple de carte Diaspora ID"
-      }
+      },
+      "notId": "Un identifiant de compte, pas une pièce d'identité. Le Diaspora ID ne remplace aucun document officiel."
     },
     "ecosystem": {
       "kicker": "L'écosystème",
-      "title": "Onze services, une seule connexion.",
-      "lead": "Le Diaspora ID ouvre chacun d'eux dès son lancement. Choisissez ceux qui comptent pour vous : nous ouvrons d'abord les plus attendus.",
+      "title": "Votez pour le prochain service.",
+      "lead": "Onze services ouvriront avec votre Diaspora ID. Dites-nous lesquels vous attendez : les plus demandés ouvrent en premier.",
       "soon": "À venir",
       "dialogSoon": "Bientôt disponible",
       "close": "Fermer",
-      "alertTitle": "Être prévenu du lancement",
+      "alertTitle": "Votre vote",
       "emailLabel": "Adresse e-mail",
-      "submit": "Me prévenir",
+      "submit": "Voter et être prévenu",
       "sending": "Envoi…",
       "done": "C'est noté. Nous vous écrirons à l'ouverture de {module}.",
       "error": "L'inscription aux alertes n'est pas encore ouverte. Réessayez dans quelques jours.",
       "invalid": "Saisissez une adresse e-mail valide.",
       "modules": {
         "talent": {
-          "name": "Talent",
+          "name": "Talents",
           "line": "Valoriser vos compétences et trouver un emploi.",
           "body": "Un profil de compétences lisible par les recruteurs, des offres en RDC et à distance, et le suivi de vos candidatures."
         },
         "business": {
-          "name": "Business",
+          "name": "Entreprises",
           "line": "Créer et développer votre entreprise.",
           "body": "Démarches, partenaires, fournisseurs et entrepreneurs déjà installés : tout ce qu'il faut pour lancer une activité en RDC."
         },
         "invest": {
-          "name": "Invest",
+          "name": "Investissement",
           "line": "Investir dans des projets congolais.",
           "body": "Des projets présentés par secteur et par province, avec le cadre légal et les interlocuteurs institutionnels."
         },
         "marketplace": {
-          "name": "Marketplace",
+          "name": "Marché",
           "line": "Acheter et vendre entre la RDC et le monde.",
           "body": "Une place de marché pour les produits et services des entrepreneurs de la diaspora et du pays."
         },
         "housing": {
-          "name": "Housing",
+          "name": "Logement",
           "line": "Se loger, construire, gérer un bien.",
           "body": "Logement au retour, projets de construction et gestion de biens à distance, avec des professionnels identifiés."
         },
@@ -201,7 +233,12 @@
           "line": "La solidarité entre Congolais.",
           "body": "« Aide ton frère » : un programme d'entraide pour soutenir ceux qui entreprennent et ceux qui traversent une épreuve."
         }
-      }
+      },
+      "featuredTitle": "En tête des priorités",
+      "othersTitle": "Les autres services",
+      "vote": "Je vote et je veux être prévenu",
+      "voteShort": "Voter",
+      "voteNote": "Laisser votre adresse compte comme un vote pour ce service, et vous serez prévenu à son ouverture."
     },
     "figures": {
       "kicker": "La RDC en chiffres",
@@ -238,13 +275,12 @@
           "label": "de croissance démographique par an"
         }
       },
-      "source": "Estimations reprises du dossier Diaspora Connect (2026). Les données exactes varient selon les sources."
+      "source": "Source : dossier Diaspora Connect, 2026."
     },
     "manifesto": {
-      "lines": ["Une seule connexion.", "Une seule identité.", "Une seule plateforme.", "Toutes les opportunités."],
-      "vision": "Notre vision : faire de la RDC le premier pays africain à disposer d'une infrastructure numérique nationale dédiée à sa diaspora.",
       "governance": "Diaspora Connect est porté par l'Ambassade de la Jeunesse RDC, sous l'impulsion du ministère de la Jeunesse et de l'Éveil patriotique.",
-      "imageAlt": "Deux mains se serrent au-dessus d'une table de travail."
+      "imageAlt": "Deux mains se serrent au-dessus d'une table de travail.",
+      "statement": "Faire de la RDC le premier pays africain doté d'une infrastructure numérique nationale pour sa diaspora."
     },
     "closing": {
       "title": "Les talents existent déjà. Les opportunités aussi. Notre mission est de les connecter.",

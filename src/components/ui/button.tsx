@@ -7,7 +7,7 @@ type Size = "md" | "sm";
 
 // Texte en casse normale, sans espacement forcé : un bouton dit ce qu'il fait, il ne crie pas.
 const base =
-  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-pill font-display font-medium transition duration-300 ease-luxe disabled:pointer-events-none disabled:opacity-50";
+  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-pill font-sans font-semibold transition duration-300 ease-luxe disabled:pointer-events-none disabled:opacity-50";
 
 const variants: Record<Variant, string> = {
   // Aplat or : l'unique appel à l'action principal d'un écran.

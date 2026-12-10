@@ -16,7 +16,7 @@ export async function Faq() {
         <div className="border-t border-line">
           {items.map((item) => (
             <details key={item.q} className="group border-b border-line">
-              <summary className="flex cursor-pointer list-none items-center justify-between gap-6 py-6 font-display text-lg font-light [&::-webkit-details-marker]:hidden">
+              <summary className="flex cursor-pointer list-none items-center justify-between gap-6 py-6 font-display text-lg font-normal [&::-webkit-details-marker]:hidden">
                 {item.q}
                 <span
                   aria-hidden="true"

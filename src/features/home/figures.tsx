@@ -7,7 +7,8 @@ import { useEffect, useRef } from "react";
 
 gsap.registerPlugin(ScrollTrigger);
 
-const KEYS = ["population", "youth", "internet", "mobile", "remittances", "growth"] as const;
+// Trois chiffres, pas six : ceux qui parlent à quelqu'un qui pense à revenir ou investir.
+const KEYS = ["population", "youth", "internet"] as const;
 
 /**
  * FE-B02 — chiffres clés, sources affichées dessous. Les valeurs sont écrites en clair dans
@@ -58,7 +59,7 @@ export function Figures() {
           return (
             <div key={key} className="flex flex-col-reverse border-t border-line pt-6">
               <dt className="mt-3 max-w-[26ch] text-[15px] leading-relaxed text-fg-soft">{t(`items.${key}.label`)}</dt>
-              <dd className="m-0 flex items-baseline gap-2 font-display font-extralight">
+              <dd className="m-0 flex items-baseline gap-2 font-display font-normal">
                 <span
                   data-count={raw.replace(",", ".")}
                   className="text-[clamp(3rem,5.4vw,4.8rem)] leading-none tabular-nums"

@@ -36,6 +36,7 @@ function IdCard({
           aria-hidden="true"
           className="pointer-events-none absolute inset-y-0 -left-1/2 w-1/2 -skew-x-12 bg-white/[0.07] blur-xl"
         />
+        <div aria-hidden="true" className="absolute inset-0 bg-kuba opacity-[0.07]" />
         <svg aria-hidden="true" viewBox="0 0 460 290" className="absolute inset-0 h-full w-full" fill="none">
           <path d="M-20 250 C 120 220, 300 130, 480 20" stroke="#c4822b" strokeOpacity="0.45" strokeWidth="0.8" />
           <path d="M-20 270 C 140 240, 320 150, 480 50" stroke="#c4822b" strokeOpacity="0.2" strokeWidth="0.6" />
@@ -44,7 +45,7 @@ function IdCard({
           <div className="flex items-start justify-between">
             <div className="flex items-center gap-3">
               <BrandMark size={40} tone="dark" />
-              <span className="font-display text-[11px] font-light tracking-[0.32em] uppercase">{t("label")}</span>
+              <span className="font-brand text-[11px] font-normal tracking-[0.32em] uppercase">{t("label")}</span>
             </div>
             {/* Puce : la matière d'une vraie carte. */}
             <div className="grid h-8 w-11 grid-cols-3 gap-px overflow-hidden rounded-md bg-gold/70 p-px">
@@ -54,7 +55,7 @@ function IdCard({
             </div>
           </div>
           <div>
-            <p className="m-0 font-display text-[clamp(1.4rem,3.4vw,1.9rem)] font-extralight tracking-[0.12em] tabular-nums">
+            <p className="m-0 font-brand text-[clamp(1.4rem,3.4vw,1.9rem)] font-normal tracking-[0.12em] tabular-nums">
               DC-7K3Q9M
             </p>
             <div className="mt-4 flex items-end justify-between gap-4 text-[11px]">
@@ -119,7 +120,7 @@ export function DiasporaIdSection() {
   }, []);
 
   return (
-    <section ref={section} aria-labelledby="diaspora-id-titre" className="relative lg:h-[260vh]">
+    <section ref={section} aria-labelledby="diaspora-id-titre" className="relative lg:h-[160vh]">
       <div className="container-page grid items-center gap-16 py-28 lg:sticky lg:top-0 lg:h-svh lg:grid-cols-2 lg:py-0">
         <div>
           <p className="m-0 text-sm text-accent">{t("kicker")}</p>
@@ -160,9 +161,13 @@ export function DiasporaIdSection() {
           </ButtonLink>
         </div>
 
-        <div className="flex justify-center lg:justify-end">
+        <figure className="m-0 flex flex-col items-center lg:items-end">
           <IdCard cardRef={card} sheenRef={sheen} />
-        </div>
+          {/* Pas de KYC dans ce projet : la carte ne doit jamais passer pour un document officiel. */}
+          <figcaption className="mt-6 max-w-[40ch] text-center text-sm text-fg-soft lg:text-right">
+            {t("notId")}
+          </figcaption>
+        </figure>
       </div>
     </section>
   );

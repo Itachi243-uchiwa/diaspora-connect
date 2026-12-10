@@ -62,7 +62,7 @@ export function ContactForm() {
   if (state === "sent") {
     return (
       <div role="status" className="rounded-[28px] border border-line bg-raised p-10">
-        <h2 className="m-0 text-2xl font-light">{t("sentTitle")}</h2>
+        <h2 className="m-0 text-2xl font-normal">{t("sentTitle")}</h2>
         <p className="mt-4 mb-0 leading-relaxed text-fg-soft">{t("sentBody")}</p>
       </div>
     );

@@ -83,7 +83,7 @@ export async function EventSpotlight() {
               {STATS.map((stat) => (
                 <div key={stat.key} className="flex flex-col-reverse bg-navy-950 p-6">
                   <dt className="mt-2 text-sm text-navy-300">{t(`stats.${stat.key}`)}</dt>
-                  <dd className="m-0 font-display text-[clamp(1.6rem,2.6vw,2.4rem)] font-extralight text-white tabular-nums">
+                  <dd className="m-0 font-display text-[clamp(1.6rem,2.6vw,2.4rem)] font-normal text-white tabular-nums">
                     {stat.value}
                   </dd>
                 </div>
@@ -95,7 +95,7 @@ export async function EventSpotlight() {
 
         <div className="relative border-t border-white/10 p-8 sm:p-12 lg:px-16">
           <div className="flex flex-wrap items-baseline justify-between gap-4">
-            <h3 className="m-0 font-display text-xl font-light">{t("finalistsTitle")}</h3>
+            <h3 className="m-0 font-display text-xl font-normal">{t("finalistsTitle")}</h3>
             <p className="m-0 text-sm text-navy-300">{t("finalistsNote")}</p>
           </div>
           <ul className="m-0 mt-8 grid list-none grid-cols-2 gap-3 p-0 sm:grid-cols-3 lg:grid-cols-6">
@@ -105,15 +105,21 @@ export async function EventSpotlight() {
                 data-reveal="rise"
                 style={{ "--delay": `${index * 90}ms` } as React.CSSProperties}
               >
-                <figure className="group m-0 overflow-hidden rounded-xl ring-1 ring-white/10">
-                  <Image
-                    src={`/images/pitch/${finalist.file}.jpg`}
-                    alt={`${finalist.name}, ${finalist.province}`}
-                    width={320}
-                    height={203}
-                    sizes="(min-width: 1024px) 190px, 50vw"
-                    className="h-auto w-full transition-transform duration-700 ease-luxe group-hover:scale-[1.04]"
-                  />
+                <figure className="group m-0">
+                  <div className="overflow-hidden rounded-xl ring-1 ring-white/10">
+                    <Image
+                      src={`/images/pitch/${finalist.file}-portrait.jpg`}
+                      alt=""
+                      width={150}
+                      height={203}
+                      sizes="(min-width: 1024px) 180px, 45vw"
+                      className="aspect-[3/4] h-auto w-full object-cover transition-transform duration-700 ease-luxe group-hover:scale-[1.04]"
+                    />
+                  </div>
+                  <figcaption className="mt-3">
+                    <span className="block text-sm text-white">{finalist.name}</span>
+                    <span className="block text-xs text-navy-300">{finalist.province}</span>
+                  </figcaption>
                 </figure>
               </li>
             ))}

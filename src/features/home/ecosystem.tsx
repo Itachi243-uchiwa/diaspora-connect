@@ -136,14 +136,37 @@ function LaunchAlert({ module }: { module: ModuleKey }) {
   );
 }
 
+// Les trois services mis au vote en premier. À ajuster avec Diaspora Connect.
+const FEATURED: ModuleKey[] = ["talent", "business", "invest"];
+
+/** Bouton d'ouverture d'une fiche, commun aux deux présentations. */
+function useModuleOpener(setOpen: (key: ModuleKey) => void) {
+  return (key: ModuleKey) => {
+    setOpen(key);
+    track(EVENTS.moduleOpen, { module: key });
+  };
+}
+
+/**
+ * FE-B03 / FE-B04 — l'écosystème comme un vote : trois services en tête, les huit autres en
+ * liste. S'inscrire à l'alerte d'un service, c'est voter pour son ouverture. Aucun compteur
+ * n'est affiché tant que le back-end (BE-L01) ne fournit pas les vrais chiffres.
+ */
 export function Ecosystem({ header = true }: { header?: boolean }) {
   const t = useTranslations("Home.ecosystem");
   const [open, setOpen] = useState<ModuleKey | null>(null);
+  const openModule = useModuleOpener(setOpen);
   const titleId = useId();
+  const others = MODULES.filter((key) => !FEATURED.includes(key));
 
   return (
-    <section id="ecosysteme" aria-labelledby={titleId} className="dark scroll-mt-24 bg-sunken py-28 text-fg lg:py-36">
-      <div className="container-page">
+    <section
+      id="ecosysteme"
+      aria-labelledby={titleId}
+      className="dark relative scroll-mt-24 overflow-hidden bg-sunken py-28 text-fg lg:py-36"
+    >
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-kuba opacity-[0.045]" />
+      <div className="relative container-page">
         {header ? (
           <div className="grid gap-6 lg:grid-cols-2 lg:items-end">
             <div>
@@ -151,7 +174,7 @@ export function Ecosystem({ header = true }: { header?: boolean }) {
               <h2
                 data-reveal="rise"
                 id={titleId}
-                className="mt-5 max-w-[14ch] text-[clamp(2rem,3.6vw,3.4rem)] leading-[1.08]"
+                className="mt-5 max-w-[16ch] text-[clamp(2rem,3.6vw,3.4rem)] leading-[1.08]"
               >
                 {t("title")}
               </h2>
@@ -164,37 +187,56 @@ export function Ecosystem({ header = true }: { header?: boolean }) {
           </h2>
         )}
 
-        <ul
-          className={`m-0 ${header ? "mt-16" : ""} grid list-none grid-cols-1 gap-px overflow-hidden rounded-[28px] bg-line p-0 sm:grid-cols-2 lg:grid-cols-4`}
-        >
-          {MODULES.map((key) => (
-            <li key={key} className="bg-canvas">
+        <h3 className={`${header ? "mt-16" : ""} mb-0 font-sans text-sm font-semibold tracking-normal text-fg-soft`}>
+          {t("featuredTitle")}
+        </h3>
+        <ul className="m-0 mt-6 grid list-none gap-4 p-0 lg:grid-cols-3">
+          {FEATURED.map((key, index) => (
+            <li key={key} data-reveal="rise" style={{ "--delay": `${index * 110}ms` } as React.CSSProperties}>
               <button
                 type="button"
-                onClick={() => {
-                  setOpen(key);
-                  track(EVENTS.moduleOpen, { module: key });
-                }}
+                onClick={() => openModule(key)}
                 aria-haspopup="dialog"
-                className="group flex h-full min-h-56 w-full flex-col justify-between gap-10 p-7 text-left transition-colors duration-500 hover:bg-raised"
+                className="group flex h-full min-h-80 w-full flex-col justify-between gap-10 rounded-[28px] border border-line bg-raised p-8 text-left transition-colors duration-500 hover:border-gold/60"
               >
-                <span className="flex items-start justify-between">
-                  <span className="text-fg transition-colors duration-500 group-hover:text-accent">
-                    <ModuleIcon name={key} />
-                  </span>
-                  <span className="rounded-pill border border-line px-3 py-1 text-xs text-fg-soft">{t("soon")}</span>
+                <span className="text-accent">
+                  <ModuleIcon name={key} />
                 </span>
                 <span>
-                  <span className="block font-display text-xl font-light">{t(`modules.${key}.name`)}</span>
-                  <span className="mt-2 block text-sm leading-relaxed text-fg-soft">{t(`modules.${key}.line`)}</span>
+                  <span className="block font-display text-3xl">{t(`modules.${key}.name`)}</span>
+                  <span className="mt-3 block leading-relaxed text-fg-soft">{t(`modules.${key}.body`)}</span>
+                  <span className="mt-8 inline-flex h-10 items-center rounded-pill bg-gold px-5 text-sm font-semibold text-navy-950 transition-colors group-hover:bg-gold-soft">
+                    {t("vote")}
+                  </span>
                 </span>
               </button>
             </li>
           ))}
-          {/* La douzième case complète la grille : l'emblème, à la place d'un service de plus. */}
-          <li aria-hidden="true" className="hidden items-center justify-center bg-canvas lg:flex">
-            <span className="font-display text-sm text-fg-soft">Diaspora Connect</span>
-          </li>
+        </ul>
+
+        <h3 className="mt-16 mb-0 font-sans text-sm font-semibold tracking-normal text-fg-soft">{t("othersTitle")}</h3>
+        <ul className="m-0 mt-6 grid list-none border-t border-line p-0 md:grid-cols-2 md:gap-x-12">
+          {others.map((key) => (
+            <li key={key} className="border-b border-line">
+              <button
+                type="button"
+                onClick={() => openModule(key)}
+                aria-haspopup="dialog"
+                className="group grid w-full grid-cols-[2rem_1fr_auto] items-center gap-4 py-5 text-left"
+              >
+                <span className={key === "sunga" ? "text-laterite" : "text-fg-soft group-hover:text-accent"}>
+                  <ModuleIcon name={key} />
+                </span>
+                <span>
+                  <span className="block font-display text-lg">{t(`modules.${key}.name`)}</span>
+                  <span className="block text-sm text-fg-soft">{t(`modules.${key}.line`)}</span>
+                </span>
+                <span className="text-sm text-accent opacity-70 transition-opacity group-hover:opacity-100">
+                  {t("voteShort")}
+                </span>
+              </button>
+            </li>
+          ))}
         </ul>
       </div>
 
@@ -208,6 +250,7 @@ export function Ecosystem({ header = true }: { header?: boolean }) {
           <div>
             <span className="inline-flex rounded-pill bg-gold/15 px-3 py-1 text-xs text-accent">{t("dialogSoon")}</span>
             <p className="mt-5 leading-relaxed text-fg-soft">{t(`modules.${open}.body`)}</p>
+            <p className="mt-3 text-sm leading-relaxed text-fg-soft">{t("voteNote")}</p>
             <LaunchAlert key={open} module={open} />
           </div>
         ) : null}

@@ -4,7 +4,9 @@ import type { Locale } from "@/i18n/routing";
 import { Closing } from "@/features/home/closing";
 import { DiasporaIdSection } from "@/features/home/diaspora-id-section";
 import { Ecosystem } from "@/features/home/ecosystem";
-import { EventSpotlight } from "@/features/home/event-spotlight";
+import { EventBanner } from "@/features/home/event-banner";
+import { GoldThread } from "@/features/home/gold-thread";
+import { StickySignup } from "@/features/home/sticky-signup";
 import { Figures } from "@/features/home/figures";
 import { Hero } from "@/features/home/hero";
 import { Journeys } from "@/features/home/journeys";
@@ -19,16 +21,20 @@ export async function generateMetadata({ params }: PageProps<"/[locale]">): Prom
 export default async function HomePage({ params }: PageProps<"/[locale]">) {
   const { locale } = await params;
   setRequestLocale(locale as Locale);
+  // L'ordre raconte un trajet : l'accroche, la preuve, l'intention, l'identité, les services,
+  // la vision, l'arrivée.
   return (
-    <>
+    <div className="relative">
+      <EventBanner />
       <Hero />
-      <EventSpotlight />
+      <Figures />
       <Journeys />
       <DiasporaIdSection />
       <Ecosystem />
-      <Figures />
       <Manifesto />
       <Closing />
-    </>
+      <GoldThread />
+      <StickySignup />
+    </div>
   );
 }

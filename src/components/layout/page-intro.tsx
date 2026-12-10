@@ -18,7 +18,7 @@ export function PageIntro({
   return (
     <section className="container-page pt-20 pb-16 lg:pt-28 lg:pb-20">
       <p className="m-0 settle text-sm text-accent">{kicker}</p>
-      <h1 className="mt-5 max-w-[20ch] overflow-hidden pb-[0.08em] text-[clamp(2.4rem,5vw,4.4rem)] leading-[1.05] font-light">
+      <h1 className="mt-5 max-w-[20ch] overflow-hidden pb-[0.08em] text-[clamp(2.4rem,5vw,4.4rem)] leading-[1.05] font-normal">
         <span className="block rise" style={{ "--delay": "120ms" } as React.CSSProperties}>
           {title}
         </span>

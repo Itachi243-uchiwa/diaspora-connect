@@ -28,7 +28,7 @@ export default async function ContactPage({ params }: PageProps<"/[locale]/conta
           <span className="mt-8 block text-fg">
             <BrandMark size={56} />
           </span>
-          <p className="mt-6 mb-0 font-display text-xl font-light">{t("institution")}</p>
+          <p className="mt-6 mb-0 font-display text-xl font-normal">{t("institution")}</p>
           <p className="mt-2 mb-0 text-fg-soft">{t("ministry")}</p>
           <p className="mt-2 mb-0 text-fg-soft">{t("city")}</p>
           {CONTACT_EMAIL ? (

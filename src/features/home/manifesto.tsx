@@ -14,7 +14,7 @@ gsap.registerPlugin(ScrollTrigger);
  */
 export function Manifesto() {
   const t = useTranslations("Home.manifesto");
-  const lines = t.raw("lines") as string[];
+  const words = t("statement").split(" ");
   const root = useRef<HTMLElement>(null);
 
   useEffect(() => {
@@ -28,7 +28,7 @@ export function Manifesto() {
         { opacity: 0.14 },
         {
           opacity: 1,
-          stagger: 0.5,
+          stagger: 0.12,
           ease: "none",
           scrollTrigger: {
             trigger: element.querySelector("[data-lines]"),
@@ -58,18 +58,19 @@ export function Manifesto() {
   }, []);
 
   return (
-    <section ref={root} aria-label={lines.join(" ")} className="py-28 lg:py-36">
+    <section ref={root} aria-label={t("statement")} className="py-28 lg:py-36">
       <div data-lines className="container-page">
-        {lines.map((line) => (
-          <p
-            key={line}
-            data-line
-            aria-hidden="true"
-            className="m-0 font-display text-[clamp(2.4rem,7vw,6.4rem)] leading-[1.04] font-extralight tracking-[-0.03em]"
-          >
-            {line}
-          </p>
-        ))}
+        {/* Une seule phrase, plein écran ; les mots s'allument au fil du défilement. */}
+        <p
+          aria-hidden="true"
+          className="m-0 max-w-[22ch] font-display text-[clamp(2.4rem,6.4vw,6rem)] leading-[1.06] tracking-[-0.025em]"
+        >
+          {words.map((word, index) => (
+            <span key={index} data-line>
+              {word}{" "}
+            </span>
+          ))}
+        </p>
       </div>
 
       <div className="container-page mt-24 grid gap-12 lg:grid-cols-[1.2fr_1fr] lg:items-end">
@@ -85,8 +86,9 @@ export function Manifesto() {
           </div>
         </div>
         <div>
-          <p className="m-0 font-display text-[clamp(1.3rem,2vw,1.7rem)] leading-snug font-light">{t("vision")}</p>
-          <p className="mt-6 max-w-[48ch] leading-relaxed text-fg-soft">{t("governance")}</p>
+          <p className="m-0 max-w-[40ch] font-display text-[clamp(1.3rem,2vw,1.7rem)] leading-snug">
+            {t("governance")}
+          </p>
         </div>
       </div>
     </section>

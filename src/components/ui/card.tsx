@@ -16,7 +16,7 @@ export function Card({ tone = "light", className, ...props }: ComponentProps<"di
 export function Eyebrow({ className, ...props }: ComponentProps<"p">) {
   return (
     <p
-      className={cn("font-display text-[11px] font-semibold tracking-[0.2em] text-gold uppercase", className)}
+      className={cn("font-brand text-[11px] font-semibold tracking-[0.2em] text-gold uppercase", className)}
       {...props}
     />
   );

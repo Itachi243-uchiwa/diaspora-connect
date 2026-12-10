@@ -4,9 +4,10 @@
    matériaux sont modifiés image par image dans useFrame, hors du cycle de rendu React. C'est le modèle
    de React Three Fiber, pas un état React. */
 
-import { Canvas, useFrame } from "@react-three/fiber";
+import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import { useEffect, useMemo, useRef } from "react";
 import * as THREE from "three";
+import { DIASPORA_CITIES } from "../diaspora-cities";
 import { LAND_POINTS } from "./land-points";
 
 /**
@@ -26,16 +27,7 @@ export type GlobePalette = {
 };
 
 const KINSHASA: [number, number] = [-4.32, 15.31];
-// Grandes villes de la diaspora congolaise.
-const CITIES: [number, number][] = [
-  [50.85, 4.35], // Bruxelles
-  [48.86, 2.35], // Paris
-  [51.51, -0.13], // Londres
-  [45.5, -73.57], // Montréal
-  [38.9, -77.04], // Washington
-  [-26.2, 28.05], // Johannesburg
-  [25.2, 55.27], // Dubaï
-];
+const CITIES = DIASPORA_CITIES.map((city) => [city.lat, city.lon] as const);
 
 const D2R = Math.PI / 180;
 const ARC_SEGMENTS = 72;
@@ -179,7 +171,7 @@ function LandPoints({ palette, animate }: { palette: GlobePalette; animate: bool
 
 type Arc = { line: THREE.Line; head: THREE.Mesh; curve: THREE.QuadraticBezierCurve3; delay: number };
 
-function GoldenArcs({ palette, animate }: { palette: GlobePalette; animate: boolean }) {
+function GoldenArcs({ palette, animate, focus }: { palette: GlobePalette; animate: boolean; focus: number | null }) {
   const group = useRef<THREE.Group>(null);
   const arcs = useMemo<Arc[]>(() => {
     const end = toVector(KINSHASA[0], KINSHASA[1], 1.002);
@@ -196,6 +188,9 @@ function GoldenArcs({ palette, animate }: { palette: GlobePalette; animate: bool
       return { line, head, curve, delay: index * 0.55 };
     });
   }, [animate]);
+
+  const invalidate = useThree((state) => state.invalidate);
+  useEffect(() => invalidate(), [focus, invalidate]);
 
   useEffect(() => {
     for (const arc of arcs) {
@@ -217,6 +212,19 @@ function GoldenArcs({ palette, animate }: { palette: GlobePalette; animate: bool
   );
 
   useFrame(({ clock }) => {
+    // Une ville choisie : son fil reste tendu et une lueur le parcourt ; les autres s'effacent.
+    if (focus !== null) {
+      arcs.forEach((arc, index) => {
+        const chosen = index === focus;
+        arc.line.geometry.setDrawRange(0, ARC_SEGMENTS + 1);
+        const material = arc.line.material as THREE.LineBasicMaterial;
+        const target = chosen ? 1 : 0.1;
+        material.opacity = animate ? material.opacity + (target - material.opacity) * 0.12 : target;
+        arc.head.visible = chosen;
+        if (chosen) arc.head.position.copy(arc.curve.getPoint(animate ? (clock.elapsedTime * 0.28) % 1 : 1));
+      });
+      return;
+    }
     if (!animate) return;
     const cycle = 7.5;
     for (const arc of arcs) {
@@ -274,7 +282,7 @@ function KinshasaPulse({ palette, animate }: { palette: GlobePalette; animate: b
   );
 }
 
-function Globe({ palette, animate }: { palette: GlobePalette; animate: boolean }) {
+function Globe({ palette, animate, focus }: { palette: GlobePalette; animate: boolean; focus: number | null }) {
   const group = useRef<THREE.Group>(null);
   const reveal = useRef(animate ? 0 : 1);
   const rimMaterial = useRef<THREE.ShaderMaterial>(null);
@@ -343,13 +351,21 @@ function Globe({ palette, animate }: { palette: GlobePalette; animate: boolean }
         />
       </mesh>
       <LandPoints palette={palette} animate={animate} />
-      <GoldenArcs palette={palette} animate={animate} />
+      <GoldenArcs palette={palette} animate={animate} focus={focus} />
       <KinshasaPulse palette={palette} animate={animate} />
     </group>
   );
 }
 
-export default function GlobeScene({ palette, animate }: { palette: GlobePalette; animate: boolean }) {
+export default function GlobeScene({
+  palette,
+  animate,
+  focus = null,
+}: {
+  palette: GlobePalette;
+  animate: boolean;
+  focus?: number | null;
+}) {
   return (
     <Canvas
       flat
@@ -359,7 +375,7 @@ export default function GlobeScene({ palette, animate }: { palette: GlobePalette
       frameloop={animate ? "always" : "demand"}
       aria-hidden="true"
     >
-      <Globe palette={palette} animate={animate} />
+      <Globe palette={palette} animate={animate} focus={focus} />
     </Canvas>
   );
 }

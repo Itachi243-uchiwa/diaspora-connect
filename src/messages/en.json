@@ -23,7 +23,8 @@
     "closeMenu": "Close menu",
     "skipToContent": "Skip to content",
     "language": "Language",
-    "switchTo": "Français"
+    "switchTo": "Français",
+    "events": "Events"
   },
   "Footer": {
     "label": "Legal links",
@@ -35,18 +36,43 @@
     "institution": "An initiative of the DRC Youth Embassy, Ministry of Youth and Patriotic Awakening.",
     "site": "The site",
     "siteLabel": "The site",
-    "legal": "Legal information"
+    "legal": "Legal information",
+    "follow": "Follow us",
+    "write": "Write to us"
   },
   "Home": {
     "hero": {
       "institution": "DRC Youth Embassy, Ministry of Youth and Patriotic Awakening",
-      "title": "One place for every project you have in the Democratic Republic of the Congo.",
-      "lead": "Return, start a business, invest, study, hire, contribute. Create your Diaspora ID and reach the right people and real opportunities, without searching everywhere.",
+      "title": "The Congo, from wherever you are.",
       "primary": "Create my Diaspora ID",
-      "secondary": "Explore the ecosystem",
-      "event": "Pitch ton projet grand final on 12 December in Kinshasa",
+      "secondary": "See my journey",
       "globe": "Globe: golden threads link Brussels, Paris, London, Montreal, Washington, Johannesburg and Dubai to Kinshasa.",
-      "titleLines": ["One place for every project", "you have in the Democratic", "Republic of the Congo."]
+      "titleLines": ["The Congo,", "from wherever you are."],
+      "welcome": "Boyei malamu",
+      "welcomeGloss": "Welcome, in Lingala.",
+      "livePrefix": "I live in",
+      "wantPrefix": "and I want to",
+      "suffix": "in the DRC.",
+      "cityLabel": "City of residence",
+      "intentLabel": "What I want to do",
+      "cities": {
+        "brussels": "Brussels",
+        "paris": "Paris",
+        "london": "London",
+        "montreal": "Montreal",
+        "washington": "Washington",
+        "johannesburg": "Johannesburg",
+        "dubai": "Dubai",
+        "elsewhere": "another city"
+      },
+      "intents": {
+        "return": "come home",
+        "business": "start a business",
+        "job": "find a job",
+        "invest": "invest",
+        "study": "study",
+        "project": "grow a project"
+      }
     },
     "event": {
       "kicker": "Event",
@@ -67,7 +93,11 @@
       "source": "Figures: Ministry of Youth and Patriotic Awakening, October 2026.",
       "logoAlt": "Pitch ton projet",
       "finalistsTitle": "The six grand-final finalists",
-      "finalistsNote": "194 semi-final winners awarded. Source: pitchtonprojet.com"
+      "finalistsNote": "194 semi-final winners awarded. Source: pitchtonprojet.com",
+      "banner": "Pitch ton projet grand final, Saturday 12 December in Kinshasa.",
+      "bannerCta": "Meet the finalists",
+      "pageTitle": "Events",
+      "pageLead": "Where young Congolese meet, at home and across the diaspora."
     },
     "journeys": {
       "title": "Say what you want to do. The platform takes you to the right place.",
@@ -97,7 +127,8 @@
           "name": "Grow a project",
           "body": "Calls for projects, mentors, technical partners and funding. Publish your project and let the ecosystem find you."
         }
-      }
+      },
+      "start": "Start this journey"
     },
     "id": {
       "kicker": "Diaspora ID",
@@ -129,18 +160,19 @@
         "sectorValue": "Digital",
         "since": "Member since 2026",
         "alt": "Sample Diaspora ID card"
-      }
+      },
+      "notId": "An account identifier, not an identity document. The Diaspora ID does not replace any official document."
     },
     "ecosystem": {
       "kicker": "The ecosystem",
-      "title": "Eleven services, one sign-in.",
-      "lead": "Your Diaspora ID opens each of them at launch. Choose the ones that matter to you: we open the most awaited first.",
+      "title": "Vote for the next service.",
+      "lead": "Eleven services will open with your Diaspora ID. Tell us which ones you are waiting for: the most requested open first.",
       "soon": "Coming soon",
       "dialogSoon": "Coming soon",
       "close": "Close",
-      "alertTitle": "Get notified at launch",
+      "alertTitle": "Your vote",
       "emailLabel": "Email address",
-      "submit": "Notify me",
+      "submit": "Vote and get notified",
       "sending": "Sending…",
       "done": "Noted. We will write to you when {module} opens.",
       "error": "Launch alerts are not open yet. Please try again in a few days.",
@@ -157,7 +189,7 @@
           "body": "Procedures, partners, suppliers and settled entrepreneurs: everything needed to launch a business in the DRC."
         },
         "invest": {
-          "name": "Invest",
+          "name": "Investment",
           "line": "Invest in Congolese projects.",
           "body": "Projects by sector and province, with the legal framework and institutional contacts."
         },
@@ -201,7 +233,12 @@
           "line": "Solidarity between Congolese.",
           "body": "“Help your brother”: a mutual aid programme supporting those who start out and those going through hardship."
         }
-      }
+      },
+      "featuredTitle": "Top priorities",
+      "othersTitle": "Other services",
+      "vote": "Vote and get notified",
+      "voteShort": "Vote",
+      "voteNote": "Leaving your address counts as a vote for this service, and we will tell you when it opens."
     },
     "figures": {
       "kicker": "The DRC in figures",
@@ -238,13 +275,12 @@
           "label": "population growth per year"
         }
       },
-      "source": "Estimates from the Diaspora Connect brief (2026). Exact data vary by source."
+      "source": "Source: Diaspora Connect brief, 2026."
     },
     "manifesto": {
-      "lines": ["One sign-in.", "One identity.", "One platform.", "Every opportunity."],
-      "vision": "Our vision: make the DRC the first African country with a national digital infrastructure dedicated to its diaspora.",
       "governance": "Diaspora Connect is run by the DRC Youth Embassy, under the leadership of the Ministry of Youth and Patriotic Awakening.",
-      "imageAlt": "Two hands shake above a work table."
+      "imageAlt": "Two hands shake above a work table.",
+      "statement": "Making the DRC the first African country with a national digital infrastructure for its diaspora."
     },
     "closing": {
       "title": "The talent is already here. So are the opportunities. Our mission is to connect them.",

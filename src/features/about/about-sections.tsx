@@ -29,7 +29,7 @@ export async function Why() {
               style={{ "--delay": `${index * 120}ms` } as React.CSSProperties}
               className="grid gap-2 border-b border-line py-8 sm:grid-cols-[14rem_1fr] sm:gap-8"
             >
-              <h3 className="m-0 text-xl font-light">{gap.name}</h3>
+              <h3 className="m-0 text-xl font-normal">{gap.name}</h3>
               <p className="m-0 leading-relaxed text-fg-soft">{gap.body}</p>
             </li>
           ))}
@@ -58,7 +58,7 @@ export async function Pillars() {
             >
               <span className="h-px w-10 bg-gold" aria-hidden="true" />
               <div>
-                <h3 className="m-0 text-2xl font-light">{t(`items.${key}.name`)}</h3>
+                <h3 className="m-0 text-2xl font-normal">{t(`items.${key}.name`)}</h3>
                 <p className="mt-3 mb-0 text-[15px] leading-relaxed text-fg-soft">{t(`items.${key}.body`)}</p>
               </div>
             </li>
