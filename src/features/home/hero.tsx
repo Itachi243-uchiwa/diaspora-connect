@@ -18,8 +18,8 @@ export async function Hero() {
 
   return (
     <section className="relative isolate overflow-hidden">
-      <div className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[min(100svh,960px)] lg:left-[48%]">
-        <div className="absolute inset-0 translate-y-[18%] scale-[1.25] lg:translate-x-[14%] lg:translate-y-0 lg:scale-[1.08]">
+      <div className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[min(100svh,960px)] lg:left-[47%]">
+        <div className="absolute inset-0 translate-y-[18%] scale-[1.25] lg:translate-x-[7%] lg:translate-y-0 lg:scale-100">
           <GlobeStage />
         </div>
         <p className="sr-only">{t("globe")}</p>
@@ -31,7 +31,7 @@ export async function Hero() {
         </p>
         <h1
           aria-label={t("title")}
-          className="mt-6 text-[clamp(2.2rem,3.4vw,3rem)] leading-[1.06] font-light lg:[&>span>span]:whitespace-nowrap"
+          className="mt-6 text-[clamp(2.3rem,3.6vw,3.25rem)] leading-[1.06] font-light lg:[&>span>span]:whitespace-nowrap"
         >
           {lines.map((line, index) => (
             <span key={index} aria-hidden="true" className="block overflow-hidden pb-[0.08em]">
