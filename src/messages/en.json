@@ -50,7 +50,7 @@
       "titleLines": ["The Congo,", "from wherever you are."],
       "welcome": "Boyei malamu",
       "welcomeGloss": "Welcome, in Lingala.",
-      "livePrefix": "I come from",
+      "livePrefix": "I live in",
       "wantPrefix": "and I want to",
       "suffix": "in the DRC.",
       "cityLabel": "City of residence",
@@ -72,8 +72,7 @@
         "invest": "invest",
         "study": "study",
         "project": "grow a project"
-      },
-      "cityPlaceholder": "your city"
+      }
     },
     "event": {
       "kicker": "Event",
@@ -297,16 +296,20 @@
       "cta": "Discover Pitch ton projet",
       "finalist": "Pitch ton projet finalist"
     },
-    "board": {
-      "title": "Arrivals, Kinshasa",
-      "kinshasaTime": "Kinshasa time:",
-      "label": "Choose the city you come from",
-      "from": "From",
-      "flight": "Flight",
-      "localTime": "Local time",
-      "hint": "Pick your city: its thread lights up on the globe.",
-      "status": "To Kinshasa",
-      "yours": "Your flight"
+    "ministry": {
+      "kicker": "A public initiative",
+      "title": "Led by the Ministry of Youth and Patriotic Awakening.",
+      "name": "Grâce Emie Kutino",
+      "role": "Minister of Youth and Patriotic Awakening, Democratic Republic of the Congo",
+      "body": "Diaspora Connect is run by the DRC Youth Embassy, under the Ministry of Youth and Patriotic Awakening. The platform extends its work for young Congolese, at home and abroad.",
+      "actions": [
+        "Pitch ton projet, the grand prize for young entrepreneurs, open to 18 to 35 year-olds in all 26 provinces.",
+        "The opportunities village: training, internships and funding brought together for young people.",
+        "The youth charter of demands, handed to the Head of State in August 2026."
+      ],
+      "cta": "See Pitch ton projet",
+      "portraitAlt": "Grâce Emie Kutino, Minister of Youth and Patriotic Awakening, speaking in public.",
+      "photoCredit": "Photo: Congolese Press Agency (ACP)."
     }
   },
   "Placeholder": {

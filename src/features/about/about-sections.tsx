@@ -1,6 +1,4 @@
-import Image from "next/image";
 import { getTranslations } from "next-intl/server";
-import { BrandMark } from "@/components/layout/brand-mark";
 
 const PILLARS = ["identity", "guidance", "opportunities", "network"] as const;
 
@@ -64,40 +62,6 @@ export async function Pillars() {
             </li>
           ))}
         </ul>
-      </div>
-    </section>
-  );
-}
-
-/** FE-B02 — gouvernance : qui porte la plateforme, et l'engagement sur les données. */
-export async function Governance() {
-  const t = await getTranslations("About.governance");
-  return (
-    <section aria-labelledby="gouvernance" className="container-page py-24 lg:py-32">
-      <div className="grid items-center gap-14 lg:grid-cols-[1fr_1fr] lg:gap-24">
-        <div data-reveal="mask" className="relative aspect-[4/3] overflow-hidden rounded-[28px] bg-sunken">
-          <Image
-            src="/images/diaspora-id.jpg"
-            alt={t("imageAlt")}
-            fill
-            sizes="(min-width: 1024px) 600px, 100vw"
-            className="object-cover"
-          />
-        </div>
-        <div>
-          <span className="text-fg">
-            <BrandMark size={56} />
-          </span>
-          <h2
-            id="gouvernance"
-            data-reveal="rise"
-            className="mt-8 mb-0 max-w-[18ch] text-[clamp(2rem,3.4vw,3.2rem)] leading-[1.08]"
-          >
-            {t("title")}
-          </h2>
-          <p className="mt-6 max-w-[50ch] leading-relaxed text-fg-soft">{t("body")}</p>
-          <p className="mt-4 max-w-[50ch] leading-relaxed text-fg-soft">{t("data")}</p>
-        </div>
       </div>
     </section>
   );

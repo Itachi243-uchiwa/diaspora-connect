@@ -14,6 +14,7 @@ gsap.registerPlugin(ScrollTrigger);
  */
 export function Manifesto() {
   const t = useTranslations("Home.manifesto");
+  const brand = useTranslations("Brand");
   const words = t("statement").split(" ");
   const root = useRef<HTMLElement>(null);
 
@@ -86,9 +87,7 @@ export function Manifesto() {
           </div>
         </div>
         <div>
-          <p className="m-0 max-w-[40ch] font-display text-[clamp(1.3rem,2vw,1.7rem)] leading-snug">
-            {t("governance")}
-          </p>
+          <p className="m-0 max-w-[40ch] font-display text-[clamp(1.3rem,2vw,1.7rem)] leading-snug">{brand("motto")}</p>
         </div>
       </div>
     </section>

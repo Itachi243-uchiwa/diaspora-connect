@@ -5,10 +5,11 @@ import { useId, useState, type CSSProperties, type ReactNode } from "react";
 import { ButtonLink, buttonClasses } from "@/components/ui/button";
 import { signupStartAttributes } from "@/features/analytics/track";
 import { DIASPORA_CITIES, INTENTS, type CityId, type Intent } from "./diaspora-cities";
-import { ArrivalsBoard } from "./arrivals-board";
 import { GlobeStage } from "./globe/globe-stage";
 
 const delay = (ms: number) => ({ "--delay": `${ms}ms` }) as CSSProperties;
+
+type City = CityId | "elsewhere";
 
 /** Un choix au fil de la phrase : un vrai <select>, habillé comme un mot souligné d'or. */
 function InlineSelect<T extends string>({
@@ -61,65 +62,71 @@ function InlineSelect<T extends string>({
  */
 export function HeroInteractive({ children }: { children: ReactNode }) {
   const t = useTranslations("Home.hero");
-  // Aucune ville tant que le visiteur n'a pas choisi : tous les fils vivent sur le globe.
-  const [city, setCity] = useState<CityId | null>(null);
+  const [city, setCity] = useState<City>("brussels");
   const [intent, setIntent] = useState<Intent>("business");
+  // Tant que le visiteur n'a rien choisi, tous les fils vivent ; ensuite, seul le sien.
+  const [touched, setTouched] = useState(false);
 
-  const cityIndex = city ? DIASPORA_CITIES.findIndex((candidate) => candidate.id === city) : -1;
+  const cityIndex = DIASPORA_CITIES.findIndex((candidate) => candidate.id === city);
   const country = cityIndex >= 0 ? DIASPORA_CITIES[cityIndex].country : undefined;
 
   return (
     <>
       <div className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[min(100svh,960px)] opacity-35 lg:left-[47%] lg:opacity-100">
         <div className="absolute inset-0 translate-y-[30%] scale-[1.2] lg:translate-x-[7%] lg:translate-y-0 lg:scale-100">
-          <GlobeStage focus={cityIndex >= 0 ? cityIndex : null} />
+          <GlobeStage focus={touched && cityIndex >= 0 ? cityIndex : null} />
         </div>
         <p className="sr-only">{t("globe")}</p>
       </div>
 
-      <div className="container-page flex min-h-[min(calc(100svh-150px),800px)] flex-col justify-center pt-16 pb-12">
-        <div>
-          {children}
+      <div className="container-page flex min-h-[min(calc(100svh-72px),888px)] flex-col justify-center pt-16 pb-16 lg:pb-24">
+        {children}
 
-          <p
-            className="mt-10 max-w-[30ch] settle font-display text-[clamp(1.3rem,2.1vw,1.75rem)] leading-[1.6] text-fg-soft"
-            style={delay(560)}
-            aria-live="polite"
+        <p
+          className="mt-10 max-w-[30ch] settle font-display text-[clamp(1.3rem,2.1vw,1.75rem)] leading-[1.6] text-fg-soft"
+          style={delay(560)}
+        >
+          {t("livePrefix")}{" "}
+          <InlineSelect<City>
+            label={t("cityLabel")}
+            value={city}
+            onChange={(value) => {
+              setCity(value);
+              setTouched(true);
+            }}
+            options={[
+              ...DIASPORA_CITIES.map((candidate) => ({ value: candidate.id, label: t(`cities.${candidate.id}`) })),
+              { value: "elsewhere", label: t("cities.elsewhere") },
+            ]}
+          />{" "}
+          {t("wantPrefix")}{" "}
+          <InlineSelect<Intent>
+            label={t("intentLabel")}
+            value={intent}
+            onChange={(value) => {
+              setIntent(value);
+              setTouched(true);
+            }}
+            options={INTENTS.map((candidate) => ({ value: candidate, label: t(`intents.${candidate}`) }))}
+          />{" "}
+          {t("suffix")}
+        </p>
+
+        <div className="mt-10 flex settle flex-wrap gap-3" style={delay(720)}>
+          <ButtonLink
+            href={{ pathname: "/inscription", query: { intention: intent, ...(country ? { pays: country } : {}) } }}
+            {...signupStartAttributes("hero")}
           >
-            {t("livePrefix")}{" "}
-            <span className={city ? "border-b border-gold text-fg" : "border-b border-dashed border-fg-soft/60"}>
-              {city ? t(`cities.${city}`) : t("cityPlaceholder")}
-            </span>{" "}
-            {t("wantPrefix")}{" "}
-            <InlineSelect<Intent>
-              label={t("intentLabel")}
-              value={intent}
-              onChange={setIntent}
-              options={INTENTS.map((candidate) => ({ value: candidate, label: t(`intents.${candidate}`) }))}
-            />{" "}
-            {t("suffix")}
-          </p>
-
-          <div className="mt-10 flex settle flex-wrap gap-3" style={delay(720)}>
-            <ButtonLink
-              href={{ pathname: "/inscription", query: { intention: intent, ...(country ? { pays: country } : {}) } }}
-              {...signupStartAttributes("hero")}
-            >
-              {t("primary")}
-            </ButtonLink>
-            <a href={`#parcours-${intent}`} className={buttonClasses({ variant: "quiet" })}>
-              {t("secondary")}
-            </a>
-          </div>
-
-          <p className="mt-12 max-w-md settle text-sm text-fg-soft" style={delay(860)}>
-            {t("institution")}
-          </p>
+            {t("primary")}
+          </ButtonLink>
+          <a href={`#parcours-${intent}`} className={buttonClasses({ variant: "quiet" })}>
+            {t("secondary")}
+          </a>
         </div>
-      </div>
 
-      <div className="container-page pb-24">
-        <ArrivalsBoard value={city} onChange={setCity} />
+        <p className="mt-12 max-w-md settle text-sm text-fg-soft" style={delay(860)}>
+          {t("institution")}
+        </p>
       </div>
     </>
   );

@@ -26,8 +26,7 @@ function intentFromHash(): Intent | null {
 }
 
 /**
- * Les six parcours. On choisit au clic (ou au clavier), jamais au survol : le contenu ne bascule
- * pas au moindre passage de la souris. Chaque parcours mène à l'inscription, intention
+ * Les six parcours. Survol, focus clavier ou toucher choisissent le parcours ; la photo répond en fondu. Chaque parcours mène à l'inscription, intention
  * pré-remplie. Le lien « Voir mon parcours » du hero ouvre directement le bon.
  */
 export function Journeys() {
@@ -67,6 +66,8 @@ export function Journeys() {
                     aria-expanded={selected}
                     aria-controls={`parcours-${key}-detail`}
                     onClick={() => setActive(key)}
+                    onMouseEnter={() => setActive(key)}
+                    onFocus={() => setActive(key)}
                     className="group flex w-full items-center justify-between gap-6 py-6 text-left"
                   >
                     <span

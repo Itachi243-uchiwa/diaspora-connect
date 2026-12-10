@@ -50,7 +50,7 @@
       "titleLines": ["Le Congo,", "depuis là où vous êtes."],
       "welcome": "Boyei malamu",
       "welcomeGloss": "Bienvenue, en lingala.",
-      "livePrefix": "Je viens de",
+      "livePrefix": "Je vis à",
       "wantPrefix": "et je veux",
       "suffix": "en RDC.",
       "cityLabel": "Ville de résidence",
@@ -72,8 +72,7 @@
         "invest": "investir",
         "study": "étudier",
         "project": "développer un projet"
-      },
-      "cityPlaceholder": "votre ville"
+      }
     },
     "event": {
       "kicker": "Événement",
@@ -297,16 +296,20 @@
       "cta": "Découvrir Pitch ton projet",
       "finalist": "Finaliste Pitch ton projet"
     },
-    "board": {
-      "title": "Arrivées à Kinshasa",
-      "kinshasaTime": "Heure de Kinshasa :",
-      "label": "Choisissez la ville d'où vous venez",
-      "from": "Provenance",
-      "flight": "Vol",
-      "localTime": "Heure locale",
-      "hint": "Choisissez votre ville : son fil s'allume sur le globe.",
-      "status": "Vers Kinshasa",
-      "yours": "Votre vol"
+    "ministry": {
+      "kicker": "Une initiative publique",
+      "title": "Portée par le ministère de la Jeunesse et de l'Éveil patriotique.",
+      "name": "Grâce Emie Kutino",
+      "role": "Ministre de la Jeunesse et de l'Éveil patriotique, République démocratique du Congo",
+      "body": "Diaspora Connect est porté par l'Ambassade de la Jeunesse RDC, sous l'impulsion du ministère de la Jeunesse et de l'Éveil patriotique. La plateforme prolonge son action en direction de la jeunesse congolaise, au pays comme à l'étranger.",
+      "actions": [
+        "Pitch ton projet, le grand prix des jeunes entrepreneurs, ouvert aux 18–35 ans des 26 provinces.",
+        "Le village des opportunités : formations, stages et financements réunis pour les jeunes.",
+        "Le cahier des charges de la jeunesse, remis au chef de l'État en août 2026."
+      ],
+      "cta": "Voir Pitch ton projet",
+      "portraitAlt": "Grâce Emie Kutino, ministre de la Jeunesse et de l'Éveil patriotique, lors d'une intervention publique.",
+      "photoCredit": "Photo : Agence congolaise de presse (ACP)."
     }
   },
   "Placeholder": {

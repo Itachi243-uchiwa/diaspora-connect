@@ -12,6 +12,7 @@ import { Figures } from "@/features/home/figures";
 import { Hero } from "@/features/home/hero";
 import { Journeys } from "@/features/home/journeys";
 import { Manifesto } from "@/features/home/manifesto";
+import { Ministry } from "@/features/home/ministry";
 import { pageMetadata } from "@/lib/seo/metadata";
 
 export async function generateMetadata({ params }: PageProps<"/[locale]">): Promise<Metadata> {
@@ -34,6 +35,7 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
       <DiasporaIdSection />
       <Ecosystem />
       <Manifesto />
+      <Ministry />
       <Closing />
       <GoldThread />
       <StickySignup />
