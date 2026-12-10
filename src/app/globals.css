@@ -1,0 +1,79 @@
+@import "tailwindcss";
+
+/*
+ * FE-A02 — thème centralisé. Les valeurs viennent de la maquette Applicraft
+ * (maquette-diaspora-connect.html) : bleu nuit et or, Montserrat pour les titres,
+ * Plus Jakarta Sans pour le texte. Aucune couleur en dur dans les composants :
+ * passer par ces tokens (bg-navy-900, text-gold, rounded-card…).
+ */
+@theme {
+  --color-navy-950: #04102a;
+  --color-navy-900: #061433;
+  --color-navy-800: #0a1e48;
+  --color-navy-700: #122c63;
+  --color-navy-600: #1a3873;
+  --color-navy-300: #8fa0c4;
+  --color-navy-200: #b9c6e2;
+  --color-navy-100: #c2cee8;
+
+  --color-gold: #c79a47;
+  --color-gold-soft: #e3c88c;
+
+  --color-paper: #f2f4f9;
+  --color-ink: #0b1b3d;
+  --color-ink-soft: #4b5b80;
+  --color-rule: #dce2ee;
+
+  --color-success: #1f7a4d;
+  --color-success-soft: #e3f3ea;
+  --color-danger: #b3261e;
+  --color-danger-soft: #fbe9e7;
+  --color-warning: #8a5a00;
+  --color-warning-soft: #fdf1d8;
+  --color-info: #1a3873;
+  --color-info-soft: #e6ecf8;
+
+  --radius-card: 14px;
+  --radius-pill: 99px;
+
+  --tracking-wordmark: 0.4em;
+  --tracking-eyebrow: 0.3em;
+  --tracking-button: 0.14em;
+}
+
+@theme inline {
+  --font-sans: var(--font-jakarta), system-ui, sans-serif;
+  --font-display: var(--font-montserrat), system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-paper font-sans text-ink antialiased;
+  }
+
+  h1,
+  h2,
+  h3 {
+    @apply font-display font-light;
+  }
+
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-gold;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}

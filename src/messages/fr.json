@@ -1,0 +1,62 @@
+{
+  "Metadata": {
+    "siteName": "Diaspora Connect",
+    "title": "Diaspora Connect — Jeunesse RDC",
+    "description": "Un seul endroit pour tous vos projets en République démocratique du Congo. Créez votre Diaspora ID et accédez aux bonnes opportunités."
+  },
+  "Brand": {
+    "name": "Diaspora Connect",
+    "tagline": "Jeunesse RDC",
+    "homeLink": "Diaspora Connect — accueil"
+  },
+  "Nav": {
+    "label": "Navigation principale",
+    "home": "Accueil",
+    "about": "À propos",
+    "ecosystem": "L'écosystème",
+    "diasporaId": "Diaspora ID",
+    "contact": "Contact",
+    "login": "Se connecter",
+    "register": "Créer mon Diaspora ID",
+    "openMenu": "Ouvrir le menu",
+    "closeMenu": "Fermer le menu",
+    "skipToContent": "Aller au contenu",
+    "language": "Langue",
+    "switchTo": "English"
+  },
+  "Footer": {
+    "label": "Liens légaux",
+    "legalNotice": "Mentions légales",
+    "privacy": "Politique de confidentialité",
+    "terms": "Conditions d'utilisation",
+    "cookies": "Cookies",
+    "copyright": "© {year} Diaspora Connect. Tous droits réservés."
+  },
+  "Home": {
+    "eyebrow": "Ambassade de la Jeunesse RDC",
+    "title": "Un seul endroit pour tous vos projets",
+    "titleHighlight": "en République démocratique du Congo.",
+    "lede": "Revenir, entreprendre, investir, étudier, recruter, contribuer. Créez votre Diaspora ID et accédez à un parcours personnalisé, aux bons interlocuteurs et aux opportunités réelles.",
+    "primaryCta": "Créer mon Diaspora ID",
+    "secondaryCta": "Découvrir l'écosystème"
+  },
+  "Placeholder": {
+    "eyebrow": "Bientôt",
+    "body": "Cette page est en cours de rédaction."
+  },
+  "Errors": {
+    "notFoundCode": "Erreur 404",
+    "notFoundTitle": "Cette page n'existe pas",
+    "notFoundBody": "Le lien est peut-être incomplet, ou la page a été déplacée.",
+    "serverCode": "Erreur",
+    "serverTitle": "Un problème est survenu",
+    "serverBody": "L'incident nous a été signalé automatiquement. Vous pouvez réessayer dans quelques instants.",
+    "retry": "Réessayer",
+    "backHome": "Retour à l'accueil"
+  },
+  "Ui": {
+    "close": "Fermer",
+    "required": "obligatoire",
+    "loading": "Chargement…"
+  }
+}

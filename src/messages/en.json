@@ -1,0 +1,62 @@
+{
+  "Metadata": {
+    "siteName": "Diaspora Connect",
+    "title": "Diaspora Connect — DRC Youth",
+    "description": "One place for all your projects in the Democratic Republic of the Congo. Create your Diaspora ID and reach the right opportunities."
+  },
+  "Brand": {
+    "name": "Diaspora Connect",
+    "tagline": "DRC Youth",
+    "homeLink": "Diaspora Connect — home"
+  },
+  "Nav": {
+    "label": "Main navigation",
+    "home": "Home",
+    "about": "About",
+    "ecosystem": "The ecosystem",
+    "diasporaId": "Diaspora ID",
+    "contact": "Contact",
+    "login": "Sign in",
+    "register": "Create my Diaspora ID",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "skipToContent": "Skip to content",
+    "language": "Language",
+    "switchTo": "Français"
+  },
+  "Footer": {
+    "label": "Legal links",
+    "legalNotice": "Legal notice",
+    "privacy": "Privacy policy",
+    "terms": "Terms of use",
+    "cookies": "Cookies",
+    "copyright": "© {year} Diaspora Connect. All rights reserved."
+  },
+  "Home": {
+    "eyebrow": "DRC Youth Embassy",
+    "title": "One place for all your projects",
+    "titleHighlight": "in the Democratic Republic of the Congo.",
+    "lede": "Return, start a business, invest, study, hire, contribute. Create your Diaspora ID and get a personalised path, the right contacts and real opportunities.",
+    "primaryCta": "Create my Diaspora ID",
+    "secondaryCta": "Explore the ecosystem"
+  },
+  "Placeholder": {
+    "eyebrow": "Coming soon",
+    "body": "This page is being written."
+  },
+  "Errors": {
+    "notFoundCode": "Error 404",
+    "notFoundTitle": "This page does not exist",
+    "notFoundBody": "The link may be incomplete, or the page has moved.",
+    "serverCode": "Error",
+    "serverTitle": "Something went wrong",
+    "serverBody": "The incident has been reported to us automatically. Please try again in a moment.",
+    "retry": "Try again",
+    "backHome": "Back to home"
+  },
+  "Ui": {
+    "close": "Close",
+    "required": "required",
+    "loading": "Loading…"
+  }
+}
