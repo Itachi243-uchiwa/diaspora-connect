@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Eyebrow } from "@/components/ui/card";
 import { routing, type Locale } from "@/i18n/routing";
+import { pageMetadata } from "@/lib/seo/metadata";
 
 // Pages du site vitrine et pages légales en attente de contenu (FE-B02, B05, B06, B07).
 // Chaque page quitte cette liste dès qu'elle reçoit sa propre route.
@@ -36,7 +37,7 @@ async function titleFor(locale: Locale, slug: Slug) {
 export async function generateMetadata({ params }: PageProps<"/[locale]/[slug]">): Promise<Metadata> {
   const { locale, slug } = await params;
   if (!isSlug(slug)) return {};
-  return { title: await titleFor(locale as Locale, slug) };
+  return pageMetadata({ locale: locale as Locale, path: `/${slug}`, title: await titleFor(locale as Locale, slug) });
 }
 
 export default async function PlaceholderPage({ params }: PageProps<"/[locale]/[slug]">) {

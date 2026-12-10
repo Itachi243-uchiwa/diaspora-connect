@@ -5,7 +5,10 @@ import { hasLocale, NextIntlClientProvider } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Footer } from "@/components/layout/footer";
 import { Header } from "@/components/layout/header";
+import { OrganizationJsonLd } from "@/components/seo/organization-json-ld";
 import { routing } from "@/i18n/routing";
+import { pageMetadata } from "@/lib/seo/metadata";
+import { SITE_URL } from "@/lib/seo/site";
 import "../globals.css";
 
 const montserrat = Montserrat({
@@ -27,14 +30,14 @@ export function generateStaticParams() {
 }
 
 export async function generateMetadata({ params }: LayoutProps<"/[locale]">): Promise<Metadata> {
-  const { locale } = await params;
-  const t = await getTranslations({
-    locale: hasLocale(routing.locales, locale) ? locale : routing.defaultLocale,
-    namespace: "Metadata",
-  });
+  const { locale: raw } = await params;
+  const locale = hasLocale(routing.locales, raw) ? raw : routing.defaultLocale;
+  const t = await getTranslations({ locale, namespace: "Metadata" });
   return {
+    ...(await pageMetadata({ locale, path: "/" })),
+    metadataBase: SITE_URL,
     title: { default: t("title"), template: `%s · ${t("siteName")}` },
-    description: t("description"),
+    applicationName: t("siteName"),
   };
 }
 
@@ -60,6 +63,7 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
           </main>
           <Footer />
         </NextIntlClientProvider>
+        <OrganizationJsonLd locale={locale} />
       </body>
     </html>
   );

@@ -1,0 +1,55 @@
+import type { Metadata } from "next";
+import { getTranslations } from "next-intl/server";
+import type { Locale } from "@/i18n/routing";
+import { absoluteUrl, languageAlternates, SITE_URL } from "./site";
+
+/**
+ * FE-A05 — titre, description, URL canonique, versions linguistiques et aperçu de partage
+ * d'une page. Chaque page passe par ici : une page oubliée hériterait de la description de
+ * l'accueil, et les moteurs la verraient comme un doublon.
+ */
+export async function pageMetadata({
+  locale,
+  path,
+  title,
+  description,
+}: {
+  locale: Locale;
+  path: string;
+  title?: string;
+  description?: string;
+}): Promise<Metadata> {
+  const t = await getTranslations({ locale, namespace: "Metadata" });
+  const resolvedDescription = description ?? t("description");
+  const url = absoluteUrl(locale, path);
+  const shareTitle = title ? `${title} · ${t("siteName")}` : t("title");
+  // Déclarée ici à chaque page : un bloc openGraph remplace celui du parent au lieu de s'y
+  // ajouter, et une page sans image s'afficherait sans aperçu une fois partagée.
+  const image = {
+    url: new URL(`/og/${locale}.png`, SITE_URL).toString(),
+    width: 1200,
+    height: 630,
+    alt: t("title"),
+  };
+
+  return {
+    ...(title ? { title } : {}),
+    description: resolvedDescription,
+    alternates: { canonical: url, languages: languageAlternates(path) },
+    openGraph: {
+      type: "website",
+      siteName: t("siteName"),
+      locale: locale === "fr" ? "fr_FR" : "en_GB",
+      url,
+      title: shareTitle,
+      description: resolvedDescription,
+      images: [image],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: shareTitle,
+      description: resolvedDescription,
+      images: [image.url],
+    },
+  };
+}

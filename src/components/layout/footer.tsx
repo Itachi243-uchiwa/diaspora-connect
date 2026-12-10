@@ -1,6 +1,7 @@
+import { cacheLife } from "next/cache";
 import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
-import { BrandMark } from "./brand";
+import { BrandMark } from "./brand-mark";
 
 // Pages légales (FE-B07). Les routes existent dès maintenant pour que le pied de page soit stable.
 const LEGAL_LINKS = [
@@ -9,6 +10,16 @@ const LEGAL_LINKS = [
   { href: "/conditions", key: "terms" },
   { href: "/cookies", key: "cookies" },
 ] as const;
+
+/**
+ * Année du copyright. Mise en cache à la journée : sous Cache Components, lire l'horloge en
+ * plein rendu empêcherait de pré-rendre les pages, et l'année ne change qu'une fois par an.
+ */
+async function copyrightYear() {
+  "use cache";
+  cacheLife("days");
+  return new Date().getFullYear();
+}
 
 export async function Footer() {
   const t = await getTranslations("Footer");
@@ -35,7 +46,7 @@ export async function Footer() {
       </div>
       <div className="border-t border-white/8">
         <p className="m-0 mx-auto max-w-[1180px] px-4 py-5 text-xs sm:px-7">
-          {t("copyright", { year: new Date().getFullYear() })}
+          {t("copyright", { year: await copyrightYear() })}
         </p>
       </div>
     </footer>
