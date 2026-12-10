@@ -451,5 +451,185 @@
         "message": "Votre message doit compter au moins 20 caractères."
       }
     }
+  },
+  "Legal": {
+    "placeholder": "Information à fournir par Diaspora Connect",
+    "updated": "Dernière mise à jour : {date}",
+    "tocLabel": "Sommaire",
+    "notice": {
+      "title": "Mentions légales",
+      "intro": "Le site Diaspora Connect et le service Diaspora ID sont édités pour le compte de l'Ambassade de la Jeunesse RDC, sous l'impulsion du ministère de la Jeunesse et de l'Éveil patriotique de la République démocratique du Congo.",
+      "sections": [
+        {
+          "title": "Éditeur",
+          "paragraphs": [
+            "Ambassade de la Jeunesse RDC, [[adresse du siège]], Kinshasa, République démocratique du Congo.",
+            "Contact : [[adresse e-mail de contact]]. Directeur ou directrice de la publication : [[nom et fonction]]."
+          ]
+        },
+        {
+          "title": "Hébergement",
+          "paragraphs": [
+            "Le site public est hébergé par Vercel Inc., 440 N Barranca Avenue #4133, Covina, CA 91723, États-Unis.",
+            "Le service Diaspora ID (comptes, connexion, données des membres) est hébergé par [[nom et adresse de l'hébergeur du serveur]]."
+          ]
+        },
+        {
+          "title": "Propriété intellectuelle",
+          "paragraphs": [
+            "Le nom Diaspora Connect, le logo et la charte graphique appartiennent à leurs titulaires. Toute reproduction sans autorisation écrite est interdite.",
+            "Photographies : charte Diaspora Connect ; Agence congolaise de presse (ACP) ; organisateurs de Pitch ton projet ; boulevard du 30 Juin, Kinshasa, par MONUSCO / Myriam Asmani, sous licence CC BY-SA 2.0."
+          ]
+        },
+        {
+          "title": "Signaler un contenu",
+          "paragraphs": [
+            "Pour signaler une erreur ou un contenu illicite, écrivez-nous depuis la page Contact. Nous répondons dans les meilleurs délais."
+          ]
+        }
+      ]
+    },
+    "privacy": {
+      "title": "Politique de confidentialité",
+      "intro": "Cette politique explique quelles données le service Diaspora ID collecte, pourquoi, combien de temps elles sont gardées, et comment exercer vos droits. Elle s'appuie sur le Code du numérique de la République démocratique du Congo et, pour les membres résidant dans l'Union européenne, sur le RGPD.",
+      "sections": [
+        {
+          "title": "Responsable du traitement",
+          "paragraphs": [
+            "Ambassade de la Jeunesse RDC, [[adresse du siège]]. Contact pour vos données : [[adresse e-mail dédiée aux données personnelles]]."
+          ]
+        },
+        {
+          "title": "Données collectées",
+          "paragraphs": [
+            "À l'inscription : nom, prénom, adresse e-mail, téléphone, pays et ville de résidence, mot de passe (jamais stocké en clair, seulement son empreinte).",
+            "Pour votre profil : intention (revenir, entreprendre, investir…), secteur, compétences, si vous choisissez de les renseigner.",
+            "Pour la sécurité : journaux de connexion et d'actions sensibles (date, adresse IP, type d'action)."
+          ]
+        },
+        {
+          "title": "Pourquoi nous les utilisons",
+          "paragraphs": [
+            "Créer et sécuriser votre compte, vous attribuer votre identifiant DC, vous orienter vers les démarches et opportunités qui vous concernent, et vous connecter aux services partenaires que vous choisissez.",
+            "Aucune donnée n'est vendue. Aucune publicité ciblée."
+          ]
+        },
+        {
+          "title": "Partage avec les services partenaires",
+          "paragraphs": [
+            "Quand vous vous connectez à un service avec votre Diaspora ID, un écran vous montre les informations demandées. Rien n'est transmis sans votre accord, et vous pouvez retirer cet accord à tout moment depuis votre espace."
+          ]
+        },
+        {
+          "title": "Durées de conservation",
+          "paragraphs": [
+            "Compte : tant qu'il est actif. Après une demande de suppression, le compte est désactivé immédiatement et ses données sont effacées définitivement au bout de 30 jours ; votre identifiant DC n'est jamais réattribué.",
+            "Journal d'audit de sécurité : 3 ans, sans possibilité de modification. Sauvegardes : 30 jours."
+          ]
+        },
+        {
+          "title": "Vos droits",
+          "paragraphs": [
+            "Vous pouvez consulter, corriger, exporter (format JSON) ou supprimer vos données depuis votre espace membre, et retirer vos consentements à tout moment.",
+            "Pour toute autre demande, écrivez à [[adresse e-mail dédiée aux données personnelles]]. Nous répondons sous 30 jours."
+          ]
+        },
+        {
+          "title": "Mesure d'audience",
+          "paragraphs": [
+            "Nous mesurons la fréquentation du site public avec Umami, un outil hébergé par nos soins, sans cookie et sans identifiant persistant. Les espaces privés, la connexion et les paramètres d'adresse ne sont jamais mesurés."
+          ]
+        },
+        {
+          "title": "Sécurité",
+          "paragraphs": [
+            "Mots de passe hachés, connexions chiffrées, limitation des tentatives, et accès des agents de l'Ambassade restreints selon leur rôle et tracés."
+          ]
+        }
+      ]
+    },
+    "cookies": {
+      "title": "Politique de cookies",
+      "intro": "Diaspora Connect n'utilise aucun cookie publicitaire ni de suivi. Les seuls cookies déposés sont nécessaires au fonctionnement du service : ils ne demandent donc pas votre consentement, et aucun bandeau ne bloque la navigation.",
+      "sections": [
+        {
+          "title": "Cookies nécessaires",
+          "paragraphs": [
+            "DIASPORA_SESSION : maintient votre connexion à votre espace. Supprimé à la déconnexion ou à l'expiration de la session.",
+            "XSRF-TOKEN : protège vos formulaires contre les requêtes frauduleuses. Durée de la session.",
+            "NEXT_LOCALE : retient la langue que vous avez choisie (français ou anglais)."
+          ]
+        },
+        {
+          "title": "Stockage local",
+          "paragraphs": [
+            "Votre navigateur garde, sur votre appareil uniquement, votre choix de thème clair ou sombre et le fait d'avoir refusé l'installation de l'application. Ces informations ne nous sont jamais envoyées.",
+            "Pour la lecture hors ligne, l'application garde en cache les pages publiques déjà consultées, jamais votre espace membre."
+          ]
+        },
+        {
+          "title": "Mesure d'audience",
+          "paragraphs": [
+            "Umami ne dépose aucun cookie. Les statistiques sont agrégées et ne permettent pas de vous identifier."
+          ]
+        },
+        {
+          "title": "Gérer vos cookies",
+          "paragraphs": [
+            "Vous pouvez supprimer les cookies depuis les réglages de votre navigateur. Sans le cookie de session, vous ne pourrez pas rester connecté à votre espace."
+          ]
+        }
+      ]
+    },
+    "terms": {
+      "title": "Conditions d'utilisation",
+      "intro": "Ces conditions s'appliquent au site Diaspora Connect et au service Diaspora ID. En créant un compte, vous les acceptez. Chaque nouvelle version vous sera présentée à votre prochaine connexion.",
+      "sections": [
+        {
+          "title": "Le service",
+          "paragraphs": [
+            "Diaspora ID est un compte unique et gratuit qui vous donne accès aux services de Diaspora Connect et à ceux de ses partenaires.",
+            "Le Diaspora ID est un identifiant de compte. Il ne constitue pas une pièce d'identité, ne certifie pas votre identité et ne remplace aucun document officiel."
+          ]
+        },
+        {
+          "title": "Votre compte",
+          "paragraphs": [
+            "Vous fournissez des informations exactes et gardez votre mot de passe secret. Un compte est personnel : il ne peut être ni cédé ni partagé.",
+            "Prévenez-nous sans attendre si vous pensez que votre compte est utilisé par quelqu'un d'autre."
+          ]
+        },
+        {
+          "title": "Usages interdits",
+          "paragraphs": [
+            "Usurper l'identité d'une autre personne, publier des contenus illicites, tenter d'accéder aux comptes d'autrui ou de perturber le service. Ces usages entraînent la suspension du compte."
+          ]
+        },
+        {
+          "title": "Services à venir",
+          "paragraphs": [
+            "Les services de l'écosystème marqués « à venir » ne sont pas encore ouverts. S'inscrire à leur alerte ne crée aucun engagement de votre part ni de la nôtre sur une date d'ouverture."
+          ]
+        },
+        {
+          "title": "Responsabilité",
+          "paragraphs": [
+            "Nous faisons notre possible pour que le service soit disponible et les informations exactes, sans pouvoir le garantir en permanence. Les services des partenaires relèvent de leurs propres conditions."
+          ]
+        },
+        {
+          "title": "Suppression du compte",
+          "paragraphs": [
+            "Vous pouvez supprimer votre compte à tout moment depuis votre espace. Il est désactivé immédiatement puis effacé au bout de 30 jours."
+          ]
+        },
+        {
+          "title": "Droit applicable",
+          "paragraphs": [
+            "Ces conditions sont régies par le droit de la République démocratique du Congo. En cas de litige, une solution amiable sera recherchée avant toute action."
+          ]
+        }
+      ]
+    }
   }
 }

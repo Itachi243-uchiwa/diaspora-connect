@@ -451,5 +451,183 @@
         "message": "Your message must be at least 20 characters."
       }
     }
+  },
+  "Legal": {
+    "placeholder": "Information to be supplied by Diaspora Connect",
+    "updated": "Last updated: {date}",
+    "tocLabel": "Contents",
+    "notice": {
+      "title": "Legal notice",
+      "intro": "The Diaspora Connect website and the Diaspora ID service are published on behalf of the DRC Youth Embassy, under the Ministry of Youth and Patriotic Awakening of the Democratic Republic of the Congo.",
+      "sections": [
+        {
+          "title": "Publisher",
+          "paragraphs": [
+            "DRC Youth Embassy, [[registered address]], Kinshasa, Democratic Republic of the Congo.",
+            "Contact: [[contact email address]]. Publication director: [[name and role]]."
+          ]
+        },
+        {
+          "title": "Hosting",
+          "paragraphs": [
+            "The public website is hosted by Vercel Inc., 440 N Barranca Avenue #4133, Covina, CA 91723, United States.",
+            "The Diaspora ID service (accounts, sign-in, member data) is hosted by [[server host name and address]]."
+          ]
+        },
+        {
+          "title": "Intellectual property",
+          "paragraphs": [
+            "The Diaspora Connect name, logo and visual identity belong to their owners. Reproduction without written permission is prohibited.",
+            "Photographs: Diaspora Connect brand guide; Congolese Press Agency (ACP); Pitch ton projet organisers; Boulevard du 30 Juin, Kinshasa, by MONUSCO / Myriam Asmani, licensed CC BY-SA 2.0."
+          ]
+        },
+        {
+          "title": "Report content",
+          "paragraphs": [
+            "To report an error or unlawful content, write to us from the Contact page. We reply as soon as we can."
+          ]
+        }
+      ]
+    },
+    "privacy": {
+      "title": "Privacy policy",
+      "intro": "This policy explains what data the Diaspora ID service collects, why, how long it is kept, and how to exercise your rights. It is based on the Digital Code of the Democratic Republic of the Congo and, for members living in the European Union, on the GDPR.",
+      "sections": [
+        {
+          "title": "Data controller",
+          "paragraphs": [
+            "DRC Youth Embassy, [[registered address]]. Contact about your data: [[personal data email address]]."
+          ]
+        },
+        {
+          "title": "Data we collect",
+          "paragraphs": [
+            "At sign-up: last name, first name, email address, phone, country and city of residence, password (never stored in clear, only its hash).",
+            "For your profile: your intention (come home, start a business, invest…), sector and skills, if you choose to provide them.",
+            "For security: logs of sign-ins and sensitive actions (date, IP address, type of action)."
+          ]
+        },
+        {
+          "title": "Why we use it",
+          "paragraphs": [
+            "To create and secure your account, assign your DC identifier, guide you to the procedures and opportunities that concern you, and connect you to the partner services you choose.",
+            "No data is sold. No targeted advertising."
+          ]
+        },
+        {
+          "title": "Sharing with partner services",
+          "paragraphs": [
+            "When you sign in to a service with your Diaspora ID, a screen shows you the information requested. Nothing is shared without your consent, and you can withdraw it at any time from your space."
+          ]
+        },
+        {
+          "title": "How long we keep it",
+          "paragraphs": [
+            "Account: as long as it is active. After a deletion request, the account is deactivated immediately and its data permanently erased after 30 days; your DC identifier is never reassigned.",
+            "Security audit log: 3 years, tamper-proof. Backups: 30 days."
+          ]
+        },
+        {
+          "title": "Your rights",
+          "paragraphs": [
+            "You can view, correct, export (JSON) or delete your data from your member space, and withdraw your consents at any time.",
+            "For any other request, write to [[personal data email address]]. We reply within 30 days."
+          ]
+        },
+        {
+          "title": "Audience measurement",
+          "paragraphs": [
+            "We measure traffic on the public website with Umami, a self-hosted tool with no cookies and no persistent identifier. Private spaces, sign-in and URL parameters are never measured."
+          ]
+        },
+        {
+          "title": "Security",
+          "paragraphs": [
+            "Hashed passwords, encrypted connections, rate-limited attempts, and Embassy staff access restricted by role and logged."
+          ]
+        }
+      ]
+    },
+    "cookies": {
+      "title": "Cookie policy",
+      "intro": "Diaspora Connect uses no advertising or tracking cookies. The only cookies set are needed for the service to work: they do not require your consent, and no banner blocks your browsing.",
+      "sections": [
+        {
+          "title": "Necessary cookies",
+          "paragraphs": [
+            "DIASPORA_SESSION: keeps you signed in to your space. Removed when you sign out or the session expires.",
+            "XSRF-TOKEN: protects your forms against forged requests. Lasts for the session.",
+            "NEXT_LOCALE: remembers the language you chose (French or English)."
+          ]
+        },
+        {
+          "title": "Local storage",
+          "paragraphs": [
+            "Your browser keeps, on your device only, your light or dark theme choice and whether you declined to install the app. This is never sent to us.",
+            "For offline reading, the app caches public pages you have already visited, never your member space."
+          ]
+        },
+        {
+          "title": "Audience measurement",
+          "paragraphs": ["Umami sets no cookies. Statistics are aggregated and cannot identify you."]
+        },
+        {
+          "title": "Managing cookies",
+          "paragraphs": [
+            "You can delete cookies in your browser settings. Without the session cookie, you cannot stay signed in to your space."
+          ]
+        }
+      ]
+    },
+    "terms": {
+      "title": "Terms of use",
+      "intro": "These terms apply to the Diaspora Connect website and the Diaspora ID service. By creating an account, you accept them. Each new version will be shown to you the next time you sign in.",
+      "sections": [
+        {
+          "title": "The service",
+          "paragraphs": [
+            "Diaspora ID is a single, free account that gives you access to Diaspora Connect services and those of its partners.",
+            "The Diaspora ID is an account identifier. It is not an identity document, does not certify your identity and does not replace any official document."
+          ]
+        },
+        {
+          "title": "Your account",
+          "paragraphs": [
+            "You provide accurate information and keep your password secret. An account is personal: it cannot be transferred or shared.",
+            "Tell us straight away if you think someone else is using your account."
+          ]
+        },
+        {
+          "title": "Prohibited use",
+          "paragraphs": [
+            "Impersonating another person, publishing unlawful content, trying to access other people's accounts or disrupting the service. Such use leads to account suspension."
+          ]
+        },
+        {
+          "title": "Upcoming services",
+          "paragraphs": [
+            "Ecosystem services marked “coming soon” are not open yet. Signing up for their alert commits neither you nor us to an opening date."
+          ]
+        },
+        {
+          "title": "Liability",
+          "paragraphs": [
+            "We do our best to keep the service available and the information accurate, without being able to guarantee it at all times. Partner services are governed by their own terms."
+          ]
+        },
+        {
+          "title": "Deleting your account",
+          "paragraphs": [
+            "You can delete your account at any time from your space. It is deactivated immediately, then erased after 30 days."
+          ]
+        },
+        {
+          "title": "Governing law",
+          "paragraphs": [
+            "These terms are governed by the law of the Democratic Republic of the Congo. In case of dispute, an amicable solution will be sought before any action."
+          ]
+        }
+      ]
+    }
   }
 }

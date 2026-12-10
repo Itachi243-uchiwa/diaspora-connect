@@ -20,6 +20,11 @@ emblème). `BrandMark` reprend les tracés de `diaspora-embleme.svg`. Or du logo
 
 **FE-A06** (mesure d'audience) livré : Umami auto-hébergé (pile du back-end, `stats.<domaine>`), sans cookie. Script chargé seulement si `NEXT_PUBLIC_UMAMI_*` est défini ; pages privées et paramètres d'URL jamais envoyés. Événements : `src/features/analytics/track.ts` — le parcours d'inscription (FE-C) doit appeler `track(EVENTS.signupComplete)`.
 
+**Épique B (site vitrine)** : accueil (FE-B01), À propos (B02), Écosystème présenté comme un vote (B03, B04 — l'envoi attend BE-L01), Diaspora ID (B05), Contact (B06 — l'envoi attend BE-L02), pages légales (B07), page Événements. **FE-B08** (bandeau cookies) : sans objet tant qu'aucun cookie non nécessaire n'est déposé (session, XSRF, langue seulement ; Umami sans cookie) — à rouvrir si un outil tiers arrive.
+Textes légaux : `Legal` dans les messages ; les informations à fournir par le client sont écrites `[[ainsi]]` et s'affichent en champs à compléter. Date de version : `LEGAL_UPDATED`.
+À faire valider par le client : piliers (À propos), trois services en tête du vote, noms des services en français, portrait officiel de la ministre (photo ACP provisoire), droits des photos de la charte et des finalistes.
+Point ouvert : une adresse inconnue au premier niveau (`/xyz`) affiche la page 404 mais répond 200 (rendu en flux ; `dynamicParams` est incompatible avec Cache Components).
+
 ## Règles
 
 - Chaque page exporte `generateMetadata` via `pageMetadata` : sans lui, pas d'URL canonique ni d'aperçu.
