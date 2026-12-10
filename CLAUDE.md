@@ -8,6 +8,10 @@ et `BE-XX` (contrat d'API). Le relire plutôt que de supposer.
 
 Maquette et charte : `~/Téléchargements/maquette-diaspora-connect.html`, `Declinaison Diaspora connect.pdf`.
 
+**Logo** : la référence est `public/brand/` (SVG fournis par le client : logo rond, logo transparent,
+emblème). `BrandMark` reprend les tracés de `diaspora-embleme.svg`. Or du logo `#c4822b`, différent de
+l'or du thème `#c79a47` (maquette) — choix en attente côté client.
+
 ## Avancement
 
 Épique A — socle : **FE-A01** (sans Vercel : dépôt local, rien de poussé), **A02** (thème dans

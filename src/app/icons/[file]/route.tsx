@@ -42,7 +42,7 @@ export async function GET(_request: Request, { params }: { params: Promise<{ fil
         borderRadius: maskable ? 0 : size * 0.18,
       }}
     >
-      <BrandMark size={mark} background={BRAND.navy900} />
+      <BrandMark size={mark} />
     </div>,
     { width: size, height: size },
   );

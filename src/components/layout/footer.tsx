@@ -29,7 +29,7 @@ export async function Footer() {
     <footer className="bg-navy-950 text-navy-300">
       <div className="mx-auto flex max-w-[1180px] flex-col gap-8 px-4 py-10 sm:px-7 lg:flex-row lg:items-center lg:justify-between">
         <div className="flex items-center gap-3 text-white">
-          <BrandMark size={34} background="var(--color-navy-950)" />
+          <BrandMark size={34} />
           <span className="font-display text-xs font-light tracking-wordmark uppercase">{brand("name")}</span>
         </div>
         <nav aria-label={t("label")}>

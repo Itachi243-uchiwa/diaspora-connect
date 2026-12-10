@@ -40,7 +40,7 @@ export async function GET(_request: Request, { params }: { params: Promise<{ fil
       }}
     >
       <div style={{ display: "flex", alignItems: "center", gap: 28 }}>
-        <BrandMark size={120} background={BRAND.navy900} />
+        <BrandMark size={120} />
         <div style={{ display: "flex", flexDirection: "column" }}>
           <span style={{ fontSize: 34, letterSpacing: 12, textTransform: "uppercase" }}>{brand("name")}</span>
           <span style={{ fontSize: 18, letterSpacing: 6, color: BRAND.gold, textTransform: "uppercase" }}>
