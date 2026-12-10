@@ -29,13 +29,13 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
     <div className="relative">
       <EventBanner />
       <Hero />
+      <Ministry />
       <Journeys />
       <Figures />
       <FacesRibbon />
       <DiasporaIdSection />
       <Ecosystem />
       <Manifesto />
-      <Ministry />
       <Closing />
       <GoldThread />
       <StickySignup />
