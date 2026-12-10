@@ -16,15 +16,14 @@ export async function Ministry() {
         <figure data-reveal="mask" className="relative m-0">
           <div className="relative aspect-[4/5] overflow-hidden rounded-[28px] bg-sunken">
             <Image
-              src="/images/ministre-grace-kutino.jpg"
+              src="/images/ministre-grace-kutino-portrait.jpg"
               alt={t("portraitAlt")}
               fill
               sizes="(min-width: 1024px) 480px, 100vw"
-              className="object-cover"
+              className="object-cover object-[50%_20%]"
             />
             <div aria-hidden="true" className="absolute inset-x-0 bottom-0 h-1 bg-gold" />
           </div>
-          <figcaption className="mt-3 text-xs text-fg-soft">{t("photoCredit")}</figcaption>
         </figure>
 
         <div>

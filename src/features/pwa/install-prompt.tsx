@@ -40,9 +40,15 @@ export function InstallPrompt() {
   const pathname = usePathname();
   const [pages, setPages] = useState(0);
   useEffect(() => {
-    const seen = Number(sessionStorage.getItem("dc-pages") ?? "0") + 1;
-    sessionStorage.setItem("dc-pages", String(seen));
-    setPages(seen); // eslint-disable-line react-hooks/set-state-in-effect -- lecture de sessionStorage, côté client seulement
+    // Des chemins distincts, et non des passages : un effet rejoué (mode strict, retour sur la
+    // même page) ne doit pas compter pour une deuxième page.
+    let paths: string[] = [];
+    try {
+      paths = JSON.parse(sessionStorage.getItem("dc-paths") ?? "[]") as string[];
+    } catch {}
+    if (!paths.includes(pathname)) paths.push(pathname);
+    sessionStorage.setItem("dc-paths", JSON.stringify(paths));
+    setPages(paths.length); // eslint-disable-line react-hooks/set-state-in-effect -- lecture de sessionStorage, côté client seulement
   }, [pathname]);
 
   useEffect(() => {

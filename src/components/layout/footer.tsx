@@ -2,6 +2,7 @@ import { cacheLife } from "next/cache";
 import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { BrandMark } from "./brand-mark";
+import { DotBand } from "./dot-band";
 import { NAV_ITEMS } from "./nav-items";
 import { DrcFlag } from "@/components/brand/drc-flag";
 
@@ -39,6 +40,7 @@ export async function Footer() {
 
   return (
     <footer className="border-t border-line bg-sunken text-fg-soft">
+      <DotBand />
       <div className="container-page grid gap-14 py-20 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
         <div className="max-w-sm">
           <div className="flex items-center gap-4 text-fg">

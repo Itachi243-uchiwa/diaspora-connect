@@ -310,8 +310,74 @@
       ],
       "cta": "Voir Pitch ton projet",
       "portraitAlt": "Grâce Emie Kutino, ministre de la Jeunesse et de l'Éveil patriotique, lors d'une intervention publique.",
-      "photoCredit": "Photo : Agence congolaise de presse (ACP).",
       "flag": "Drapeau de la République démocratique du Congo"
+    },
+    "trust": {
+      "kicker": "Vos données",
+      "title": "Votre accord, service par service.",
+      "lead": "Quand un service vous propose de vous connecter avec Diaspora ID, il vous dit ce qu'il demande, et vous décidez. Essayez : l'écran ci-contre est celui que vous verrez.",
+      "promises": {
+        "see": {
+          "name": "Tout voir avant d'accepter",
+          "body": "Chaque service affiche ce qu'il demande, en langage clair, en distinguant l'obligatoire du facultatif."
+        },
+        "minimum": {
+          "name": "Le strict nécessaire",
+          "body": "Un service ne reçoit que ce que vous avez autorisé. Jamais votre mot de passe."
+        },
+        "revoke": {
+          "name": "Un accord qui se reprend",
+          "body": "Retirez l'accès d'un service depuis votre espace, quand vous le souhaitez."
+        },
+        "erase": {
+          "name": "Un effacement réel",
+          "body": "Supprimer votre compte efface vos données. Votre identifiant DC n'est jamais réattribué."
+        }
+      },
+      "noKyc": "Diaspora ID ne vous demande aucune pièce d'identité : c'est un compte, pas un document officiel.",
+      "demo": {
+        "address": "id.diasporaconnect.cd/autorisation",
+        "appInitial": "T",
+        "app": "Diaspora Talent",
+        "asks": "souhaite accéder à votre compte Diaspora ID.",
+        "required": "Nécessaire au service",
+        "optional": "Facultatif",
+        "scopes": {
+          "name": "Votre nom et votre prénom",
+          "picture": "Votre photo de profil",
+          "assurance": "Votre niveau de compte (adresse confirmée)",
+          "email": "Votre adresse e-mail"
+        },
+        "deny": "Refuser",
+        "allow": "Autoriser",
+        "allowedTitle": "Accès autorisé.",
+        "allowedBody": "Voici, mot pour mot, ce que Diaspora Talent reçoit :",
+        "deniedTitle": "Accès refusé.",
+        "deniedBody": "Diaspora Talent ne reçoit aucune donnée. Vous revenez simplement sur le service.",
+        "again": "Recommencer",
+        "caption": "Démonstration : rien n'est envoyé."
+      }
+    },
+    "partners": {
+      "kicker": "Services partenaires",
+      "title": "Branchez votre service sur Diaspora ID.",
+      "lead": "Ministères, entreprises, associations : vos utilisateurs se connectent avec leur compte Diaspora ID, et vous recevez un profil confirmé, sans gérer de mots de passe.",
+      "facts": {
+        "standard": {
+          "name": "OpenID Connect.",
+          "body": "Le protocole standard, avec PKCE : vos bibliothèques habituelles fonctionnent telles quelles."
+        },
+        "stable": {
+          "name": "Un identifiant stable.",
+          "body": "Le sub vaut l'identifiant DC du membre : il ne change pas et n'est jamais réattribué."
+        },
+        "consent": {
+          "name": "Le consentement est géré pour vous.",
+          "body": "Le membre voit ce que vous demandez et accepte une fois ; vous n'avez aucun écran à construire."
+        }
+      },
+      "cta": "Devenir partenaire",
+      "caption": "Réponse réelle de l'API pour le scope profile.basic. Un champ non autorisé est absent, jamais vide."
     }
   },
   "Placeholder": {

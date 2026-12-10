@@ -13,6 +13,8 @@ import { Hero } from "@/features/home/hero";
 import { Journeys } from "@/features/home/journeys";
 import { Manifesto } from "@/features/home/manifesto";
 import { Ministry } from "@/features/home/ministry";
+import { Partners } from "@/features/home/partners";
+import { Trust } from "@/features/home/trust";
 import { pageMetadata } from "@/lib/seo/metadata";
 
 export async function generateMetadata({ params }: PageProps<"/[locale]">): Promise<Metadata> {
@@ -24,7 +26,7 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
   const { locale } = await params;
   setRequestLocale(locale as Locale);
   // L'ordre raconte un trajet : l'accroche, la preuve, l'intention, l'identité, les services,
-  // la vision, l'arrivée.
+  // la confiance, les services, les partenaires, la vision, l'arrivée.
   return (
     <div className="relative">
       <EventBanner />
@@ -34,7 +36,9 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
       <Figures />
       <FacesRibbon />
       <DiasporaIdSection />
+      <Trust />
       <Ecosystem />
+      <Partners />
       <Manifesto />
       <Closing />
       <GoldThread />
