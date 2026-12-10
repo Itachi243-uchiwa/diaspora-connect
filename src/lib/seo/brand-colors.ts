@@ -5,5 +5,5 @@ export const BRAND = {
   navy900: "#061433",
   navy700: "#122c63",
   navy200: "#b9c6e2",
-  gold: "#c79a47",
+  gold: "#c4822b",
 } as const;
