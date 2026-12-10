@@ -1,5 +1,6 @@
 "use client";
 
+import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { useTranslations } from "next-intl";
 import { Button } from "@/components/ui/button";
@@ -34,13 +35,23 @@ export function InstallPrompt() {
   // N'apparaît qu'après un premier défilement : jamais par-dessus le message d'accueil.
   const [engaged, setEngaged] = useState(false);
 
+  // Proposée à partir de la deuxième page vue dans la session : un visiteur qui revient, pas
+  // quelqu'un qui découvre le site.
+  const pathname = usePathname();
+  const [pages, setPages] = useState(0);
+  useEffect(() => {
+    const seen = Number(sessionStorage.getItem("dc-pages") ?? "0") + 1;
+    sessionStorage.setItem("dc-pages", String(seen));
+    setPages(seen); // eslint-disable-line react-hooks/set-state-in-effect -- lecture de sessionStorage, côté client seulement
+  }, [pathname]);
+
   useEffect(() => {
     const onScroll = () => {
-      if (window.scrollY > window.innerHeight) setEngaged(true);
+      if (pages >= 2 && window.scrollY > window.innerHeight * 0.5) setEngaged(true);
     };
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
-  }, []);
+  }, [pages]);
 
   useEffect(() => {
     function onBeforeInstall(event: Event) {

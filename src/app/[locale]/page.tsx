@@ -7,6 +7,8 @@ import { Ecosystem } from "@/features/home/ecosystem";
 import { EventBanner } from "@/features/home/event-banner";
 import { GoldThread } from "@/features/home/gold-thread";
 import { StickySignup } from "@/features/home/sticky-signup";
+import { WordBand } from "@/features/home/word-band";
+import { FacesRibbon } from "@/features/home/faces-ribbon";
 import { Figures } from "@/features/home/figures";
 import { Hero } from "@/features/home/hero";
 import { Journeys } from "@/features/home/journeys";
@@ -27,8 +29,10 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
     <div className="relative">
       <EventBanner />
       <Hero />
-      <Figures />
+      <WordBand />
       <Journeys />
+      <Figures />
+      <FacesRibbon />
       <DiasporaIdSection />
       <Ecosystem />
       <Manifesto />

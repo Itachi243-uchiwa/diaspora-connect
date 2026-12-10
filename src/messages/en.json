@@ -275,7 +275,8 @@
           "label": "population growth per year"
         }
       },
-      "source": "Source: Diaspora Connect brief, 2026."
+      "source": "Source: Diaspora Connect brief, 2026.",
+      "legend": "Each dot stands for 1% of the population: a large, young and increasingly connected country."
     },
     "manifesto": {
       "governance": "Diaspora Connect is run by the DRC Youth Embassy, under the leadership of the Ministry of Youth and Patriotic Awakening.",
@@ -286,6 +287,14 @@
       "title": "The talent is already here. So are the opportunities. Our mission is to connect them.",
       "cta": "Create my Diaspora ID",
       "secondary": "Write to us"
+    },
+    "band": {
+      "words": ["Return", "Build", "Invest", "Study", "Work", "Create", "Pass it on"]
+    },
+    "faces": {
+      "title": "They are already building tomorrow's Congo.",
+      "cta": "Discover Pitch ton projet",
+      "finalist": "Pitch ton projet finalist"
     }
   },
   "Placeholder": {

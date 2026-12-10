@@ -1,11 +1,15 @@
 "use client";
 
+import { gsap } from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useTranslations } from "next-intl";
-import { useId, useState, type CSSProperties, type ReactNode } from "react";
+import { useEffect, useId, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { ButtonLink, buttonClasses } from "@/components/ui/button";
 import { signupStartAttributes } from "@/features/analytics/track";
 import { DIASPORA_CITIES, INTENTS, type CityId, type Intent } from "./diaspora-cities";
 import { GlobeStage } from "./globe/globe-stage";
+
+gsap.registerPlugin(ScrollTrigger);
 
 const delay = (ms: number) => ({ "--delay": `${ms}ms` }) as CSSProperties;
 
@@ -67,19 +71,41 @@ export function HeroInteractive({ children }: { children: ReactNode }) {
   // Tant que le visiteur n'a rien choisi, tous les fils vivent ; ensuite, seul le sien.
   const [touched, setTouched] = useState(false);
 
+  const globe = useRef<HTMLDivElement>(null);
+  const content = useRef<HTMLDivElement>(null);
+
+  // En quittant le hero, le globe s'avance et tourne, le texte s'efface vers le haut.
+  useEffect(() => {
+    const section = globe.current?.closest("section");
+    if (!section) return;
+    const media = gsap.matchMedia();
+    media.add("(prefers-reduced-motion: no-preference)", () => {
+      const trigger = { trigger: section, start: "top top", end: "bottom top", scrub: 0.6 };
+      gsap.to(globe.current, { scale: 1.35, yPercent: 12, rotate: -8, ease: "none", scrollTrigger: trigger });
+      gsap.to(content.current, { yPercent: -18, opacity: 0, ease: "none", scrollTrigger: trigger });
+    });
+    return () => media.revert();
+  }, []);
+
   const cityIndex = DIASPORA_CITIES.findIndex((candidate) => candidate.id === city);
   const country = cityIndex >= 0 ? DIASPORA_CITIES[cityIndex].country : undefined;
 
   return (
     <>
-      <div className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[min(100svh,960px)] opacity-35 lg:left-[47%] lg:opacity-100">
+      <div
+        ref={globe}
+        className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[min(100svh,960px)] opacity-35 lg:left-[47%] lg:opacity-100"
+      >
         <div className="absolute inset-0 translate-y-[30%] scale-[1.2] lg:translate-x-[7%] lg:translate-y-0 lg:scale-100">
           <GlobeStage focus={touched && cityIndex >= 0 ? cityIndex : null} />
         </div>
         <p className="sr-only">{t("globe")}</p>
       </div>
 
-      <div className="container-page flex min-h-[min(calc(100svh-72px),888px)] flex-col justify-center pt-16 pb-16 lg:pb-24">
+      <div
+        ref={content}
+        className="container-page flex min-h-[min(calc(100svh-72px),888px)] flex-col justify-center pt-16 pb-16 lg:pb-24"
+      >
         {children}
 
         <p

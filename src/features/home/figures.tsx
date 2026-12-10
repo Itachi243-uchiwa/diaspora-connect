@@ -7,13 +7,20 @@ import { useEffect, useRef } from "react";
 
 gsap.registerPlugin(ScrollTrigger);
 
-// Trois chiffres, pas six : ceux qui parlent à quelqu'un qui pense à revenir ou investir.
-const KEYS = ["population", "youth", "internet"] as const;
+/**
+ * Chaque figure : sa valeur, et la part de la population qu'elle représente — un point vaut 1 %.
+ * Internautes : 34 millions sur 112,8, soit 30 points.
+ */
+const FIGURES = [
+  { key: "population", dots: 100 },
+  { key: "youth", dots: 70 },
+  { key: "internet", dots: 30 },
+] as const;
 
 /**
- * FE-B02 — chiffres clés, sources affichées dessous. Les valeurs sont écrites en clair dans
- * le HTML (lisibles sans JavaScript, et par les moteurs) ; le décompte ne fait que les rejouer
- * une fois, à l'entrée à l'écran.
+ * FE-B02 — la RDC en chiffres, rendue visible : trois grilles de cent points, les mêmes points
+ * que le globe, qui s'allument en or au défilement pendant que les valeurs défilent. Les valeurs
+ * sont écrites dans le HTML : lisibles sans JavaScript et sans animation.
  */
 export function Figures() {
   const t = useTranslations("Home.figures");
@@ -22,57 +29,94 @@ export function Figures() {
 
   useEffect(() => {
     const element = root.current;
-    if (!element || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const format = new Intl.NumberFormat(locale);
-    const context = gsap.context(() => {
-      element.querySelectorAll<HTMLElement>("[data-count]").forEach((node) => {
-        const target = Number(node.dataset.count);
-        const decimals = (node.dataset.count?.split(".")[1] ?? "").length;
+    if (!element) return;
+    const media = gsap.matchMedia();
+    media.add("(prefers-reduced-motion: no-preference)", () => {
+      const format = new Intl.NumberFormat(locale);
+      element.querySelectorAll<HTMLElement>("[data-figure]").forEach((figure) => {
+        const dots = figure.querySelectorAll("[data-on]");
+        const counter = figure.querySelector<HTMLElement>("[data-count]");
+        const target = Number(counter?.dataset.count ?? 0);
+        const decimals = (counter?.dataset.count?.split(".")[1] ?? "").length;
         const state = { value: 0 };
-        gsap.to(state, {
-          value: target,
-          duration: 2,
-          ease: "power3.out",
-          scrollTrigger: { trigger: element, start: "top 75%", once: true },
-          onUpdate: () => {
-            node.textContent = format.format(Number(state.value.toFixed(decimals)));
-          },
-        });
+        const timeline = gsap.timeline({ scrollTrigger: { trigger: figure, start: "top 78%", once: true } });
+        timeline
+          .from(
+            dots,
+            { scale: 0, opacity: 0, duration: 0.5, ease: "back.out(2.4)", stagger: { each: 0.012, from: "start" } },
+            0,
+          )
+          .to(
+            state,
+            {
+              value: target,
+              duration: 1.8,
+              ease: "power3.out",
+              onUpdate: () => {
+                if (counter) counter.textContent = format.format(Number(state.value.toFixed(decimals)));
+              },
+            },
+            0,
+          );
       });
-    }, element);
-    return () => context.revert();
+    });
+    return () => media.revert();
   }, [locale]);
 
   return (
-    <section ref={root} aria-labelledby="chiffres-titre" className="container-page py-28 lg:py-36">
-      <p className="m-0 text-sm text-accent">{t("kicker")}</p>
-      <h2
-        data-reveal="rise"
-        id="chiffres-titre"
-        className="mt-5 max-w-[18ch] text-[clamp(2rem,3.6vw,3.4rem)] leading-[1.08]"
-      >
-        {t("title")}
-      </h2>
-      <dl className="m-0 mt-16 grid gap-x-10 gap-y-14 sm:grid-cols-2 lg:grid-cols-3">
-        {KEYS.map((key) => {
-          const raw = t(`items.${key}.value`);
-          return (
-            <div key={key} className="flex flex-col-reverse border-t border-line pt-6">
-              <dt className="mt-3 max-w-[26ch] text-[15px] leading-relaxed text-fg-soft">{t(`items.${key}.label`)}</dt>
-              <dd className="m-0 flex items-baseline gap-2 font-display font-normal">
-                <span
-                  data-count={raw.replace(",", ".")}
-                  className="text-[clamp(3rem,5.4vw,4.8rem)] leading-none tabular-nums"
-                >
-                  {raw}
-                </span>
-                <span className="text-xl text-fg-soft">{t(`items.${key}.unit`)}</span>
-              </dd>
-            </div>
-          );
-        })}
-      </dl>
-      <p className="mt-12 max-w-[70ch] text-xs leading-relaxed text-fg-soft">{t("source")}</p>
+    <section
+      ref={root}
+      aria-labelledby="chiffres-titre"
+      className="dark relative overflow-hidden bg-sunken py-28 text-fg lg:py-36"
+    >
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-kuba opacity-[0.04]" />
+      <div className="relative container-page">
+        <div className="grid gap-6 lg:grid-cols-2 lg:items-end">
+          <div>
+            <p className="m-0 text-sm text-accent">{t("kicker")}</p>
+            <h2
+              id="chiffres-titre"
+              data-reveal="rise"
+              className="mt-5 mb-0 max-w-[16ch] text-[clamp(2.2rem,4vw,3.8rem)] leading-[1.05]"
+            >
+              {t("title")}
+            </h2>
+          </div>
+          <p className="m-0 max-w-[40ch] text-fg-soft lg:justify-self-end">{t("legend")}</p>
+        </div>
+
+        <dl className="m-0 mt-20 grid gap-16 md:grid-cols-3 md:gap-10">
+          {FIGURES.map(({ key, dots }) => {
+            const raw = t(`items.${key}.value`);
+            return (
+              <div key={key} data-figure className="flex flex-col">
+                <div aria-hidden="true" className="grid w-full max-w-[200px] grid-cols-10 gap-[5px] md:max-w-[280px] md:gap-[7px]">
+                  {Array.from({ length: 100 }, (_, index) => (
+                    <span
+                      key={index}
+                      {...(index < dots ? { "data-on": "" } : {})}
+                      className={`aspect-square rounded-full ${index < dots ? "bg-gold" : "bg-fg/12"}`}
+                    />
+                  ))}
+                </div>
+                <dd className="order-first m-0 mb-8 flex items-baseline gap-2 font-display">
+                  <span
+                    data-count={raw.replace(",", ".")}
+                    className="text-[clamp(3.6rem,6.4vw,6rem)] leading-none tracking-[-0.03em] tabular-nums"
+                  >
+                    {raw}
+                  </span>
+                  <span className="text-2xl text-accent">{t(`items.${key}.unit`)}</span>
+                </dd>
+                <dt className="mt-6 max-w-[24ch] text-[15px] leading-relaxed text-fg-soft">
+                  {t(`items.${key}.label`)}
+                </dt>
+              </div>
+            );
+          })}
+        </dl>
+        <p className="mt-16 mb-0 text-xs text-fg-soft">{t("source")}</p>
+      </div>
     </section>
   );
 }

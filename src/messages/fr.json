@@ -275,7 +275,8 @@
           "label": "de croissance démographique par an"
         }
       },
-      "source": "Source : dossier Diaspora Connect, 2026."
+      "source": "Source : dossier Diaspora Connect, 2026.",
+      "legend": "Chaque point représente 1 % de la population : une jeunesse nombreuse, de plus en plus connectée."
     },
     "manifesto": {
       "governance": "Diaspora Connect est porté par l'Ambassade de la Jeunesse RDC, sous l'impulsion du ministère de la Jeunesse et de l'Éveil patriotique.",
@@ -286,6 +287,14 @@
       "title": "Les talents existent déjà. Les opportunités aussi. Notre mission est de les connecter.",
       "cta": "Créer mon Diaspora ID",
       "secondary": "Nous écrire"
+    },
+    "band": {
+      "words": ["Revenir", "Entreprendre", "Investir", "Étudier", "Travailler", "Bâtir", "Transmettre"]
+    },
+    "faces": {
+      "title": "Ils bâtissent déjà le Congo de demain.",
+      "cta": "Découvrir Pitch ton projet",
+      "finalist": "Finaliste Pitch ton projet"
     }
   },
   "Placeholder": {

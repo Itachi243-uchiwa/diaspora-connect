@@ -136,6 +136,19 @@ function LaunchAlert({ module }: { module: ModuleKey }) {
   );
 }
 
+/** Inclinaison au pointeur : la carte suit la main, à peine. Rien sous « mouvement réduit ». */
+function tilt(event: React.PointerEvent<HTMLElement>) {
+  if (event.pointerType !== "mouse" || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const box = event.currentTarget.getBoundingClientRect();
+  const x = (event.clientX - box.left) / box.width - 0.5;
+  const y = (event.clientY - box.top) / box.height - 0.5;
+  event.currentTarget.style.transform = `perspective(900px) rotateY(${x * 7}deg) rotateX(${-y * 7}deg) translateY(-4px)`;
+}
+
+function untilt(event: React.PointerEvent<HTMLElement>) {
+  event.currentTarget.style.transform = "";
+}
+
 // Les trois services mis au vote en premier. À ajuster avec Diaspora Connect.
 const FEATURED: ModuleKey[] = ["talent", "business", "invest"];
 
@@ -196,8 +209,10 @@ export function Ecosystem({ header = true }: { header?: boolean }) {
               <button
                 type="button"
                 onClick={() => openModule(key)}
+                onPointerMove={tilt}
+                onPointerLeave={untilt}
                 aria-haspopup="dialog"
-                className="group flex h-full min-h-80 w-full flex-col justify-between gap-10 rounded-[28px] border border-line bg-raised p-8 text-left transition-colors duration-500 hover:border-gold/60"
+                className="group flex h-full min-h-80 w-full flex-col justify-between gap-10 rounded-[28px] border border-line bg-raised p-8 text-left transition-[transform,border-color] duration-500 ease-luxe will-change-transform hover:border-gold/60"
               >
                 <span className="text-accent">
                   <ModuleIcon name={key} />

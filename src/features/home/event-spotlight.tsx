@@ -10,7 +10,7 @@ const STATS = [
   { value: "200", key: "funded" },
 ] as const;
 
-const FINALISTS = [
+export const FINALISTS = [
   { file: "tolini", name: "Pitie Tolini Lilanga", province: "Kinshasa" },
   { file: "mudiantu", name: "Patient Mudiantu Nsanga", province: "Haut-Katanga" },
   { file: "lyeke", name: "Kesia Lyeke Mbuli", province: "Kinshasa" },

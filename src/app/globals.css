@@ -172,9 +172,10 @@
       clip-path 1.6s var(--ease-luxe);
     transition-delay: var(--delay, 0ms);
   }
+  /* Pas de clip-path ici : il réduirait à zéro la surface que mesure l'IntersectionObserver. */
   .js-reveal [data-reveal="rise"]:not([data-shown]) {
     opacity: 0;
-    transform: translateY(32px);
+    transform: translateY(56px) skewY(2.5deg);
   }
   .js-reveal [data-reveal="mask"] {
     clip-path: inset(0 0 0 0 round 28px);
