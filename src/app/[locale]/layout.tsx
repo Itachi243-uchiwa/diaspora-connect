@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Montserrat, Plus_Jakarta_Sans } from "next/font/google";
 import { notFound } from "next/navigation";
 import { hasLocale, NextIntlClientProvider } from "next-intl";
@@ -6,7 +6,10 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Footer } from "@/components/layout/footer";
 import { Header } from "@/components/layout/header";
 import { OrganizationJsonLd } from "@/components/seo/organization-json-ld";
+import { InstallPrompt } from "@/features/pwa/install-prompt";
+import { ServiceWorkerRegistrar } from "@/features/pwa/service-worker-registrar";
 import { routing } from "@/i18n/routing";
+import { BRAND } from "@/lib/seo/brand-colors";
 import { pageMetadata } from "@/lib/seo/metadata";
 import { SITE_URL } from "@/lib/seo/site";
 import "../globals.css";
@@ -25,6 +28,8 @@ const jakarta = Plus_Jakarta_Sans({
   display: "swap",
 });
 
+export const viewport: Viewport = { themeColor: BRAND.navy900 };
+
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));
 }
@@ -38,6 +43,8 @@ export async function generateMetadata({ params }: LayoutProps<"/[locale]">): Pr
     metadataBase: SITE_URL,
     title: { default: t("title"), template: `%s · ${t("siteName")}` },
     applicationName: t("siteName"),
+    appleWebApp: { capable: true, title: t("siteName"), statusBarStyle: "black-translucent" },
+    icons: { apple: "/icons/apple-touch-icon.png" },
   };
 }
 
@@ -62,7 +69,9 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
             {children}
           </main>
           <Footer />
+          <InstallPrompt />
         </NextIntlClientProvider>
+        <ServiceWorkerRegistrar />
         <OrganizationJsonLd locale={locale} />
       </body>
     </html>

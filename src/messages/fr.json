@@ -58,5 +58,11 @@
     "close": "Fermer",
     "required": "obligatoire",
     "loading": "Chargement…"
+  },
+  "Install": {
+    "title": "Installer Diaspora Connect",
+    "body": "Ajoutez l'application à votre écran d'accueil : elle s'ouvre comme une application et garde les pages consultées hors ligne.",
+    "install": "Installer",
+    "later": "Plus tard"
   }
 }

@@ -58,5 +58,11 @@
     "close": "Close",
     "required": "required",
     "loading": "Loading…"
+  },
+  "Install": {
+    "title": "Install Diaspora Connect",
+    "body": "Add the app to your home screen: it opens like an app and keeps visited pages available offline.",
+    "install": "Install",
+    "later": "Not now"
   }
 }
