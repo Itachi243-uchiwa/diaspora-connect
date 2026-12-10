@@ -3,6 +3,7 @@ import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { BrandMark } from "./brand-mark";
 import { NAV_ITEMS } from "./nav-items";
+import { DrcFlag } from "@/components/brand/drc-flag";
 
 // Pages légales (FE-B07) : accessibles depuis toutes les pages.
 const LEGAL_LINKS = [
@@ -49,6 +50,10 @@ export async function Footer() {
           </div>
           <p className="mt-8 font-display text-xl leading-snug font-normal text-fg">{brand("motto")}</p>
           <p className="mt-6 text-sm leading-relaxed">{t("institution")}</p>
+          <p className="mt-6 flex items-center gap-3 text-sm text-fg">
+            <DrcFlag className="h-5 w-auto rounded-[2px] ring-1 ring-line" />
+            {t("country")}
+          </p>
         </div>
 
         <nav aria-label={t("siteLabel")}>

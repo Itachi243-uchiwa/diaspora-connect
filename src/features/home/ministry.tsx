@@ -1,6 +1,6 @@
 import Image from "next/image";
 import { getTranslations } from "next-intl/server";
-import { BrandMark } from "@/components/layout/brand-mark";
+import { DrcFlag } from "@/components/brand/drc-flag";
 import { Link } from "@/i18n/navigation";
 
 /**
@@ -37,9 +37,7 @@ export async function Ministry() {
             {t("title")}
           </h2>
           <div className="mt-10 flex items-center gap-5 border-y border-line py-6">
-            <span className="text-fg">
-              <BrandMark size={52} />
-            </span>
+            <DrcFlag className="h-10 w-auto shrink-0 rounded-[3px] ring-1 ring-line" label={t("flag")} />
             <div>
               <p className="m-0 font-display text-2xl">{t("name")}</p>
               <p className="m-0 mt-1 text-sm text-fg-soft">{t("role")}</p>

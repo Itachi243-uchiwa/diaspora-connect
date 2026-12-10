@@ -23,6 +23,8 @@ const PRIVATE_PREFIXES = [
   "/espace",
   "/admin",
   "/connexion",
+  "/mot-de-passe-oublie",
+  "/reinitialisation",
   "/inscription",
   "/verification-email",
   "/bienvenue",

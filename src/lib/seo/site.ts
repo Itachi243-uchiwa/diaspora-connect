@@ -32,6 +32,8 @@ export const PRIVATE_PATHS = [
   "/espace",
   "/admin",
   "/connexion",
+  "/mot-de-passe-oublie",
+  "/reinitialisation",
   "/inscription",
   "/verification-email",
   "/bienvenue",

@@ -38,7 +38,8 @@
     "siteLabel": "The site",
     "legal": "Legal information",
     "follow": "Follow us",
-    "write": "Write to us"
+    "write": "Write to us",
+    "country": "Democratic Republic of the Congo"
   },
   "Home": {
     "hero": {
@@ -309,7 +310,8 @@
       ],
       "cta": "See Pitch ton projet",
       "portraitAlt": "Grâce Emie Kutino, Minister of Youth and Patriotic Awakening, speaking in public.",
-      "photoCredit": "Photo: Congolese Press Agency (ACP)."
+      "photoCredit": "Photo: Congolese Press Agency (ACP).",
+      "flag": "Flag of the Democratic Republic of the Congo"
     }
   },
   "Placeholder": {
@@ -773,6 +775,73 @@
       "missingTitle": "Your address is confirmed",
       "missingBody": "Sign in to find your DC identifier and complete your profile.",
       "signIn": "Sign in"
+    }
+  },
+  "Auth": {
+    "meta": {
+      "login": "Sign in",
+      "forgot": "Forgot password",
+      "reset": "New password",
+      "space": "My space"
+    },
+    "login": {
+      "title": "Sign in",
+      "lead": "With the email address and password of your Diaspora ID.",
+      "email": "Email address",
+      "password": "Password",
+      "forgot": "Forgot your password?",
+      "submit": "Sign in",
+      "signingIn": "Signing in…",
+      "noAccount": "No account yet?",
+      "signUp": "Create my Diaspora ID",
+      "invalid": "Incorrect email address or password.",
+      "invalidHelp": "Just signed up? Your address must first be confirmed with the link sent by email.",
+      "resend": "Resend the confirmation link",
+      "resent": "If a pending account matches this address, a new link is on its way.",
+      "locked": "Too many attempts. For your security, sign-in is blocked for {minutes, plural, one {# minute} other {# minutes}}. Try again then, or reset your password.",
+      "network": "The service is not responding. Check your connection and try again.",
+      "other": "Sign-in did not go through. Try again in a moment.",
+      "resetDone": "Your password has been changed. Sign in with the new one.",
+      "support": "Account suspended or trouble signing in? <contact>Contact the team</contact>."
+    },
+    "forgot": {
+      "title": "Forgot password",
+      "lead": "Enter your address: we will send you a link to choose a new password.",
+      "email": "Email address",
+      "invalid": "Enter a valid email address.",
+      "submit": "Get the link",
+      "sending": "Sending…",
+      "limited": "Too many requests. Try again in a few minutes.",
+      "back": "Back to sign in",
+      "sentTitle": "Check your inbox",
+      "sentBody": "If an account matches this address, a link has just been sent. It is valid for one hour."
+    },
+    "reset": {
+      "title": "New password",
+      "lead": "Choose a password you do not use anywhere else. Your other sessions will be closed.",
+      "confirmation": "Confirm password",
+      "submit": "Save password",
+      "saving": "Saving…",
+      "short": "The password must be at least 10 characters.",
+      "weak": "This password is not accepted. Choose another one.",
+      "mismatch": "The two passwords do not match.",
+      "other": "The password could not be saved. Try again.",
+      "expiredTitle": "This link has expired",
+      "expiredBody": "Reset links are valid for one hour. Ask for a new one.",
+      "invalidTitle": "This link is no longer valid",
+      "invalidBody": "It has already been used or is incomplete. Ask for a new link.",
+      "newLink": "Ask for a new link"
+    },
+    "space": {
+      "kicker": "My space",
+      "hello": "Hello, {name}.",
+      "idLabel": "Your DC identifier",
+      "name": "Name",
+      "email": "Email address",
+      "soon": "Your profile, connected services and preferences are coming here very soon.",
+      "signOut": "Sign out",
+      "loading": "Loading your space…",
+      "error": "Your space could not be loaded. Try again in a moment."
     }
   }
 }

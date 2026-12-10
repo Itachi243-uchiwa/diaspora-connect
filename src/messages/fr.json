@@ -38,7 +38,8 @@
     "siteLabel": "Le site",
     "legal": "Informations légales",
     "follow": "Nous suivre",
-    "write": "Nous écrire"
+    "write": "Nous écrire",
+    "country": "République démocratique du Congo"
   },
   "Home": {
     "hero": {
@@ -309,7 +310,8 @@
       ],
       "cta": "Voir Pitch ton projet",
       "portraitAlt": "Grâce Emie Kutino, ministre de la Jeunesse et de l'Éveil patriotique, lors d'une intervention publique.",
-      "photoCredit": "Photo : Agence congolaise de presse (ACP)."
+      "photoCredit": "Photo : Agence congolaise de presse (ACP).",
+      "flag": "Drapeau de la République démocratique du Congo"
     }
   },
   "Placeholder": {
@@ -775,6 +777,73 @@
       "missingTitle": "Votre adresse est confirmée",
       "missingBody": "Connectez-vous pour retrouver votre identifiant DC et compléter votre profil.",
       "signIn": "Se connecter"
+    }
+  },
+  "Auth": {
+    "meta": {
+      "login": "Se connecter",
+      "forgot": "Mot de passe oublié",
+      "reset": "Nouveau mot de passe",
+      "space": "Mon espace"
+    },
+    "login": {
+      "title": "Se connecter",
+      "lead": "Avec l'adresse e-mail et le mot de passe de votre Diaspora ID.",
+      "email": "Adresse e-mail",
+      "password": "Mot de passe",
+      "forgot": "Mot de passe oublié ?",
+      "submit": "Se connecter",
+      "signingIn": "Connexion…",
+      "noAccount": "Pas encore de compte ?",
+      "signUp": "Créer mon Diaspora ID",
+      "invalid": "Adresse e-mail ou mot de passe incorrect.",
+      "invalidHelp": "Vous venez de vous inscrire ? Votre adresse doit d'abord être confirmée avec le lien reçu par e-mail.",
+      "resend": "Renvoyer le lien de confirmation",
+      "resent": "Si un compte en attente correspond à cette adresse, un nouveau lien vient de partir.",
+      "locked": "Trop de tentatives. Par sécurité, la connexion est bloquée pendant {minutes, plural, one {# minute} other {# minutes}}. Réessayez ensuite, ou réinitialisez votre mot de passe.",
+      "network": "Le service ne répond pas. Vérifiez votre connexion et réessayez.",
+      "other": "La connexion n'a pas abouti. Réessayez dans un instant.",
+      "resetDone": "Votre mot de passe est modifié. Connectez-vous avec le nouveau.",
+      "support": "Compte suspendu ou problème d'accès ? <contact>Contactez l'équipe</contact>."
+    },
+    "forgot": {
+      "title": "Mot de passe oublié",
+      "lead": "Indiquez votre adresse : nous vous envoyons un lien pour choisir un nouveau mot de passe.",
+      "email": "Adresse e-mail",
+      "invalid": "Indiquez une adresse e-mail valide.",
+      "submit": "Recevoir le lien",
+      "sending": "Envoi…",
+      "limited": "Trop de demandes. Réessayez dans quelques minutes.",
+      "back": "Retour à la connexion",
+      "sentTitle": "Vérifiez votre boîte mail",
+      "sentBody": "Si un compte correspond à cette adresse, un lien vient de vous être envoyé. Il est valable une heure."
+    },
+    "reset": {
+      "title": "Nouveau mot de passe",
+      "lead": "Choisissez un mot de passe que vous n'utilisez nulle part ailleurs. Vos autres sessions seront fermées.",
+      "confirmation": "Confirmer le mot de passe",
+      "submit": "Enregistrer le mot de passe",
+      "saving": "Enregistrement…",
+      "short": "Le mot de passe doit compter au moins 10 caractères.",
+      "weak": "Ce mot de passe n'est pas accepté. Choisissez-en un autre.",
+      "mismatch": "Les deux mots de passe ne correspondent pas.",
+      "other": "Le mot de passe n'a pas pu être enregistré. Réessayez.",
+      "expiredTitle": "Ce lien a expiré",
+      "expiredBody": "Les liens de réinitialisation sont valables une heure. Demandez-en un nouveau.",
+      "invalidTitle": "Ce lien n'est plus valable",
+      "invalidBody": "Il a déjà servi ou il est incomplet. Demandez un nouveau lien.",
+      "newLink": "Demander un nouveau lien"
+    },
+    "space": {
+      "kicker": "Mon espace",
+      "hello": "Bonjour, {name}.",
+      "idLabel": "Votre identifiant DC",
+      "name": "Nom",
+      "email": "Adresse e-mail",
+      "soon": "Votre profil, vos services connectés et vos préférences arrivent ici très bientôt.",
+      "signOut": "Se déconnecter",
+      "loading": "Chargement de votre espace…",
+      "error": "Votre espace n'a pas pu être chargé. Réessayez dans un instant."
     }
   }
 }

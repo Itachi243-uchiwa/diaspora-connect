@@ -6,12 +6,14 @@ import { LanguageSwitcher } from "./language-switcher";
 import { MobileMenu } from "./mobile-menu";
 import { NavLinks } from "./nav-links";
 import { signupStartAttributes } from "@/features/analytics/track";
+import { DrcBand } from "@/components/brand/drc-flag";
 
 export async function Header() {
   const t = await getTranslations("Nav");
 
   return (
     <header className="sticky top-0 z-40 border-b border-line bg-canvas/75 backdrop-blur-xl backdrop-saturate-150">
+      <DrcBand />
       <div className="relative container-page flex h-[72px] items-center justify-between gap-6">
         <Brand />
         <nav aria-label={t("label")} className="hidden xl:block">

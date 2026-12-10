@@ -6,7 +6,14 @@
  */
 
 export type ApiErrorDetail = { field: string | null; issue: string };
-export type ApiError = { code: string; message: string; details: ApiErrorDetail[]; status: number };
+export type ApiError = {
+  code: string;
+  message: string;
+  details: ApiErrorDetail[];
+  status: number;
+  /** Secondes avant de pouvoir réessayer (en-tête Retry-After), pour un verrouillage. */
+  retryAfter?: number;
+};
 
 export type ApiResult<T> = { ok: true; data: T } | { ok: false; error: ApiError };
 
@@ -35,24 +42,46 @@ async function parse<T>(response: Response): Promise<ApiResult<T>> {
       message: body?.message ?? "",
       details: Array.isArray(body?.details) ? body.details : [],
       status: response.status,
+      retryAfter: Number(response.headers.get("Retry-After")) || undefined,
     },
   };
 }
 
-export async function apiPost<T>(path: string, payload: unknown, locale?: string): Promise<ApiResult<T>> {
+async function send<T>(
+  method: "POST" | "DELETE",
+  path: string,
+  payload: unknown,
+  locale?: string,
+): Promise<ApiResult<T>> {
   try {
     const token = await ensureCsrfToken();
     const response = await fetch(`/api${path}`, {
-      method: "POST",
+      method,
       credentials: "same-origin",
       headers: {
         "Content-Type": "application/json",
         ...(token ? { "X-XSRF-TOKEN": token } : {}),
         ...(locale ? { "Accept-Language": locale } : {}),
       },
-      body: JSON.stringify(payload),
+      ...(payload === undefined ? {} : { body: JSON.stringify(payload) }),
     });
     return parse<T>(response);
+  } catch {
+    return { ok: false, error: NETWORK_ERROR };
+  }
+}
+
+export function apiPost<T>(path: string, payload: unknown, locale?: string): Promise<ApiResult<T>> {
+  return send<T>("POST", path, payload, locale);
+}
+
+export function apiDelete<T = null>(path: string): Promise<ApiResult<T>> {
+  return send<T>("DELETE", path, undefined);
+}
+
+export async function apiGet<T>(path: string): Promise<ApiResult<T>> {
+  try {
+    return await parse<T>(await fetch(`/api${path}`, { credentials: "same-origin" }));
   } catch {
     return { ok: false, error: NETWORK_ERROR };
   }
