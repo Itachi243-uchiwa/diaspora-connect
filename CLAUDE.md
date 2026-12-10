@@ -23,6 +23,8 @@ emblème). `BrandMark` reprend les tracés de `diaspora-embleme.svg`. Or du logo
 **Épique B (site vitrine)** : accueil (FE-B01), À propos (B02), Écosystème présenté comme un vote (B03, B04 — l'envoi attend BE-L01), Diaspora ID (B05), Contact (B06 — l'envoi attend BE-L02), pages légales (B07), page Événements. **FE-B08** (bandeau cookies) : sans objet tant qu'aucun cookie non nécessaire n'est déposé (session, XSRF, langue seulement ; Umami sans cookie) — à rouvrir si un outil tiers arrive.
 Textes légaux : `Legal` dans les messages ; les informations à fournir par le client sont écrites `[[ainsi]]` et s'affichent en champs à compléter. Date de version : `LEGAL_UPDATED`.
 À faire valider par le client : piliers (À propos), trois services en tête du vote, noms des services en français, portrait officiel de la ministre (photo ACP provisoire), droits des photos de la charte et des finalistes.
+**Épique C (inscription)** écrite, non testée contre le back-end : `/inscription` (deux étapes, FE-C01/C02), `/inscription/verification` (C03), `/verification-email?token=` (C04, chemin imposé par le lien du back-end), `/bienvenue` (C05). Appels par le relais same-origin `/api` → `DIASPORA_API_URL` (`src/lib/api/client.ts`, jeton CSRF relu dans `XSRF-TOKEN`). Le formulaire de contact et l'alerte de lancement appellent encore `NEXT_PUBLIC_API_URL` en direct : à passer par `apiPost` quand BE-L01/L02 existeront.
+Décision en attente : la confirmation d'adresse n'ouvre pas de session côté back-end, alors que FE-C04 demande une connexion automatique.
 Point ouvert : une adresse inconnue au premier niveau (`/xyz`) affiche la page 404 mais répond 200 (rendu en flux ; `dynamicParams` est incompatible avec Cache Components).
 
 ## Règles

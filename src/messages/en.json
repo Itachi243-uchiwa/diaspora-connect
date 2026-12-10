@@ -629,5 +629,150 @@
         }
       ]
     }
+  },
+  "Signup": {
+    "meta": {
+      "signup": "Create my Diaspora ID",
+      "verify": "Check your inbox",
+      "confirm": "Email confirmation",
+      "welcome": "Welcome"
+    },
+    "aside": {
+      "title": "One account, every door of the ecosystem.",
+      "points": [
+        "Free, and ready in five minutes.",
+        "A DC identifier of your own that never changes.",
+        "You choose what you share, and with whom.",
+        "Your data can be exported or deleted at any time."
+      ]
+    },
+    "progressLabel": "Sign-up progress",
+    "steps": {
+      "1": "You",
+      "2": "Where you live"
+    },
+    "stepDone": "Step completed:",
+    "stepCurrent": "Current step:",
+    "stepOf": "Step {step} of {total}",
+    "title1": "Create my Diaspora ID",
+    "title2": "Where do you live?",
+    "required": "required",
+    "fields": {
+      "firstName": "First name",
+      "lastName": "Last name",
+      "email": "Email address",
+      "country": "Country of residence",
+      "countryPlaceholder": "Choose a country",
+      "city": "City",
+      "phone": "Phone"
+    },
+    "hints": {
+      "email": "We will send a link there to confirm your account.",
+      "phone": "Optional. Include the country code, for example +32 470 12 34 56."
+    },
+    "consents": "Your agreements",
+    "termsLabel": "I accept the <terms>terms of use</terms> and the <privacy>privacy policy</privacy>.",
+    "communicationsLabel": "I want to receive Diaspora Connect news (optional, can be changed at any time).",
+    "continue": "Continue",
+    "back": "Back",
+    "create": "Create my account",
+    "creating": "Creating account…",
+    "haveAccount": "Already registered?",
+    "signIn": "Sign in",
+    "errors": {
+      "firstName": "Enter your first name.",
+      "lastName": "Enter your last name.",
+      "email": "Enter a valid email address, for example name@example.com.",
+      "passwordShort": "The password must be at least 10 characters.",
+      "passwordWeak": "This password is not accepted. Choose another one.",
+      "country": "Choose your country of residence.",
+      "phone": "The number can only contain digits, spaces and the + sign.",
+      "terms": "To create an account, accept the terms of use.",
+      "invalid": "This value is not valid."
+    },
+    "server": {
+      "EMAIL_ALREADY_REGISTERED": "An account already exists with this address. Sign in or reset your password.",
+      "TOO_MANY_ATTEMPTS": "Too many attempts from this device. Try again in a few minutes.",
+      "NETWORK": "The service is not responding. Check your connection and try again.",
+      "generic": "The account could not be created. Try again in a moment.",
+      "invalid_phone": "The number can only contain digits, spaces and the + sign.",
+      "invalid_country": "Choose your country of residence.",
+      "terms_required": "To create an account, accept the terms of use."
+    },
+    "password": {
+      "label": "Password",
+      "rules": "At least {min} characters. A phrase of several words is safer and easier to remember.",
+      "show": "Show",
+      "hide": "Hide",
+      "levels": {
+        "weak": "Strength: weak",
+        "fair": "Strength: fair",
+        "good": "Strength: good",
+        "strong": "Strength: excellent"
+      },
+      "issues": {
+        "too_short": "Still too short: at least {min} characters.",
+        "too_long": "Too long: 200 characters at most.",
+        "breached": "This password appears in known data breaches. Choose another one."
+      }
+    },
+    "verify": {
+      "title": "Check your inbox",
+      "body": "We sent a confirmation link to <email></email>. Open it within 24 hours to activate your account.",
+      "resend": "Resend the link",
+      "resendIn": "Resend the link in {seconds} s",
+      "sending": "Sending…",
+      "sent": "A new link is on its way.",
+      "limited": "Too many requests. Try again in a few minutes.",
+      "error": "The link could not be resent. Try again in a moment.",
+      "fix": "Correct my address",
+      "helpTitle": "Message not arriving?",
+      "help": [
+        "Check your spam or “Promotions” folder.",
+        "Check the spelling of the address above; correct it if needed.",
+        "The message can take a few minutes. After that, resend the link.",
+        "Still nothing? Write to us from the Contact page."
+      ],
+      "lostTitle": "No sign-up in progress",
+      "lostBody": "This screen follows the creation of an account. Start the sign-up again.",
+      "restart": "Create my Diaspora ID"
+    },
+    "confirm": {
+      "checking": "Confirming your address…",
+      "expiredTitle": "This link has expired",
+      "expiredBody": "Confirmation links are valid for 24 hours. Enter your address and we will send you a new one.",
+      "invalidTitle": "This link is no longer valid",
+      "invalidBody": "It may have been used already: in that case your address is confirmed and you can sign in.",
+      "errorTitle": "Confirmation did not go through",
+      "errorBody": "The service is not responding right now. Open the link again in a few moments.",
+      "emailLabel": "Email address",
+      "resend": "Get a new link",
+      "resent": "Sent. Open the new link from your inbox.",
+      "resendError": "Sending failed. Try again in a moment.",
+      "signIn": "Sign in"
+    },
+    "welcome": {
+      "kicker": "Address confirmed",
+      "title": "Welcome to Diaspora Connect.",
+      "titleNamed": "Welcome, {name}.",
+      "idLabel": "Your identifier",
+      "idExplain": "Your DC identifier follows you across the ecosystem and never changes. It is an account identifier, not an identity document.",
+      "profileTitle": "Your profile",
+      "profileBody": "A complete profile leads you to the right procedures and the opportunities that concern you.",
+      "complete": "Sign in and complete my profile",
+      "done": "(done)",
+      "todo": "(to do)",
+      "items": {
+        "account": "Account created",
+        "email": "Address confirmed",
+        "residence": "Country of residence",
+        "intention": "What you want to do",
+        "sector": "Sector",
+        "skills": "Skills"
+      },
+      "missingTitle": "Your address is confirmed",
+      "missingBody": "Sign in to find your DC identifier and complete your profile.",
+      "signIn": "Sign in"
+    }
   }
 }

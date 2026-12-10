@@ -19,7 +19,16 @@ const ASSETS = `assets-${VERSION}`;
 const OFFLINE_URL = "/offline.html";
 const MAX_PAGES = 40;
 
-const PRIVATE_PREFIXES = ["/espace", "/admin", "/connexion", "/inscription", "/autorisation", "/api"];
+const PRIVATE_PREFIXES = [
+  "/espace",
+  "/admin",
+  "/connexion",
+  "/inscription",
+  "/verification-email",
+  "/bienvenue",
+  "/autorisation",
+  "/api",
+];
 
 function isPrivate(pathname) {
   const path = pathname.replace(/^\/en(?=\/|$)/, "") || "/";

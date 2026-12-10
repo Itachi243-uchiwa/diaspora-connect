@@ -6,7 +6,9 @@ const WEBSITE_ID = process.env.NEXT_PUBLIC_UMAMI_WEBSITE_ID;
 const DOMAINS = process.env.NEXT_PUBLIC_UMAMI_DOMAINS;
 
 // Pages jamais mesurées. L'inscription l'est, réduite à son chemin, pour suivre son entonnoir.
-const UNTRACKED = PRIVATE_PATHS.filter((path) => path !== "/inscription");
+// Le parcours d'inscription est mesuré (sans paramètres) : c'est son entonnoir que la direction suit.
+const FUNNEL: readonly string[] = ["/inscription", "/verification-email", "/bienvenue"];
+const UNTRACKED = PRIVATE_PATHS.filter((path) => !FUNNEL.includes(path));
 
 /**
  * FE-A06 — mesure d'audience par Umami, auto-hébergé à côté du back-end.

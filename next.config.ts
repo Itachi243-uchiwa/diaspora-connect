@@ -16,6 +16,12 @@ const nextConfig: NextConfig = {
       },
     ];
   },
+  // L'API Diaspora ID est servie sous le domaine du site (/api/…) : les cookies de session et
+  // de CSRF deviennent des cookies du site, que le front peut lire et renvoyer, sans CORS.
+  async rewrites() {
+    const api = process.env.DIASPORA_API_URL;
+    return api ? [{ source: "/api/:path*", destination: `${api.replace(/\/$/, "")}/:path*` }] : [];
+  },
   cacheComponents: true,
   partialPrefetching: true,
   turbopack: {

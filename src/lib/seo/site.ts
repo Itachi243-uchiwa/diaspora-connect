@@ -28,7 +28,15 @@ export const PUBLIC_PATHS = [
 export type PublicPath = (typeof PUBLIC_PATHS)[number];
 
 /** Chemins jamais indexés : comptes, administration, parcours OAuth. */
-export const PRIVATE_PATHS = ["/espace", "/admin", "/connexion", "/inscription", "/autorisation"] as const;
+export const PRIVATE_PATHS = [
+  "/espace",
+  "/admin",
+  "/connexion",
+  "/inscription",
+  "/verification-email",
+  "/bienvenue",
+  "/autorisation",
+] as const;
 
 /**
  * Chemin localisé : le français reste sans préfixe (`localePrefix: "as-needed"`), l'anglais

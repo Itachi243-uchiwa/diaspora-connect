@@ -631,5 +631,150 @@
         }
       ]
     }
+  },
+  "Signup": {
+    "meta": {
+      "signup": "Créer mon Diaspora ID",
+      "verify": "Vérifiez votre boîte mail",
+      "confirm": "Confirmation de l'adresse",
+      "welcome": "Bienvenue"
+    },
+    "aside": {
+      "title": "Un compte, toutes les portes de l'écosystème.",
+      "points": [
+        "Gratuit, et prêt en cinq minutes.",
+        "Un identifiant DC à vous, qui ne change jamais.",
+        "Vous choisissez ce que vous partagez, avec qui.",
+        "Vos données restent exportables et supprimables à tout moment."
+      ]
+    },
+    "progressLabel": "Progression de l'inscription",
+    "steps": {
+      "1": "Vous",
+      "2": "Votre résidence"
+    },
+    "stepDone": "Étape terminée :",
+    "stepCurrent": "Étape en cours :",
+    "stepOf": "Étape {step} sur {total}",
+    "title1": "Créer mon Diaspora ID",
+    "title2": "Où vivez-vous ?",
+    "required": "obligatoire",
+    "fields": {
+      "firstName": "Prénom",
+      "lastName": "Nom",
+      "email": "Adresse e-mail",
+      "country": "Pays de résidence",
+      "countryPlaceholder": "Choisissez un pays",
+      "city": "Ville",
+      "phone": "Téléphone"
+    },
+    "hints": {
+      "email": "Nous y enverrons un lien pour confirmer votre compte.",
+      "phone": "Facultatif. Avec l'indicatif du pays, par exemple +32 470 12 34 56."
+    },
+    "consents": "Vos accords",
+    "termsLabel": "J'accepte les <terms>conditions d'utilisation</terms> et la <privacy>politique de confidentialité</privacy>.",
+    "communicationsLabel": "Je veux recevoir les nouvelles de Diaspora Connect (facultatif, modifiable à tout moment).",
+    "continue": "Continuer",
+    "back": "Retour",
+    "create": "Créer mon compte",
+    "creating": "Création du compte…",
+    "haveAccount": "Déjà inscrit ?",
+    "signIn": "Se connecter",
+    "errors": {
+      "firstName": "Indiquez votre prénom.",
+      "lastName": "Indiquez votre nom.",
+      "email": "Indiquez une adresse e-mail valide, par exemple nom@exemple.com.",
+      "passwordShort": "Le mot de passe doit compter au moins 10 caractères.",
+      "passwordWeak": "Ce mot de passe n'est pas accepté. Choisissez-en un autre.",
+      "country": "Choisissez votre pays de résidence.",
+      "phone": "Le numéro ne peut contenir que des chiffres, des espaces et le signe +.",
+      "terms": "Pour créer un compte, acceptez les conditions d'utilisation.",
+      "invalid": "Cette valeur n'est pas valide."
+    },
+    "server": {
+      "EMAIL_ALREADY_REGISTERED": "Un compte existe déjà avec cette adresse. Connectez-vous ou réinitialisez votre mot de passe.",
+      "TOO_MANY_ATTEMPTS": "Trop de tentatives depuis cet appareil. Réessayez dans quelques minutes.",
+      "NETWORK": "Le service ne répond pas. Vérifiez votre connexion et réessayez.",
+      "generic": "Le compte n'a pas pu être créé. Réessayez dans un instant.",
+      "invalid_phone": "Le numéro ne peut contenir que des chiffres, des espaces et le signe +.",
+      "invalid_country": "Choisissez votre pays de résidence.",
+      "terms_required": "Pour créer un compte, acceptez les conditions d'utilisation."
+    },
+    "password": {
+      "label": "Mot de passe",
+      "rules": "Au moins {min} caractères. Une phrase de plusieurs mots est plus sûre et plus facile à retenir.",
+      "show": "Afficher",
+      "hide": "Masquer",
+      "levels": {
+        "weak": "Robustesse : faible",
+        "fair": "Robustesse : correcte",
+        "good": "Robustesse : bonne",
+        "strong": "Robustesse : excellente"
+      },
+      "issues": {
+        "too_short": "Encore trop court : au moins {min} caractères.",
+        "too_long": "Trop long : 200 caractères au maximum.",
+        "breached": "Ce mot de passe figure dans des fuites de données connues. Choisissez-en un autre."
+      }
+    },
+    "verify": {
+      "title": "Vérifiez votre boîte mail",
+      "body": "Nous avons envoyé un lien de confirmation à <email></email>. Ouvrez-le dans les 24 heures pour activer votre compte.",
+      "resend": "Renvoyer le lien",
+      "resendIn": "Renvoyer le lien dans {seconds} s",
+      "sending": "Envoi…",
+      "sent": "Un nouveau lien vient de partir.",
+      "limited": "Trop de demandes. Réessayez dans quelques minutes.",
+      "error": "Le lien n'a pas pu être renvoyé. Réessayez dans un instant.",
+      "fix": "Corriger mon adresse",
+      "helpTitle": "Le message n'arrive pas ?",
+      "help": [
+        "Regardez dans le dossier des courriers indésirables ou « Promotions ».",
+        "Vérifiez l'orthographe de l'adresse ci-dessus ; corrigez-la au besoin.",
+        "Le message peut mettre quelques minutes. Ensuite, renvoyez le lien.",
+        "Toujours rien ? Écrivez-nous depuis la page Contact."
+      ],
+      "lostTitle": "Aucune inscription en cours",
+      "lostBody": "Cet écran suit la création d'un compte. Reprenez l'inscription depuis le début.",
+      "restart": "Créer mon Diaspora ID"
+    },
+    "confirm": {
+      "checking": "Confirmation de votre adresse…",
+      "expiredTitle": "Ce lien a expiré",
+      "expiredBody": "Les liens de confirmation sont valables 24 heures. Indiquez votre adresse : nous vous en envoyons un nouveau.",
+      "invalidTitle": "Ce lien n'est plus valable",
+      "invalidBody": "Il a peut-être déjà été utilisé : dans ce cas, votre adresse est confirmée et vous pouvez vous connecter.",
+      "errorTitle": "La confirmation n'a pas abouti",
+      "errorBody": "Le service ne répond pas pour le moment. Rouvrez le lien reçu dans quelques instants.",
+      "emailLabel": "Adresse e-mail",
+      "resend": "Recevoir un nouveau lien",
+      "resent": "C'est envoyé. Ouvrez le nouveau lien depuis votre boîte mail.",
+      "resendError": "L'envoi a échoué. Réessayez dans un instant.",
+      "signIn": "Se connecter"
+    },
+    "welcome": {
+      "kicker": "Adresse confirmée",
+      "title": "Bienvenue dans Diaspora Connect.",
+      "titleNamed": "Bienvenue, {name}.",
+      "idLabel": "Votre identifiant",
+      "idExplain": "Votre identifiant DC vous suit dans tout l'écosystème et ne change jamais. C'est un identifiant de compte, pas une pièce d'identité.",
+      "profileTitle": "Votre profil",
+      "profileBody": "Un profil complet vous oriente vers les bonnes démarches et les opportunités qui vous concernent.",
+      "complete": "Me connecter et compléter mon profil",
+      "done": "(fait)",
+      "todo": "(à faire)",
+      "items": {
+        "account": "Compte créé",
+        "email": "Adresse confirmée",
+        "residence": "Pays de résidence",
+        "intention": "Ce que vous voulez faire",
+        "sector": "Secteur d'activité",
+        "skills": "Compétences"
+      },
+      "missingTitle": "Votre adresse est confirmée",
+      "missingBody": "Connectez-vous pour retrouver votre identifiant DC et compléter votre profil.",
+      "signIn": "Se connecter"
+    }
   }
 }
