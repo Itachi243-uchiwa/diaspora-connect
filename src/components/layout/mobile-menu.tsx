@@ -42,7 +42,7 @@ export function MobileMenu() {
         aria-controls={panelId}
         aria-label={open ? t("closeMenu") : t("openMenu")}
         onClick={() => setOpen((value) => !value)}
-        className="rounded-pill p-2 text-white transition hover:text-gold-soft"
+        className="rounded-pill p-2 text-fg transition hover:text-accent"
       >
         <svg
           aria-hidden="true"
@@ -60,13 +60,13 @@ export function MobileMenu() {
       <div
         id={panelId}
         hidden={!open}
-        className="absolute inset-x-0 top-full border-b border-white/12 bg-navy-900 px-4 pt-2 pb-6 shadow-2xl"
+        className="absolute inset-x-0 top-full border-b border-line bg-canvas px-4 pt-2 pb-6 shadow-2xl"
       >
         <nav aria-label={t("label")}>
           <NavLinks orientation="vertical" onNavigate={() => setOpen(false)} />
         </nav>
         <div className="mt-4 flex flex-col gap-3">
-          <ButtonLink href="/connexion" variant="ghost">
+          <ButtonLink href="/connexion" variant="quiet">
             {t("login")}
           </ButtonLink>
           <ButtonLink href="/inscription" variant="gold">

@@ -22,7 +22,7 @@ export function Field({ label, hint, error, requiredLabel, id, className, requir
 
   return (
     <div className="flex flex-col gap-1.5">
-      <label htmlFor={inputId} className="text-sm font-semibold text-ink">
+      <label htmlFor={inputId} className="text-sm font-semibold text-fg">
         {label}
         {required && requiredLabel ? <span className="sr-only"> ({requiredLabel})</span> : null}
         {required ? (
@@ -37,15 +37,15 @@ export function Field({ label, hint, error, requiredLabel, id, className, requir
         aria-invalid={error ? true : undefined}
         aria-describedby={describedBy}
         className={cn(
-          "rounded-card border bg-white px-4 py-3 text-base text-ink placeholder:text-ink-soft/60",
+          "rounded-card border bg-raised px-4 py-3 text-base text-fg placeholder:text-fg-soft/60",
           "transition focus:border-gold focus:ring-2 focus:ring-gold/30 focus:outline-none",
-          error ? "border-danger" : "border-rule",
+          error ? "border-danger" : "border-line",
           className,
         )}
         {...props}
       />
       {hint ? (
-        <p id={hintId} className="text-sm text-ink-soft">
+        <p id={hintId} className="text-sm text-fg-soft">
           {hint}
         </p>
       ) : null}

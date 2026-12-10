@@ -38,12 +38,12 @@ export function Dialog({ open, onClose, title, closeLabel, children, className }
         if (event.target === event.currentTarget) onClose();
       }}
       className={cn(
-        "m-auto w-[min(92vw,520px)] rounded-card border border-rule bg-white p-0 text-ink shadow-2xl",
+        "m-auto w-[min(92vw,520px)] rounded-card border border-line bg-raised p-0 text-fg shadow-2xl",
         "backdrop:bg-navy-950/60 backdrop:backdrop-blur-sm",
         className,
       )}
     >
-      <div className="flex items-start justify-between gap-4 border-b border-rule px-6 py-4">
+      <div className="flex items-start justify-between gap-4 border-b border-line px-6 py-4">
         <h2 id={titleId} className="text-xl">
           {title}
         </h2>
@@ -51,7 +51,7 @@ export function Dialog({ open, onClose, title, closeLabel, children, className }
           type="button"
           onClick={onClose}
           aria-label={closeLabel}
-          className="-mr-2 rounded-pill p-2 text-ink-soft transition hover:bg-paper hover:text-ink"
+          className="-mr-2 rounded-pill p-2 text-fg-soft transition hover:bg-canvas hover:text-fg"
         >
           <svg
             aria-hidden="true"

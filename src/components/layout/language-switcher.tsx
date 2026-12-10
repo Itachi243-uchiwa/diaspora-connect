@@ -3,23 +3,45 @@
 import { useLocale, useTranslations } from "next-intl";
 import { Link, usePathname } from "@/i18n/navigation";
 import { routing } from "@/i18n/routing";
+import { cn } from "@/lib/cn";
 
-/** Bascule vers l'autre langue en restant sur la même page. */
+/**
+ * FR | EN : les deux langues visibles, la courante marquée. Le lien vers l'autre garde la page
+ * en cours ; son nom complet est donné aux lecteurs d'écran.
+ */
 export function LanguageSwitcher() {
   const t = useTranslations("Nav");
   const locale = useLocale();
   const pathname = usePathname();
-  const other = routing.locales.find((candidate) => candidate !== locale) ?? routing.defaultLocale;
 
   return (
-    <Link
-      href={pathname}
-      locale={other}
-      hrefLang={other}
-      lang={other}
-      className="text-xs font-semibold tracking-button text-navy-200 uppercase no-underline transition-colors hover:text-gold-soft"
-    >
-      {t("switchTo")}
-    </Link>
+    <div className="flex h-9 items-center rounded-pill border border-line p-0.5 text-xs font-semibold">
+      {routing.locales.map((candidate) =>
+        candidate === locale ? (
+          <span
+            key={candidate}
+            aria-current="true"
+            className="grid h-full min-w-9 place-items-center rounded-pill bg-fg px-2 text-canvas uppercase"
+          >
+            {candidate}
+          </span>
+        ) : (
+          <Link
+            key={candidate}
+            href={pathname}
+            locale={candidate}
+            hrefLang={candidate}
+            lang={candidate}
+            aria-label={t("switchTo")}
+            className={cn(
+              "grid h-full min-w-9 place-items-center rounded-pill px-2 text-fg-soft uppercase no-underline",
+              "transition-colors duration-300 hover:text-fg",
+            )}
+          >
+            {candidate}
+          </Link>
+        ),
+      )}
+    </div>
   );
 }

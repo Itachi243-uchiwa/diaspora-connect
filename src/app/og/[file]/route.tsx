@@ -36,11 +36,11 @@ export async function GET(_request: Request, { params }: { params: Promise<{ fil
         justifyContent: "space-between",
         padding: 80,
         color: "#fff",
-        background: `linear-gradient(135deg, ${BRAND.navy950} 0%, ${BRAND.navy900} 55%, ${BRAND.navy700} 100%)`,
+        background: BRAND.navy950,
       }}
     >
       <div style={{ display: "flex", alignItems: "center", gap: 28 }}>
-        <BrandMark size={120} />
+        <BrandMark size={120} tone="dark" />
         <div style={{ display: "flex", flexDirection: "column" }}>
           <span style={{ fontSize: 34, letterSpacing: 12, textTransform: "uppercase" }}>{brand("name")}</span>
           <span style={{ fontSize: 18, letterSpacing: 6, color: BRAND.gold, textTransform: "uppercase" }}>

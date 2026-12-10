@@ -7,7 +7,8 @@
   "Brand": {
     "name": "Diaspora Connect",
     "tagline": "Jeunesse RDC",
-    "homeLink": "Diaspora Connect — accueil"
+    "homeLink": "Diaspora Connect — accueil",
+    "motto": "Unis par nos racines, connectés pour bâtir l'avenir."
   },
   "Nav": {
     "label": "Navigation principale",
@@ -30,15 +31,226 @@
     "privacy": "Politique de confidentialité",
     "terms": "Conditions d'utilisation",
     "cookies": "Cookies",
-    "copyright": "© {year} Diaspora Connect. Tous droits réservés."
+    "copyright": "© {year} Diaspora Connect. Tous droits réservés.",
+    "institution": "Une initiative de l'Ambassade de la Jeunesse RDC, ministère de la Jeunesse et de l'Éveil patriotique.",
+    "site": "Le site",
+    "siteLabel": "Le site",
+    "legal": "Informations légales"
   },
   "Home": {
-    "eyebrow": "Ambassade de la Jeunesse RDC",
-    "title": "Un seul endroit pour tous vos projets",
-    "titleHighlight": "en République démocratique du Congo.",
-    "lede": "Revenir, entreprendre, investir, étudier, recruter, contribuer. Créez votre Diaspora ID et accédez à un parcours personnalisé, aux bons interlocuteurs et aux opportunités réelles.",
-    "primaryCta": "Créer mon Diaspora ID",
-    "secondaryCta": "Découvrir l'écosystème"
+    "hero": {
+      "institution": "Ambassade de la Jeunesse RDC, ministère de la Jeunesse et de l'Éveil patriotique",
+      "title": "Un seul endroit pour tous vos projets en République démocratique du Congo.",
+      "lead": "Revenir, entreprendre, investir, étudier, recruter, contribuer. Créez votre Diaspora ID et accédez aux bons interlocuteurs et aux opportunités réelles, sans chercher partout.",
+      "primary": "Créer mon Diaspora ID",
+      "secondary": "Découvrir l'écosystème",
+      "event": "Grande finale de Pitch ton projet le 12 décembre à Kinshasa",
+      "globe": "Globe : des fils d'or relient Bruxelles, Paris, Londres, Montréal, Washington, Johannesburg et Dubaï à Kinshasa.",
+      "titleLines": ["Un seul endroit", "pour tous vos projets", "en République", "démocratique du Congo."]
+    },
+    "event": {
+      "kicker": "Événement",
+      "title": "Pitch ton projet, le grand prix des jeunes entrepreneurs congolais",
+      "body": "Lancé par le ministère de la Jeunesse et de l'Éveil patriotique, le concours a ouvert ses inscriptions aux 18–35 ans des 26 provinces. Après les phases de sélection, la grande finale se joue au Centre culturel de Kinshasa.",
+      "date": "Samedi 12 décembre 2026",
+      "place": "Centre culturel de Kinshasa",
+      "countdownFuture": "{days, plural, =1 {Demain} other {Dans # jours}}",
+      "countdownToday": "Aujourd'hui",
+      "countdownPast": "La finale s'est tenue le 12 décembre",
+      "stats": {
+        "applicants": "candidatures en une semaine",
+        "provinces": "provinces représentées",
+        "prize": "pour le grand prix",
+        "funded": "projets financés"
+      },
+      "cta": "Suivre le concours",
+      "source": "Chiffres : ministère de la Jeunesse et de l'Éveil patriotique, octobre 2026.",
+      "logoAlt": "Pitch ton projet",
+      "finalistsTitle": "Les six finalistes de la grande finale",
+      "finalistsNote": "194 lauréats récompensés en demi-finale. Source : pitchtonprojet.com"
+    },
+    "journeys": {
+      "title": "Dites ce que vous voulez faire. La plateforme vous emmène au bon endroit.",
+      "lead": "Chaque parcours rassemble les démarches, les interlocuteurs et les opportunités qui vous concernent.",
+      "items": {
+        "return": {
+          "name": "Revenir au pays",
+          "body": "Documents, logement, scolarité, santé, transport de biens : les démarches dans l'ordre, avec le service compétent pour chacune."
+        },
+        "business": {
+          "name": "Créer une entreprise",
+          "body": "Formes juridiques, guichet unique, fiscalité, délais et coûts réels. Et des entrepreneurs déjà installés pour en parler."
+        },
+        "job": {
+          "name": "Trouver un emploi",
+          "body": "Des offres publiées par des entreprises membres, une candidature avec votre Diaspora ID, et le suivi de chacune."
+        },
+        "invest": {
+          "name": "Investir",
+          "body": "Des projets à financer par secteur et par province, le cadre légal de l'investissement et les contacts institutionnels."
+        },
+        "study": {
+          "name": "Étudier",
+          "body": "Universités et instituts partenaires, équivalences de diplômes, bourses et calendrier des inscriptions."
+        },
+        "project": {
+          "name": "Développer un projet",
+          "body": "Appels à projets, mentors, partenaires techniques et financements. Publiez votre projet, l'écosystème vient à vous."
+        }
+      }
+    },
+    "id": {
+      "kicker": "Diaspora ID",
+      "title": "Une identité numérique, toutes les portes de l'écosystème.",
+      "lead": "Un compte unique pour vous connecter à chaque service de Diaspora Connect, et à ceux de ses partenaires.",
+      "steps": {
+        "one": {
+          "name": "Créer son profil",
+          "body": "Pays de résidence, compétences, secteur et intention. Cinq minutes, depuis un téléphone."
+        },
+        "two": {
+          "name": "Confirmer son adresse",
+          "body": "Un lien par e-mail active le compte. Votre identifiant DC est attribué, il ne change plus."
+        },
+        "three": {
+          "name": "Recevoir ses opportunités",
+          "body": "Offres, appels à projets, événements et contacts correspondant à votre profil et à votre province cible."
+        }
+      },
+      "cta": "Créer mon Diaspora ID",
+      "card": {
+        "label": "Diaspora ID",
+        "holder": "Grâce Mbuyi",
+        "residence": "Résidence",
+        "residenceValue": "Belgique",
+        "intent": "Intention",
+        "intentValue": "Entreprendre",
+        "sector": "Secteur",
+        "sectorValue": "Numérique",
+        "since": "Membre depuis 2026",
+        "alt": "Exemple de carte Diaspora ID"
+      }
+    },
+    "ecosystem": {
+      "kicker": "L'écosystème",
+      "title": "Onze services, une seule connexion.",
+      "lead": "Le Diaspora ID ouvre chacun d'eux dès son lancement. Choisissez ceux qui comptent pour vous : nous ouvrons d'abord les plus attendus.",
+      "soon": "À venir",
+      "dialogSoon": "Bientôt disponible",
+      "close": "Fermer",
+      "alertTitle": "Être prévenu du lancement",
+      "emailLabel": "Adresse e-mail",
+      "submit": "Me prévenir",
+      "sending": "Envoi…",
+      "done": "C'est noté. Nous vous écrirons à l'ouverture de {module}.",
+      "error": "L'inscription aux alertes n'est pas encore ouverte. Réessayez dans quelques jours.",
+      "invalid": "Saisissez une adresse e-mail valide.",
+      "modules": {
+        "talent": {
+          "name": "Talent",
+          "line": "Valoriser vos compétences et trouver un emploi.",
+          "body": "Un profil de compétences lisible par les recruteurs, des offres en RDC et à distance, et le suivi de vos candidatures."
+        },
+        "business": {
+          "name": "Business",
+          "line": "Créer et développer votre entreprise.",
+          "body": "Démarches, partenaires, fournisseurs et entrepreneurs déjà installés : tout ce qu'il faut pour lancer une activité en RDC."
+        },
+        "invest": {
+          "name": "Invest",
+          "line": "Investir dans des projets congolais.",
+          "body": "Des projets présentés par secteur et par province, avec le cadre légal et les interlocuteurs institutionnels."
+        },
+        "marketplace": {
+          "name": "Marketplace",
+          "line": "Acheter et vendre entre la RDC et le monde.",
+          "body": "Une place de marché pour les produits et services des entrepreneurs de la diaspora et du pays."
+        },
+        "housing": {
+          "name": "Housing",
+          "line": "Se loger, construire, gérer un bien.",
+          "body": "Logement au retour, projets de construction et gestion de biens à distance, avec des professionnels identifiés."
+        },
+        "finance": {
+          "name": "Finance",
+          "line": "Des solutions financières pour vos projets.",
+          "body": "Transferts, épargne et financement : des partenaires financiers pour accompagner vos projets en RDC."
+        },
+        "projects": {
+          "name": "Projets",
+          "line": "Appels à projets et cofinancements.",
+          "body": "Les appels à projets publics et privés, triés selon votre profil, avec leur calendrier."
+        },
+        "training": {
+          "name": "Formations",
+          "line": "Se former, en ligne et sur place.",
+          "body": "Programmes des universités et instituts partenaires, formations courtes et bourses."
+        },
+        "events": {
+          "name": "Événements",
+          "line": "Rencontres, concours et forums.",
+          "body": "Les rencontres de la diaspora, les concours comme Pitch ton projet et les forums d'affaires, avec inscription par le Diaspora ID."
+        },
+        "network": {
+          "name": "Réseau",
+          "line": "Trouver les bonnes personnes.",
+          "body": "Un annuaire vivant des membres, entreprises, universités et institutions, pour des mises en relation utiles."
+        },
+        "sunga": {
+          "name": "Sunga Ndeko Nayo",
+          "line": "La solidarité entre Congolais.",
+          "body": "« Aide ton frère » : un programme d'entraide pour soutenir ceux qui entreprennent et ceux qui traversent une épreuve."
+        }
+      }
+    },
+    "figures": {
+      "kicker": "La RDC en chiffres",
+      "title": "Un potentiel unique à l'échelle du continent.",
+      "items": {
+        "population": {
+          "value": "112,8",
+          "unit": "millions",
+          "label": "d'habitants"
+        },
+        "youth": {
+          "value": "70",
+          "unit": "%",
+          "label": "de la population a moins de 30 ans"
+        },
+        "internet": {
+          "value": "34",
+          "unit": "millions",
+          "label": "d'utilisateurs d'internet"
+        },
+        "mobile": {
+          "value": "60,3",
+          "unit": "millions",
+          "label": "de connexions mobiles"
+        },
+        "remittances": {
+          "value": "2,6",
+          "unit": "%",
+          "label": "du PIB provient des transferts de fonds"
+        },
+        "growth": {
+          "value": "3,2",
+          "unit": "%",
+          "label": "de croissance démographique par an"
+        }
+      },
+      "source": "Estimations reprises du dossier Diaspora Connect (2026). Les données exactes varient selon les sources."
+    },
+    "manifesto": {
+      "lines": ["Une seule connexion.", "Une seule identité.", "Une seule plateforme.", "Toutes les opportunités."],
+      "vision": "Notre vision : faire de la RDC le premier pays africain à disposer d'une infrastructure numérique nationale dédiée à sa diaspora.",
+      "governance": "Diaspora Connect est porté par l'Ambassade de la Jeunesse RDC, sous l'impulsion du ministère de la Jeunesse et de l'Éveil patriotique.",
+      "imageAlt": "Deux mains se serrent au-dessus d'une table de travail."
+    },
+    "closing": {
+      "title": "Les talents existent déjà. Les opportunités aussi. Notre mission est de les connecter.",
+      "cta": "Créer mon Diaspora ID",
+      "secondary": "Nous écrire"
+    }
   },
   "Placeholder": {
     "eyebrow": "Bientôt",
@@ -64,5 +276,9 @@
     "body": "Ajoutez l'application à votre écran d'accueil : elle s'ouvre comme une application et garde les pages consultées hors ligne.",
     "install": "Installer",
     "later": "Plus tard"
+  },
+  "Theme": {
+    "toLight": "Passer au thème clair",
+    "toDark": "Passer au thème sombre"
   }
 }

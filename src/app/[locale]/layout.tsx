@@ -6,6 +6,9 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Footer } from "@/components/layout/footer";
 import { Header } from "@/components/layout/header";
 import { OrganizationJsonLd } from "@/components/seo/organization-json-ld";
+import { ThemeProvider } from "@/components/theme/theme-provider";
+import { RevealObserver } from "@/features/motion/reveal-observer";
+import { SmoothScroll } from "@/features/motion/smooth-scroll";
 import { InstallPrompt } from "@/features/pwa/install-prompt";
 import { ServiceWorkerRegistrar } from "@/features/pwa/service-worker-registrar";
 import { routing } from "@/i18n/routing";
@@ -16,7 +19,7 @@ import "../globals.css";
 
 const montserrat = Montserrat({
   subsets: ["latin"],
-  weight: ["200", "300", "400", "500", "600"],
+  weight: ["200", "300", "400", "500"],
   variable: "--font-montserrat",
   display: "swap",
 });
@@ -55,22 +58,26 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
   const t = await getTranslations("Nav");
 
   return (
-    <html lang={locale} className={`${montserrat.variable} ${jakarta.variable}`}>
+    <html lang={locale} className={`${montserrat.variable} ${jakarta.variable}`} suppressHydrationWarning>
       <body className="flex min-h-dvh flex-col">
-        <NextIntlClientProvider>
-          <a
-            href="#contenu"
-            className="sr-only z-50 rounded-pill bg-gold px-4 py-2 font-semibold text-navy-900 focus:not-sr-only focus:fixed focus:top-4 focus:left-4"
-          >
-            {t("skipToContent")}
-          </a>
-          <Header />
-          <main id="contenu" className="flex-1">
-            {children}
-          </main>
-          <Footer />
-          <InstallPrompt />
-        </NextIntlClientProvider>
+        <ThemeProvider>
+          <NextIntlClientProvider>
+            <a
+              href="#contenu"
+              className="sr-only z-50 rounded-pill bg-gold px-4 py-2 font-semibold text-navy-950 focus:not-sr-only focus:fixed focus:top-4 focus:left-4"
+            >
+              {t("skipToContent")}
+            </a>
+            <Header />
+            <main id="contenu" className="flex-1">
+              {children}
+            </main>
+            <Footer />
+            <InstallPrompt />
+            <SmoothScroll />
+            <RevealObserver />
+          </NextIntlClientProvider>
+        </ThemeProvider>
         <ServiceWorkerRegistrar />
         <OrganizationJsonLd locale={locale} />
       </body>

@@ -1,0 +1,205 @@
+"use client";
+
+import { useTranslations } from "next-intl";
+import { useId, useState, type FormEvent, type ReactNode } from "react";
+import { Button } from "@/components/ui/button";
+import { Dialog } from "@/components/ui/dialog";
+import { Field } from "@/components/ui/field";
+
+/**
+ * FE-B03 / FE-B04 — les onze services de l'écosystème, tous « à venir ».
+ *
+ * L'ordre ci-dessous est l'ordre d'affichage. Il deviendra administrable avec le back-office
+ * (BE-H13) ; d'ici là, il se change ici, et nulle part ailleurs.
+ */
+const MODULES = [
+  "talent",
+  "business",
+  "invest",
+  "marketplace",
+  "housing",
+  "finance",
+  "projects",
+  "training",
+  "events",
+  "network",
+  "sunga",
+] as const;
+
+type ModuleKey = (typeof MODULES)[number];
+
+// Pictogrammes au trait, dessinés pour cette grille : un seul poids, un seul gabarit.
+const ICONS: Record<ModuleKey, ReactNode> = {
+  talent: <path d="M12 12.5a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm-7 7c.8-3.4 3.6-5 7-5s6.2 1.6 7 5" />,
+  business: <path d="M4 8.5h16v10H4zM9 8.5V6a1.5 1.5 0 0 1 1.5-1.5h3A1.5 1.5 0 0 1 15 6v2.5M4 13h16" />,
+  invest: <path d="M4 19.5h16M6.5 16l4-4.5 3 3L19 8M15 8h4v4" />,
+  marketplace: <path d="M4.5 9.5 6 4.5h12l1.5 5M4.5 9.5h15M4.5 9.5V19.5h15V9.5M10 19.5v-5h4v5" />,
+  housing: <path d="M4 11 12 4.5l8 6.5M6 9.5v10h12v-10M10 19.5v-5h4v5" />,
+  finance: (
+    <path d="M12 4.5v15M16 8c0-1.7-1.8-2.5-4-2.5S8 6.4 8 8.2c0 3.8 8 2.1 8 5.9 0 1.8-1.8 2.9-4 2.9s-4-.9-4-2.5" />
+  ),
+  projects: <path d="M12 4.5a5 5 0 0 0-3 9v2.5h6V13.5a5 5 0 0 0-3-9ZM10 19.5h4" />,
+  training: <path d="M3.5 9 12 5l8.5 4-8.5 4-8.5-4ZM7 10.8V15c1.3 1.3 3 2 5 2s3.7-.7 5-2v-4.2M20.5 9v5" />,
+  events: <path d="M5 6.5h14v13H5zM5 10.5h14M9 4.5v4M15 4.5v4M9.5 14.5h5" />,
+  network: (
+    <path d="M6.5 8.5a2 2 0 1 0 0-4 2 2 0 0 0 0 4Zm11 0a2 2 0 1 0 0-4 2 2 0 0 0 0 4ZM12 19.5a2 2 0 1 0 0-4 2 2 0 0 0 0 4ZM8 7.5l3 8M16 7.5l-3 8M8.5 6.5h7" />
+  ),
+  sunga: <path d="M12 19 5.6 12.8A4 4 0 0 1 12 7.6a4 4 0 0 1 6.4 5.2L12 19Z" />,
+};
+
+function ModuleIcon({ name }: { name: ModuleKey }) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      className="size-7"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.3"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      {ICONS[name]}
+    </svg>
+  );
+}
+
+const API_URL = process.env.NEXT_PUBLIC_API_URL;
+
+/**
+ * Alerte de lancement (FE-B04) : l'email et le module choisi partent au back-end, qui les
+ * enregistre pour la priorisation (BE-L03). Tant que ce service n'est pas ouvert, la réponse
+ * le dit honnêtement — aucune fausse confirmation.
+ */
+async function subscribeToLaunch(email: string, module: ModuleKey): Promise<boolean> {
+  if (!API_URL) return false;
+  try {
+    const response = await fetch(`${API_URL}/v1/launch-alerts`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      credentials: "include",
+      body: JSON.stringify({ email, module }),
+    });
+    return response.ok;
+  } catch {
+    return false;
+  }
+}
+
+function LaunchAlert({ module }: { module: ModuleKey }) {
+  const t = useTranslations("Home.ecosystem");
+  const [state, setState] = useState<"idle" | "sending" | "done" | "error" | "invalid">("idle");
+
+  async function onSubmit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    const email = String(new FormData(event.currentTarget).get("email") ?? "").trim();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      setState("invalid");
+      return;
+    }
+    setState("sending");
+    setState((await subscribeToLaunch(email, module)) ? "done" : "error");
+  }
+
+  if (state === "done") {
+    return (
+      <p role="status" className="m-0 mt-8 rounded-card bg-success-soft p-4 text-sm text-success">
+        {t("done", { module: t(`modules.${module}.name`) })}
+      </p>
+    );
+  }
+
+  return (
+    <form onSubmit={onSubmit} noValidate className="mt-8">
+      <h3 className="m-0 font-sans text-base font-semibold tracking-normal">{t("alertTitle")}</h3>
+      <div className="mt-4 flex flex-col gap-3 sm:flex-row sm:items-end">
+        <Field
+          name="email"
+          type="email"
+          autoComplete="email"
+          label={t("emailLabel")}
+          error={state === "invalid" ? t("invalid") : undefined}
+          className="flex-1"
+          required
+        />
+        <Button type="submit" disabled={state === "sending"}>
+          {state === "sending" ? t("sending") : t("submit")}
+        </Button>
+      </div>
+      {state === "error" ? (
+        <p role="alert" className="m-0 mt-3 text-sm text-fg-soft">
+          {t("error")}
+        </p>
+      ) : null}
+    </form>
+  );
+}
+
+export function Ecosystem() {
+  const t = useTranslations("Home.ecosystem");
+  const [open, setOpen] = useState<ModuleKey | null>(null);
+  const titleId = useId();
+
+  return (
+    <section id="ecosysteme" aria-labelledby={titleId} className="dark scroll-mt-24 bg-sunken py-28 text-fg lg:py-36">
+      <div className="container-page">
+        <div className="grid gap-6 lg:grid-cols-2 lg:items-end">
+          <div>
+            <p className="m-0 text-sm text-accent">{t("kicker")}</p>
+            <h2
+              data-reveal="rise"
+              id={titleId}
+              className="mt-5 max-w-[14ch] text-[clamp(2rem,3.6vw,3.4rem)] leading-[1.08]"
+            >
+              {t("title")}
+            </h2>
+          </div>
+          <p className="m-0 max-w-[48ch] leading-relaxed text-fg-soft lg:justify-self-end">{t("lead")}</p>
+        </div>
+
+        <ul className="m-0 mt-16 grid list-none grid-cols-1 gap-px overflow-hidden rounded-[28px] bg-line p-0 sm:grid-cols-2 lg:grid-cols-4">
+          {MODULES.map((key) => (
+            <li key={key} className="bg-canvas">
+              <button
+                type="button"
+                onClick={() => setOpen(key)}
+                aria-haspopup="dialog"
+                className="group flex h-full min-h-56 w-full flex-col justify-between gap-10 p-7 text-left transition-colors duration-500 hover:bg-raised"
+              >
+                <span className="flex items-start justify-between">
+                  <span className="text-fg transition-colors duration-500 group-hover:text-accent">
+                    <ModuleIcon name={key} />
+                  </span>
+                  <span className="rounded-pill border border-line px-3 py-1 text-xs text-fg-soft">{t("soon")}</span>
+                </span>
+                <span>
+                  <span className="block font-display text-xl font-light">{t(`modules.${key}.name`)}</span>
+                  <span className="mt-2 block text-sm leading-relaxed text-fg-soft">{t(`modules.${key}.line`)}</span>
+                </span>
+              </button>
+            </li>
+          ))}
+          {/* La douzième case complète la grille : l'emblème, à la place d'un service de plus. */}
+          <li aria-hidden="true" className="hidden items-center justify-center bg-canvas lg:flex">
+            <span className="font-display text-sm text-fg-soft">Diaspora Connect</span>
+          </li>
+        </ul>
+      </div>
+
+      <Dialog
+        open={open !== null}
+        onClose={() => setOpen(null)}
+        title={open ? t(`modules.${open}.name`) : ""}
+        closeLabel={t("close")}
+      >
+        {open ? (
+          <div>
+            <span className="inline-flex rounded-pill bg-gold/15 px-3 py-1 text-xs text-accent">{t("dialogSoon")}</span>
+            <p className="mt-5 leading-relaxed text-fg-soft">{t(`modules.${open}.body`)}</p>
+            <LaunchAlert key={open} module={open} />
+          </div>
+        ) : null}
+      </Dialog>
+    </section>
+  );
+}

@@ -2,8 +2,9 @@ import { cacheLife } from "next/cache";
 import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { BrandMark } from "./brand-mark";
+import { NAV_ITEMS } from "./nav-items";
 
-// Pages légales (FE-B07). Les routes existent dès maintenant pour que le pied de page soit stable.
+// Pages légales (FE-B07) : accessibles depuis toutes les pages.
 const LEGAL_LINKS = [
   { href: "/mentions-legales", key: "legalNotice" },
   { href: "/confidentialite", key: "privacy" },
@@ -23,20 +24,43 @@ async function copyrightYear() {
 
 export async function Footer() {
   const t = await getTranslations("Footer");
+  const nav = await getTranslations("Nav");
   const brand = await getTranslations("Brand");
 
   return (
-    <footer className="bg-navy-950 text-navy-300">
-      <div className="mx-auto flex max-w-[1180px] flex-col gap-8 px-4 py-10 sm:px-7 lg:flex-row lg:items-center lg:justify-between">
-        <div className="flex items-center gap-3 text-white">
-          <BrandMark size={34} />
-          <span className="font-display text-xs font-light tracking-wordmark uppercase">{brand("name")}</span>
+    <footer className="border-t border-line bg-sunken text-fg-soft">
+      <div className="container-page grid gap-14 py-20 lg:grid-cols-[1.4fr_1fr_1fr]">
+        <div className="max-w-sm">
+          <div className="flex items-center gap-4 text-fg">
+            <BrandMark size={56} />
+            <p className="m-0 font-display text-sm font-light tracking-wordmark uppercase">
+              {brand("name")}
+              <span className="mt-2 block text-[0.62em] tracking-[0.3em] text-accent">{brand("tagline")}</span>
+            </p>
+          </div>
+          <p className="mt-8 font-display text-xl leading-snug font-light text-fg">{brand("motto")}</p>
+          <p className="mt-6 text-sm leading-relaxed">{t("institution")}</p>
         </div>
+
+        <nav aria-label={t("siteLabel")}>
+          <h2 className="m-0 font-sans text-sm font-semibold tracking-normal text-fg">{t("site")}</h2>
+          <ul className="m-0 mt-5 flex list-none flex-col gap-3 p-0">
+            {NAV_ITEMS.map((item) => (
+              <li key={item.href}>
+                <Link href={item.href} className="text-sm no-underline transition-colors hover:text-fg">
+                  {nav(item.key)}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
+
         <nav aria-label={t("label")}>
-          <ul className="m-0 flex list-none flex-wrap gap-x-6 gap-y-2 p-0">
+          <h2 className="m-0 font-sans text-sm font-semibold tracking-normal text-fg">{t("legal")}</h2>
+          <ul className="m-0 mt-5 flex list-none flex-col gap-3 p-0">
             {LEGAL_LINKS.map((link) => (
               <li key={link.href}>
-                <Link href={link.href} className="text-sm no-underline transition-colors hover:text-gold-soft">
+                <Link href={link.href} className="text-sm no-underline transition-colors hover:text-fg">
                   {t(link.key)}
                 </Link>
               </li>
@@ -44,10 +68,8 @@ export async function Footer() {
           </ul>
         </nav>
       </div>
-      <div className="border-t border-white/8">
-        <p className="m-0 mx-auto max-w-[1180px] px-4 py-5 text-xs sm:px-7">
-          {t("copyright", { year: await copyrightYear() })}
-        </p>
+      <div className="border-t border-line">
+        <p className="m-0 container-page py-6 text-xs">{t("copyright", { year: await copyrightYear() })}</p>
       </div>
     </footer>
   );

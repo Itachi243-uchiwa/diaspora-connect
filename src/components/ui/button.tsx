@@ -2,22 +2,25 @@ import type { ComponentProps } from "react";
 import { Link } from "@/i18n/navigation";
 import { cn } from "@/lib/cn";
 
-type Variant = "gold" | "ghost" | "ink" | "outline";
+type Variant = "gold" | "quiet" | "solid";
 type Size = "md" | "sm";
 
+// Texte en casse normale, sans espacement forcé : un bouton dit ce qu'il fait, il ne crie pas.
 const base =
-  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-pill border border-transparent font-display font-semibold uppercase tracking-button transition duration-200 disabled:pointer-events-none disabled:opacity-50";
+  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-pill font-display font-medium transition duration-300 ease-luxe disabled:pointer-events-none disabled:opacity-50";
 
 const variants: Record<Variant, string> = {
-  gold: "bg-gold text-navy-900 hover:-translate-y-0.5 hover:bg-gold-soft",
-  ghost: "border-white/35 bg-transparent text-white hover:border-gold hover:text-gold-soft",
-  ink: "bg-navy-800 text-white hover:-translate-y-0.5 hover:bg-navy-700",
-  outline: "border-rule bg-white text-ink hover:border-gold hover:text-navy-800",
+  // Aplat or : l'unique appel à l'action principal d'un écran.
+  gold: "bg-gold text-navy-950 hover:bg-gold-soft",
+  // Contour discret, qui prend l'or au survol.
+  quiet: "border border-line text-fg hover:border-gold hover:text-accent",
+  // Plein, couleur du texte : action secondaire forte.
+  solid: "bg-fg text-canvas hover:opacity-90",
 };
 
 const sizes: Record<Size, string> = {
-  md: "px-[22px] py-[13px] text-xs",
-  sm: "px-4 py-2 text-[11px]",
+  md: "h-12 px-6 text-[15px]",
+  sm: "h-10 px-4 text-sm",
 };
 
 type StyleProps = { variant?: Variant; size?: Size };

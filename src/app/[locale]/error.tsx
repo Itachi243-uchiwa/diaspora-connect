@@ -21,7 +21,7 @@ export default function ErrorPage({ error, reset }: { error: Error & { digest?: 
       actions={
         <>
           <Button onClick={reset}>{t("retry")}</Button>
-          <ButtonLink href="/" variant="ghost">
+          <ButtonLink href="/" variant="quiet">
             {t("backHome")}
           </ButtonLink>
         </>

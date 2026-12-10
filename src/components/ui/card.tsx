@@ -4,8 +4,8 @@ import { cn } from "@/lib/cn";
 type Tone = "light" | "dark";
 
 const tones: Record<Tone, string> = {
-  light: "border-rule bg-white text-ink",
-  dark: "border-white/12 bg-navy-800 text-white",
+  light: "border-line bg-raised text-fg",
+  dark: "border-white/12 bg-raised text-white",
 };
 
 export function Card({ tone = "light", className, ...props }: ComponentProps<"div"> & { tone?: Tone }) {
@@ -16,7 +16,7 @@ export function Card({ tone = "light", className, ...props }: ComponentProps<"di
 export function Eyebrow({ className, ...props }: ComponentProps<"p">) {
   return (
     <p
-      className={cn("font-display text-[11px] font-semibold tracking-eyebrow text-gold uppercase", className)}
+      className={cn("font-display text-[11px] font-semibold tracking-[0.2em] text-gold uppercase", className)}
       {...props}
     />
   );

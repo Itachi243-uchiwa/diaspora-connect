@@ -25,9 +25,11 @@ export function NavLinks({ orientation = "horizontal", onNavigate }: NavLinksPro
               onClick={onNavigate}
               aria-current={active ? "page" : undefined}
               className={cn(
-                "text-sm font-medium whitespace-nowrap no-underline transition-colors hover:text-gold-soft",
+                "relative text-sm font-medium whitespace-nowrap no-underline transition-colors duration-300 hover:text-fg",
                 orientation === "vertical" && "block rounded-card px-3 py-3 text-base",
-                active ? "text-gold-soft" : "text-navy-200",
+                active
+                  ? "text-fg after:absolute after:inset-x-0 after:-bottom-1.5 after:h-px after:bg-gold"
+                  : "text-fg-soft",
               )}
             >
               {t(item.key)}

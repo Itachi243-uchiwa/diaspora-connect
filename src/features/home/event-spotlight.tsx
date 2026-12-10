@@ -1,0 +1,125 @@
+import Image from "next/image";
+import { getTranslations } from "next-intl/server";
+import { buttonClasses } from "@/components/ui/button";
+import { EventCountdown } from "./event-countdown";
+
+const STATS = [
+  { value: "9 092", key: "applicants" },
+  { value: "26", key: "provinces" },
+  { value: "100 000 $", key: "prize" },
+  { value: "200", key: "funded" },
+] as const;
+
+const FINALISTS = [
+  { file: "tolini", name: "Pitie Tolini Lilanga", province: "Kinshasa" },
+  { file: "mudiantu", name: "Patient Mudiantu Nsanga", province: "Haut-Katanga" },
+  { file: "lyeke", name: "Kesia Lyeke Mbuli", province: "Kinshasa" },
+  { file: "mbembe", name: "Guillaume Mbembe Bakange", province: "Mai-Ndombe" },
+  { file: "matondo", name: "Noellie Matondo Kuanzambi", province: "Kongo-Central" },
+  { file: "katala", name: "Giscard Katala Mulumba", province: "Kasaï-Central" },
+] as const;
+
+/**
+ * L'événement du moment : Pitch ton projet. Panneau toujours sombre, quel que soit le thème —
+ * c'est le seul aplat bleu nuit de la page claire, il doit se remarquer.
+ */
+export async function EventSpotlight() {
+  const t = await getTranslations("Home.event");
+
+  return (
+    <section id="evenement" aria-labelledby="evenement-titre" className="container-page scroll-mt-24 py-10">
+      <div
+        data-reveal="mask"
+        className="relative overflow-hidden rounded-[28px] bg-navy-950 text-white ring-1 ring-white/10"
+      >
+        {/* La traînée de l'avion du logo, en filigrane : un seul trait d'or. */}
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 800 400"
+          className="pointer-events-none absolute -top-10 right-0 h-[130%] w-auto opacity-40"
+          fill="none"
+        >
+          <path d="M40 380 C 260 330, 520 210, 760 30" stroke="#c4822b" strokeWidth="1.2" />
+          <path d="M120 390 C 330 340, 560 230, 790 70" stroke="#c4822b" strokeOpacity="0.35" strokeWidth="0.8" />
+        </svg>
+
+        <div className="relative grid gap-12 p-8 sm:p-12 lg:grid-cols-[1.25fr_1fr] lg:p-16">
+          <div>
+            <Image
+              src="/images/pitch/logo.png"
+              alt={t("logoAlt")}
+              width={117}
+              height={76}
+              className="mb-8 h-14 w-auto"
+            />
+            <div className="flex flex-wrap items-center gap-3">
+              <span className="text-sm text-gold-soft">{t("kicker")}</span>
+              <EventCountdown />
+            </div>
+            <h2
+              data-reveal="rise"
+              id="evenement-titre"
+              className="mt-6 max-w-[20ch] text-[clamp(2rem,3.6vw,3.25rem)] leading-[1.08]"
+            >
+              {t("title")}
+            </h2>
+            <p className="mt-6 max-w-[56ch] leading-relaxed text-navy-200">{t("body")}</p>
+            <dl className="mt-8 grid max-w-md grid-cols-[auto_1fr] gap-x-6 gap-y-2 text-sm">
+              <dt className="text-navy-300">{t("date")}</dt>
+              <dd className="m-0 text-white">{t("place")}</dd>
+            </dl>
+            <a
+              href="https://pitchtonprojet.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              className={buttonClasses({ variant: "gold" }, "mt-10")}
+            >
+              {t("cta")}
+            </a>
+          </div>
+
+          <div className="flex flex-col justify-end">
+            <dl className="m-0 grid grid-cols-2 gap-px overflow-hidden rounded-card bg-white/10">
+              {STATS.map((stat) => (
+                <div key={stat.key} className="flex flex-col-reverse bg-navy-950 p-6">
+                  <dt className="mt-2 text-sm text-navy-300">{t(`stats.${stat.key}`)}</dt>
+                  <dd className="m-0 font-display text-[clamp(1.6rem,2.6vw,2.4rem)] font-extralight text-white tabular-nums">
+                    {stat.value}
+                  </dd>
+                </div>
+              ))}
+            </dl>
+            <p className="mt-4 text-xs text-navy-300">{t("source")}</p>
+          </div>
+        </div>
+
+        <div className="relative border-t border-white/10 p-8 sm:p-12 lg:px-16">
+          <div className="flex flex-wrap items-baseline justify-between gap-4">
+            <h3 className="m-0 font-display text-xl font-light">{t("finalistsTitle")}</h3>
+            <p className="m-0 text-sm text-navy-300">{t("finalistsNote")}</p>
+          </div>
+          <ul className="m-0 mt-8 grid list-none grid-cols-2 gap-3 p-0 sm:grid-cols-3 lg:grid-cols-6">
+            {FINALISTS.map((finalist, index) => (
+              <li
+                key={finalist.file}
+                data-reveal="rise"
+                style={{ "--delay": `${index * 90}ms` } as React.CSSProperties}
+              >
+                <figure className="group m-0 overflow-hidden rounded-xl ring-1 ring-white/10">
+                  <Image
+                    src={`/images/pitch/${finalist.file}.jpg`}
+                    alt={`${finalist.name}, ${finalist.province}`}
+                    width={320}
+                    height={203}
+                    sizes="(min-width: 1024px) 190px, 50vw"
+                    className="h-auto w-full transition-transform duration-700 ease-luxe group-hover:scale-[1.04]"
+                  />
+                </figure>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </section>
+  );
+}

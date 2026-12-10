@@ -7,7 +7,8 @@
   "Brand": {
     "name": "Diaspora Connect",
     "tagline": "DRC Youth",
-    "homeLink": "Diaspora Connect — home"
+    "homeLink": "Diaspora Connect — home",
+    "motto": "United by our roots, connected to build the future."
   },
   "Nav": {
     "label": "Main navigation",
@@ -30,15 +31,226 @@
     "privacy": "Privacy policy",
     "terms": "Terms of use",
     "cookies": "Cookies",
-    "copyright": "© {year} Diaspora Connect. All rights reserved."
+    "copyright": "© {year} Diaspora Connect. All rights reserved.",
+    "institution": "An initiative of the DRC Youth Embassy, Ministry of Youth and Patriotic Awakening.",
+    "site": "The site",
+    "siteLabel": "The site",
+    "legal": "Legal information"
   },
   "Home": {
-    "eyebrow": "DRC Youth Embassy",
-    "title": "One place for all your projects",
-    "titleHighlight": "in the Democratic Republic of the Congo.",
-    "lede": "Return, start a business, invest, study, hire, contribute. Create your Diaspora ID and get a personalised path, the right contacts and real opportunities.",
-    "primaryCta": "Create my Diaspora ID",
-    "secondaryCta": "Explore the ecosystem"
+    "hero": {
+      "institution": "DRC Youth Embassy, Ministry of Youth and Patriotic Awakening",
+      "title": "One place for every project you have in the Democratic Republic of the Congo.",
+      "lead": "Return, start a business, invest, study, hire, contribute. Create your Diaspora ID and reach the right people and real opportunities, without searching everywhere.",
+      "primary": "Create my Diaspora ID",
+      "secondary": "Explore the ecosystem",
+      "event": "Pitch ton projet grand final on 12 December in Kinshasa",
+      "globe": "Globe: golden threads link Brussels, Paris, London, Montreal, Washington, Johannesburg and Dubai to Kinshasa.",
+      "titleLines": ["One place", "for every project", "you have in the", "Democratic Republic", "of the Congo."]
+    },
+    "event": {
+      "kicker": "Event",
+      "title": "Pitch ton projet, the grand prize for young Congolese entrepreneurs",
+      "body": "Launched by the Ministry of Youth and Patriotic Awakening, the contest opened to 18–35 year-olds across all 26 provinces. After the selection rounds, the grand final takes place at the Centre culturel de Kinshasa.",
+      "date": "Saturday 12 December 2026",
+      "place": "Centre culturel de Kinshasa",
+      "countdownFuture": "{days, plural, =1 {Tomorrow} other {In # days}}",
+      "countdownToday": "Today",
+      "countdownPast": "The final took place on 12 December",
+      "stats": {
+        "applicants": "applications in one week",
+        "provinces": "provinces represented",
+        "prize": "for the grand prize",
+        "funded": "projects funded"
+      },
+      "cta": "Follow the contest",
+      "source": "Figures: Ministry of Youth and Patriotic Awakening, October 2026.",
+      "logoAlt": "Pitch ton projet",
+      "finalistsTitle": "The six grand-final finalists",
+      "finalistsNote": "194 semi-final winners awarded. Source: pitchtonprojet.com"
+    },
+    "journeys": {
+      "title": "Say what you want to do. The platform takes you to the right place.",
+      "lead": "Each journey brings together the steps, the contacts and the opportunities that concern you.",
+      "items": {
+        "return": {
+          "name": "Move back home",
+          "body": "Documents, housing, schooling, health, shipping your belongings: every step in order, with the office in charge of each."
+        },
+        "business": {
+          "name": "Start a business",
+          "body": "Legal forms, one-stop shop, tax, real timelines and costs. And entrepreneurs already settled to talk it through."
+        },
+        "job": {
+          "name": "Find a job",
+          "body": "Offers posted by member companies, applying with your Diaspora ID, and tracking each application."
+        },
+        "invest": {
+          "name": "Invest",
+          "body": "Projects to fund by sector and province, the legal framework for investment and institutional contacts."
+        },
+        "study": {
+          "name": "Study",
+          "body": "Partner universities and institutes, degree equivalence, scholarships and enrolment calendars."
+        },
+        "project": {
+          "name": "Grow a project",
+          "body": "Calls for projects, mentors, technical partners and funding. Publish your project and let the ecosystem find you."
+        }
+      }
+    },
+    "id": {
+      "kicker": "Diaspora ID",
+      "title": "One digital identity, every door of the ecosystem.",
+      "lead": "A single account to sign in to every Diaspora Connect service, and to those of its partners.",
+      "steps": {
+        "one": {
+          "name": "Create your profile",
+          "body": "Country of residence, skills, sector and intention. Five minutes, from a phone."
+        },
+        "two": {
+          "name": "Confirm your address",
+          "body": "A link by email activates the account. Your DC identifier is assigned and never changes."
+        },
+        "three": {
+          "name": "Receive your opportunities",
+          "body": "Offers, calls for projects, events and contacts matching your profile and target province."
+        }
+      },
+      "cta": "Create my Diaspora ID",
+      "card": {
+        "label": "Diaspora ID",
+        "holder": "Grâce Mbuyi",
+        "residence": "Residence",
+        "residenceValue": "Belgium",
+        "intent": "Intention",
+        "intentValue": "Start a business",
+        "sector": "Sector",
+        "sectorValue": "Digital",
+        "since": "Member since 2026",
+        "alt": "Sample Diaspora ID card"
+      }
+    },
+    "ecosystem": {
+      "kicker": "The ecosystem",
+      "title": "Eleven services, one sign-in.",
+      "lead": "Your Diaspora ID opens each of them at launch. Choose the ones that matter to you: we open the most awaited first.",
+      "soon": "Coming soon",
+      "dialogSoon": "Coming soon",
+      "close": "Close",
+      "alertTitle": "Get notified at launch",
+      "emailLabel": "Email address",
+      "submit": "Notify me",
+      "sending": "Sending…",
+      "done": "Noted. We will write to you when {module} opens.",
+      "error": "Launch alerts are not open yet. Please try again in a few days.",
+      "invalid": "Enter a valid email address.",
+      "modules": {
+        "talent": {
+          "name": "Talent",
+          "line": "Showcase your skills and find a job.",
+          "body": "A skills profile recruiters can read, offers in the DRC and remote, and tracking for your applications."
+        },
+        "business": {
+          "name": "Business",
+          "line": "Start and grow your company.",
+          "body": "Procedures, partners, suppliers and settled entrepreneurs: everything needed to launch a business in the DRC."
+        },
+        "invest": {
+          "name": "Invest",
+          "line": "Invest in Congolese projects.",
+          "body": "Projects by sector and province, with the legal framework and institutional contacts."
+        },
+        "marketplace": {
+          "name": "Marketplace",
+          "line": "Buy and sell between the DRC and the world.",
+          "body": "A marketplace for products and services from entrepreneurs in the diaspora and at home."
+        },
+        "housing": {
+          "name": "Housing",
+          "line": "Find a home, build, manage property.",
+          "body": "Housing on return, construction projects and remote property management, with identified professionals."
+        },
+        "finance": {
+          "name": "Finance",
+          "line": "Financial solutions for your projects.",
+          "body": "Transfers, savings and funding: financial partners to support your projects in the DRC."
+        },
+        "projects": {
+          "name": "Projects",
+          "line": "Calls for projects and co-funding.",
+          "body": "Public and private calls for projects, sorted for your profile, with their deadlines."
+        },
+        "training": {
+          "name": "Training",
+          "line": "Learn online and on site.",
+          "body": "Programmes from partner universities and institutes, short courses and scholarships."
+        },
+        "events": {
+          "name": "Events",
+          "line": "Meetings, contests and forums.",
+          "body": "Diaspora meetups, contests like Pitch ton projet and business forums, with registration through your Diaspora ID."
+        },
+        "network": {
+          "name": "Network",
+          "line": "Find the right people.",
+          "body": "A living directory of members, companies, universities and institutions, for useful introductions."
+        },
+        "sunga": {
+          "name": "Sunga Ndeko Nayo",
+          "line": "Solidarity between Congolese.",
+          "body": "“Help your brother”: a mutual aid programme supporting those who start out and those going through hardship."
+        }
+      }
+    },
+    "figures": {
+      "kicker": "The DRC in figures",
+      "title": "A potential unique on the continent.",
+      "items": {
+        "population": {
+          "value": "112.8",
+          "unit": "million",
+          "label": "inhabitants"
+        },
+        "youth": {
+          "value": "70",
+          "unit": "%",
+          "label": "of the population is under 30"
+        },
+        "internet": {
+          "value": "34",
+          "unit": "million",
+          "label": "internet users"
+        },
+        "mobile": {
+          "value": "60.3",
+          "unit": "million",
+          "label": "mobile connections"
+        },
+        "remittances": {
+          "value": "2.6",
+          "unit": "%",
+          "label": "of GDP comes from remittances"
+        },
+        "growth": {
+          "value": "3.2",
+          "unit": "%",
+          "label": "population growth per year"
+        }
+      },
+      "source": "Estimates from the Diaspora Connect brief (2026). Exact data vary by source."
+    },
+    "manifesto": {
+      "lines": ["One sign-in.", "One identity.", "One platform.", "Every opportunity."],
+      "vision": "Our vision: make the DRC the first African country with a national digital infrastructure dedicated to its diaspora.",
+      "governance": "Diaspora Connect is run by the DRC Youth Embassy, under the leadership of the Ministry of Youth and Patriotic Awakening.",
+      "imageAlt": "Two hands shake above a work table."
+    },
+    "closing": {
+      "title": "The talent is already here. So are the opportunities. Our mission is to connect them.",
+      "cta": "Create my Diaspora ID",
+      "secondary": "Write to us"
+    }
   },
   "Placeholder": {
     "eyebrow": "Coming soon",
@@ -64,5 +276,9 @@
     "body": "Add the app to your home screen: it opens like an app and keeps visited pages available offline.",
     "install": "Install",
     "later": "Not now"
+  },
+  "Theme": {
+    "toLight": "Switch to light theme",
+    "toDark": "Switch to dark theme"
   }
 }

@@ -31,6 +31,16 @@ function recentlyDismissed(): boolean {
 export function InstallPrompt() {
   const t = useTranslations("Install");
   const [deferred, setDeferred] = useState<BeforeInstallPromptEvent | null>(null);
+  // N'apparaît qu'après un premier défilement : jamais par-dessus le message d'accueil.
+  const [engaged, setEngaged] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => {
+      if (window.scrollY > window.innerHeight) setEngaged(true);
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   useEffect(() => {
     function onBeforeInstall(event: Event) {
@@ -48,7 +58,7 @@ export function InstallPrompt() {
     };
   }, []);
 
-  if (!deferred) return null;
+  if (!deferred || !engaged) return null;
 
   async function install() {
     if (!deferred) return;
@@ -69,7 +79,7 @@ export function InstallPrompt() {
   return (
     <aside
       aria-labelledby="install-title"
-      className="fixed inset-x-3 bottom-3 z-40 mx-auto flex max-w-xl flex-col gap-3 rounded-card bg-navy-800 p-4 text-navy-200 shadow-lg sm:flex-row sm:items-center"
+      className="fixed inset-x-3 bottom-3 z-40 mx-auto flex max-w-xl flex-col gap-3 rounded-card bg-raised p-4 text-fg-soft shadow-lg sm:flex-row sm:items-center"
     >
       <div className="flex-1">
         <p id="install-title" className="m-0 font-display text-sm font-semibold text-white">
@@ -78,7 +88,7 @@ export function InstallPrompt() {
         <p className="m-0 mt-1 text-xs leading-relaxed">{t("body")}</p>
       </div>
       <div className="flex gap-2">
-        <Button size="sm" variant="ghost" onClick={later}>
+        <Button size="sm" variant="quiet" onClick={later}>
           {t("later")}
         </Button>
         <Button size="sm" onClick={install}>

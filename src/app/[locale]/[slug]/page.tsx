@@ -50,7 +50,7 @@ export default async function PlaceholderPage({ params }: PageProps<"/[locale]/[
     <section className="mx-auto max-w-[1180px] px-4 py-20 sm:px-7">
       <Eyebrow>{t("eyebrow")}</Eyebrow>
       <h1 className="mt-4 text-[clamp(28px,3.2vw,40px)] leading-tight">{await titleFor(locale as Locale, slug)}</h1>
-      <p className="mt-4 max-w-xl text-ink-soft">{t("body")}</p>
+      <p className="mt-4 max-w-xl text-fg-soft">{t("body")}</p>
     </section>
   );
 }
