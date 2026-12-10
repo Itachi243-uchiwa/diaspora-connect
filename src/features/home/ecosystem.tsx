@@ -69,7 +69,7 @@ const API_URL = process.env.NEXT_PUBLIC_API_URL;
 
 /**
  * Alerte de lancement (FE-B04) : l'email et le module choisi partent au back-end, qui les
- * enregistre pour la priorisation (BE-L03). Tant que ce service n'est pas ouvert, la réponse
+ * enregistre pour la priorisation (BE-L01). Tant que ce service n'est pas ouvert, la réponse
  * le dit honnêtement — aucune fausse confirmation.
  */
 async function subscribeToLaunch(email: string, module: ModuleKey): Promise<boolean> {
@@ -136,7 +136,7 @@ function LaunchAlert({ module }: { module: ModuleKey }) {
   );
 }
 
-export function Ecosystem() {
+export function Ecosystem({ header = true }: { header?: boolean }) {
   const t = useTranslations("Home.ecosystem");
   const [open, setOpen] = useState<ModuleKey | null>(null);
   const titleId = useId();
@@ -144,21 +144,29 @@ export function Ecosystem() {
   return (
     <section id="ecosysteme" aria-labelledby={titleId} className="dark scroll-mt-24 bg-sunken py-28 text-fg lg:py-36">
       <div className="container-page">
-        <div className="grid gap-6 lg:grid-cols-2 lg:items-end">
-          <div>
-            <p className="m-0 text-sm text-accent">{t("kicker")}</p>
-            <h2
-              data-reveal="rise"
-              id={titleId}
-              className="mt-5 max-w-[14ch] text-[clamp(2rem,3.6vw,3.4rem)] leading-[1.08]"
-            >
-              {t("title")}
-            </h2>
+        {header ? (
+          <div className="grid gap-6 lg:grid-cols-2 lg:items-end">
+            <div>
+              <p className="m-0 text-sm text-accent">{t("kicker")}</p>
+              <h2
+                data-reveal="rise"
+                id={titleId}
+                className="mt-5 max-w-[14ch] text-[clamp(2rem,3.6vw,3.4rem)] leading-[1.08]"
+              >
+                {t("title")}
+              </h2>
+            </div>
+            <p className="m-0 max-w-[48ch] leading-relaxed text-fg-soft lg:justify-self-end">{t("lead")}</p>
           </div>
-          <p className="m-0 max-w-[48ch] leading-relaxed text-fg-soft lg:justify-self-end">{t("lead")}</p>
-        </div>
+        ) : (
+          <h2 id={titleId} className="sr-only">
+            {t("title")}
+          </h2>
+        )}
 
-        <ul className="m-0 mt-16 grid list-none grid-cols-1 gap-px overflow-hidden rounded-[28px] bg-line p-0 sm:grid-cols-2 lg:grid-cols-4">
+        <ul
+          className={`m-0 ${header ? "mt-16" : ""} grid list-none grid-cols-1 gap-px overflow-hidden rounded-[28px] bg-line p-0 sm:grid-cols-2 lg:grid-cols-4`}
+        >
           {MODULES.map((key) => (
             <li key={key} className="bg-canvas">
               <button

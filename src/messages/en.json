@@ -280,5 +280,116 @@
   "Theme": {
     "toLight": "Switch to light theme",
     "toDark": "Switch to dark theme"
+  },
+  "About": {
+    "kicker": "About",
+    "title": "A national gateway for the Congolese diaspora.",
+    "lead": "Diaspora Connect brings together what used to be scattered: procedures, contacts and opportunities, so every Congolese abroad can act at home without searching everywhere.",
+    "why": {
+      "title": "Why a dedicated platform",
+      "body": "Returning, investing, studying or launching a project in the DRC from abroad is still a hard road. It comes down to three gaps.",
+      "gaps": [
+        {
+          "name": "Scattered information",
+          "body": "Every procedure has its own source, often incomplete or outdated. You cross-check, you doubt, you give up."
+        },
+        {
+          "name": "Too many contacts",
+          "body": "Ministries, agencies, partners: finding who to ask takes longer than the procedure itself."
+        },
+        {
+          "name": "Invisible opportunities",
+          "body": "Calls for projects, jobs and funding exist, but never reach the people who could take them."
+        }
+      ]
+    },
+    "pillars": {
+      "title": "Four commitments to the diaspora",
+      "items": {
+        "identity": {
+          "name": "One identity",
+          "body": "A single Diaspora ID to access every service in the ecosystem and those of its partners."
+        },
+        "guidance": {
+          "name": "Guidance",
+          "body": "Say what you want to do: the platform leads you to the right procedures and the right people."
+        },
+        "opportunities": {
+          "name": "Opportunities",
+          "body": "Jobs, projects, funding, training: real offers, gathered and kept up to date."
+        },
+        "network": {
+          "name": "A network",
+          "body": "A community linking talent, entrepreneurs and institutions, at home and abroad."
+        }
+      }
+    },
+    "governance": {
+      "title": "A public initiative",
+      "body": "Diaspora Connect is run by the DRC Youth Embassy, under the Ministry of Youth and Patriotic Awakening.",
+      "data": "Your data is used to guide and connect you, never for anything else. You can view it, export it or delete your account at any time.",
+      "imageAlt": "A young woman looks at her phone."
+    }
+  },
+  "EcosystemPage": {
+    "kicker": "The ecosystem",
+    "title": "Eleven services, one sign-in.",
+    "lead": "Each service opens with your Diaspora ID, with no new account to create. Pick the ones that matter to you: we open the most awaited first."
+  },
+  "IdPage": {
+    "kicker": "Diaspora ID",
+    "title": "Your digital identity for the diaspora.",
+    "lead": "One free account to access every Diaspora Connect service and those of its partners.",
+    "faq": {
+      "title": "Frequently asked questions",
+      "items": [
+        {
+          "q": "Is the Diaspora ID free?",
+          "a": "Yes. Creating and using the account is free."
+        },
+        {
+          "q": "Who can create a Diaspora ID?",
+          "a": "Anyone in the Congolese diaspora, and anyone who wants to start a business, invest, study or work in the DRC."
+        },
+        {
+          "q": "What is my DC identifier for?",
+          "a": "It identifies you uniquely across the ecosystem. It is assigned as soon as you confirm your email address and never changes."
+        },
+        {
+          "q": "Can I use it on other sites?",
+          "a": "Yes, with Diaspora Connect partners: a “Sign in with Diaspora ID” button saves you creating a new account. You choose what is shared each time."
+        },
+        {
+          "q": "What happens to my data?",
+          "a": "It is used to guide and connect you, nothing else. You can export it or delete your account at any time from your space."
+        }
+      ]
+    }
+  },
+  "Contact": {
+    "kicker": "Contact",
+    "title": "Write to us.",
+    "lead": "A question about the platform, a partnership, a project: the Diaspora Connect team will answer.",
+    "institution": "DRC Youth Embassy",
+    "ministry": "Ministry of Youth and Patriotic Awakening",
+    "city": "Kinshasa, Democratic Republic of the Congo",
+    "coordinates": "Contact details",
+    "form": {
+      "name": "Full name",
+      "email": "Email address",
+      "subject": "Subject",
+      "message": "Message",
+      "submit": "Send message",
+      "sending": "Sending…",
+      "sentTitle": "Message sent",
+      "sentBody": "Thank you. An acknowledgement is on its way to your inbox; the team will reply shortly.",
+      "failed": "The message could not be sent. Please try again in a moment.",
+      "errors": {
+        "name": "Enter your name.",
+        "email": "Enter a valid email address.",
+        "subject": "Enter a subject.",
+        "message": "Your message must be at least 20 characters."
+      }
+    }
   }
 }

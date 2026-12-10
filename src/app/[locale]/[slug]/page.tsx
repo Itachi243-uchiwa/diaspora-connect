@@ -5,13 +5,9 @@ import { Eyebrow } from "@/components/ui/card";
 import { routing, type Locale } from "@/i18n/routing";
 import { pageMetadata } from "@/lib/seo/metadata";
 
-// Pages du site vitrine et pages légales en attente de contenu (FE-B02, B05, B06, B07).
+// Pages légales en attente du contenu de Diaspora Connect (FE-B07).
 // Chaque page quitte cette liste dès qu'elle reçoit sa propre route.
 const PLACEHOLDERS = {
-  "a-propos": ["Nav", "about"],
-  ecosysteme: ["Nav", "ecosystem"],
-  "diaspora-id": ["Nav", "diasporaId"],
-  contact: ["Nav", "contact"],
   "mentions-legales": ["Footer", "legalNotice"],
   confidentialite: ["Footer", "privacy"],
   conditions: ["Footer", "terms"],
@@ -30,7 +26,6 @@ export function generateStaticParams() {
 
 async function titleFor(locale: Locale, slug: Slug) {
   const [namespace, key] = PLACEHOLDERS[slug];
-  if (namespace === "Nav") return (await getTranslations({ locale, namespace }))(key);
   return (await getTranslations({ locale, namespace }))(key);
 }
 

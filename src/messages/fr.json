@@ -280,5 +280,116 @@
   "Theme": {
     "toLight": "Passer au thème clair",
     "toDark": "Passer au thème sombre"
+  },
+  "About": {
+    "kicker": "À propos",
+    "title": "Une porte d'entrée nationale pour la diaspora congolaise.",
+    "lead": "Diaspora Connect réunit en un seul endroit ce qui était dispersé : les démarches, les interlocuteurs et les opportunités, pour que chaque Congolais de l'étranger puisse agir au pays sans chercher partout.",
+    "why": {
+      "title": "Pourquoi une plateforme dédiée",
+      "body": "Rentrer, investir, étudier ou lancer un projet en RDC depuis l'étranger reste un parcours difficile. Le constat de départ tient en trois manques.",
+      "gaps": [
+        {
+          "name": "Une information dispersée",
+          "body": "Chaque démarche a sa source, souvent incomplète ou datée. On recoupe, on doute, on renonce."
+        },
+        {
+          "name": "Des interlocuteurs multiples",
+          "body": "Ministères, agences, partenaires : savoir à qui s'adresser prend plus de temps que la démarche elle-même."
+        },
+        {
+          "name": "Des opportunités invisibles",
+          "body": "Appels à projets, offres, financements existent, mais ne parviennent pas à ceux qui pourraient s'en saisir."
+        }
+      ]
+    },
+    "pillars": {
+      "title": "Quatre engagements pour la diaspora",
+      "items": {
+        "identity": {
+          "name": "Une identité",
+          "body": "Un Diaspora ID unique pour accéder à tous les services de l'écosystème et à ceux des partenaires."
+        },
+        "guidance": {
+          "name": "Une orientation",
+          "body": "Dites ce que vous voulez faire : la plateforme vous conduit vers les bonnes démarches et les bons interlocuteurs."
+        },
+        "opportunities": {
+          "name": "Des opportunités",
+          "body": "Emplois, projets, financements, formations : les offres réelles, rassemblées et à jour."
+        },
+        "network": {
+          "name": "Un réseau",
+          "body": "Une communauté qui relie talents, entrepreneurs et institutions, au pays comme à l'étranger."
+        }
+      }
+    },
+    "governance": {
+      "title": "Une initiative publique",
+      "body": "Diaspora Connect est porté par l'Ambassade de la Jeunesse RDC, sous l'impulsion du ministère de la Jeunesse et de l'Éveil patriotique.",
+      "data": "Vos données servent à vous orienter et à vous connecter, jamais à autre chose. Vous pouvez à tout moment les consulter, les exporter ou supprimer votre compte.",
+      "imageAlt": "Une jeune femme consulte son téléphone."
+    }
+  },
+  "EcosystemPage": {
+    "kicker": "L'écosystème",
+    "title": "Onze services, une seule connexion.",
+    "lead": "Chaque service ouvre avec votre Diaspora ID, sans nouveau compte à créer. Choisissez ceux qui vous concernent : nous ouvrons d'abord les plus attendus."
+  },
+  "IdPage": {
+    "kicker": "Diaspora ID",
+    "title": "Votre identité numérique de la diaspora.",
+    "lead": "Un compte unique, gratuit, pour accéder à chaque service de Diaspora Connect et à ceux de ses partenaires.",
+    "faq": {
+      "title": "Questions fréquentes",
+      "items": [
+        {
+          "q": "Le Diaspora ID est-il gratuit ?",
+          "a": "Oui. La création du compte et son utilisation sont gratuites."
+        },
+        {
+          "q": "Qui peut créer un Diaspora ID ?",
+          "a": "Toute personne de la diaspora congolaise, et toute personne qui souhaite entreprendre, investir, étudier ou travailler en RDC."
+        },
+        {
+          "q": "À quoi sert mon identifiant DC ?",
+          "a": "Il vous identifie de façon unique dans l'écosystème. Il est attribué dès la confirmation de votre adresse e-mail et ne change plus."
+        },
+        {
+          "q": "Puis-je l'utiliser sur d'autres sites ?",
+          "a": "Oui, chez les partenaires de Diaspora Connect : un bouton « Se connecter avec Diaspora ID » vous évite de créer un nouveau compte. Vous choisissez à chaque fois les informations partagées."
+        },
+        {
+          "q": "Que deviennent mes données ?",
+          "a": "Elles servent à vous orienter et à vous connecter, rien d'autre. Vous pouvez les exporter ou supprimer votre compte à tout moment depuis votre espace."
+        }
+      ]
+    }
+  },
+  "Contact": {
+    "kicker": "Contact",
+    "title": "Écrivez-nous.",
+    "lead": "Une question sur la plateforme, un partenariat, un projet : l'équipe de Diaspora Connect vous répond.",
+    "institution": "Ambassade de la Jeunesse RDC",
+    "ministry": "Ministère de la Jeunesse et de l'Éveil patriotique",
+    "city": "Kinshasa, République démocratique du Congo",
+    "coordinates": "Coordonnées",
+    "form": {
+      "name": "Nom complet",
+      "email": "Adresse e-mail",
+      "subject": "Objet",
+      "message": "Message",
+      "submit": "Envoyer le message",
+      "sending": "Envoi…",
+      "sentTitle": "Message envoyé",
+      "sentBody": "Merci. Un accusé de réception vient de partir vers votre adresse e-mail ; l'équipe vous répond au plus vite.",
+      "failed": "Le message n'a pas pu partir. Réessayez dans un instant.",
+      "errors": {
+        "name": "Indiquez votre nom.",
+        "email": "Indiquez une adresse e-mail valide.",
+        "subject": "Indiquez l'objet de votre message.",
+        "message": "Votre message doit compter au moins 20 caractères."
+      }
+    }
   }
 }
