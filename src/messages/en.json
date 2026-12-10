@@ -50,7 +50,7 @@
       "titleLines": ["The Congo,", "from wherever you are."],
       "welcome": "Boyei malamu",
       "welcomeGloss": "Welcome, in Lingala.",
-      "livePrefix": "I live in",
+      "livePrefix": "I come from",
       "wantPrefix": "and I want to",
       "suffix": "in the DRC.",
       "cityLabel": "City of residence",
@@ -72,7 +72,8 @@
         "invest": "invest",
         "study": "study",
         "project": "grow a project"
-      }
+      },
+      "cityPlaceholder": "your city"
     },
     "event": {
       "kicker": "Event",
@@ -295,6 +296,17 @@
       "title": "They are already building tomorrow's Congo.",
       "cta": "Discover Pitch ton projet",
       "finalist": "Pitch ton projet finalist"
+    },
+    "board": {
+      "title": "Arrivals, Kinshasa",
+      "kinshasaTime": "Kinshasa time:",
+      "label": "Choose the city you come from",
+      "from": "From",
+      "flight": "Flight",
+      "localTime": "Local time",
+      "hint": "Pick your city: its thread lights up on the globe.",
+      "status": "To Kinshasa",
+      "yours": "Your flight"
     }
   },
   "Placeholder": {

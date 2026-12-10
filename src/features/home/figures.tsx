@@ -90,7 +90,10 @@ export function Figures() {
             const raw = t(`items.${key}.value`);
             return (
               <div key={key} data-figure className="flex flex-col">
-                <div aria-hidden="true" className="grid w-full max-w-[200px] grid-cols-10 gap-[5px] md:max-w-[280px] md:gap-[7px]">
+                <div
+                  aria-hidden="true"
+                  className="grid w-full max-w-[200px] grid-cols-10 gap-[5px] md:max-w-[280px] md:gap-[7px]"
+                >
                   {Array.from({ length: 100 }, (_, index) => (
                     <span
                       key={index}

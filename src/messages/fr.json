@@ -50,7 +50,7 @@
       "titleLines": ["Le Congo,", "depuis là où vous êtes."],
       "welcome": "Boyei malamu",
       "welcomeGloss": "Bienvenue, en lingala.",
-      "livePrefix": "Je vis à",
+      "livePrefix": "Je viens de",
       "wantPrefix": "et je veux",
       "suffix": "en RDC.",
       "cityLabel": "Ville de résidence",
@@ -72,7 +72,8 @@
         "invest": "investir",
         "study": "étudier",
         "project": "développer un projet"
-      }
+      },
+      "cityPlaceholder": "votre ville"
     },
     "event": {
       "kicker": "Événement",
@@ -295,6 +296,17 @@
       "title": "Ils bâtissent déjà le Congo de demain.",
       "cta": "Découvrir Pitch ton projet",
       "finalist": "Finaliste Pitch ton projet"
+    },
+    "board": {
+      "title": "Arrivées à Kinshasa",
+      "kinshasaTime": "Heure de Kinshasa :",
+      "label": "Choisissez la ville d'où vous venez",
+      "from": "Provenance",
+      "flight": "Vol",
+      "localTime": "Heure locale",
+      "hint": "Choisissez votre ville : son fil s'allume sur le globe.",
+      "status": "Vers Kinshasa",
+      "yours": "Votre vol"
     }
   },
   "Placeholder": {

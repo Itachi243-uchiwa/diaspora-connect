@@ -1,51 +1,18 @@
 "use client";
 
-import { gsap } from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Image from "next/image";
 import { useTranslations } from "next-intl";
-import { useEffect, useRef } from "react";
 import { Link } from "@/i18n/navigation";
 import { FINALISTS } from "./event-spotlight";
 
-gsap.registerPlugin(ScrollTrigger);
-
 /**
- * Des visages, enfin : les finalistes de Pitch ton projet, sur un ruban qui avance avec le
- * défilement. Ce sont de vraies personnes, nommées, liées à la page Événements.
+ * Des visages, enfin : les finalistes de Pitch ton projet,  en grille.
+ * Ce sont de vraies personnes, nommées, liées à la page Événements.
  */
 export function FacesRibbon() {
   const t = useTranslations("Home.faces");
-  const root = useRef<HTMLElement>(null);
-  const track = useRef<HTMLUListElement>(null);
-
-  useEffect(() => {
-    const element = root.current;
-    const row = track.current;
-    if (!element || !row) return;
-    const media = gsap.matchMedia();
-    media.add("(prefers-reduced-motion: no-preference)", () => {
-      gsap.fromTo(
-        row,
-        { x: () => window.innerWidth * 0.25 },
-        {
-          x: () => -(row.scrollWidth - window.innerWidth * 0.75),
-          ease: "none",
-          scrollTrigger: {
-            trigger: element,
-            start: "top bottom",
-            end: "bottom top",
-            scrub: 0.5,
-            invalidateOnRefresh: true,
-          },
-        },
-      );
-    });
-    return () => media.revert();
-  }, []);
-
   return (
-    <section ref={root} aria-labelledby="visages-titre" className="overflow-hidden py-24 lg:py-32">
+    <section aria-labelledby="visages-titre" className="py-24 lg:py-32">
       <div className="container-page flex flex-wrap items-end justify-between gap-6">
         <h2
           id="visages-titre"
@@ -58,13 +25,10 @@ export function FacesRibbon() {
           {t("cta")}
         </Link>
       </div>
-      <ul
-        ref={track}
-        className="m-0 mt-14 flex w-max list-none gap-5 p-0 pl-[max(1.25rem,calc((100vw-1240px)/2+2rem))]"
-      >
-        {FINALISTS.map((finalist, index) => (
-          <li key={finalist.file} className={index % 2 ? "mt-16" : ""}>
-            <figure className="group m-0 w-[min(62vw,280px)]">
+      <ul className="m-0 container-page mt-14 grid list-none grid-cols-2 gap-5 sm:grid-cols-3 lg:grid-cols-6">
+        {FINALISTS.map((finalist) => (
+          <li key={finalist.file}>
+            <figure className="group m-0">
               <div className="relative aspect-[3/4] overflow-hidden rounded-[22px] bg-sunken">
                 <Image
                   src={`/images/pitch/${finalist.file}-portrait.jpg`}
