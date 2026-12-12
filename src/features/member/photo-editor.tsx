@@ -97,7 +97,7 @@ export function PhotoEditor({ profile, onChange }: { profile: Profile; onChange:
           {[...profile.identity.lastName][0]}
         </span>
       )}
-      <div className="grid min-w-0 flex-1 gap-3">
+      <div className="grid min-w-[160px] flex-1 gap-3">
         <p className="m-0 text-sm text-fg-soft">{t("hint")}</p>
         <div className="flex flex-wrap gap-3">
           <Button type="button" size="sm" disabled={busy} onClick={() => input.current?.click()}>

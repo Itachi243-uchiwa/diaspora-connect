@@ -898,20 +898,24 @@
     "retry": "Try again",
     "nav": {
       "label": "My space",
-      "dashboard": "Home",
+      "dashboard": "My space",
       "profile": "My profile",
       "card": "My card",
       "questionnaire": "My goals",
       "signOut": "Sign out",
-      "signOutError": "Sign-out failed. Try again."
+      "signOutError": "Sign-out failed. Try again.",
+      "site": "Site home page"
     },
     "dashboard": {
       "hello": "Hello, {name}.",
-      "cardTitle": "My card",
       "openCard": "Open my card",
       "comingTitle": "Services are on their way",
       "comingBody": "Eleven services will open one after another. The ones members ask for most come first.",
-      "comingLink": "See upcoming services"
+      "comingLink": "See upcoming services",
+      "expectedTitle": "The services you're waiting for",
+      "changeServices": "Change my choices",
+      "chooseServices": "Choose the services I'm waiting for",
+      "photoCredit": "Photo of Boulevard du 30 Juin, Kinshasa: MONUSCO / Myriam Asmani, CC BY-SA 2.0"
     },
     "completeness": {
       "title": "My profile",
@@ -931,12 +935,12 @@
       "todo": "(to complete)",
       "startQuestionnaire": "Say what I am looking for",
       "completeProfile": "Complete my profile",
-      "full": "Your profile is complete."
+      "full": "Your profile is complete.",
+      "remaining": "What's left to complete"
     },
     "questionnaire": {
       "position": "Question {position} of {total}",
       "progress": "Questionnaire progress",
-      "choose": "Choose from the list",
       "multipleHint": "You can choose several answers.",
       "rankHint": "Choose {count}, from most to least wanted.",
       "rank": "Choice number {rank}",
@@ -952,7 +956,10 @@
       "alertsOff": "As you asked, we will not write to you when they open.",
       "noServices": "You have not chosen any priority services. You can do so at any time.",
       "toProfile": "Continue to my profile",
-      "edit": "Change my answers"
+      "edit": "Change my answers",
+      "mapHint": "Tap a province to choose it.",
+      "searchCountry": "Search for a country",
+      "noCountry": "No matching country. Check the spelling."
     },
     "profile": {
       "title": "My profile",
@@ -1056,6 +1063,12 @@
           "body": "This QR was not issued by Diaspora Connect."
         }
       }
+    },
+    "trip": {
+      "from": "You live here",
+      "to": "You're aiming for",
+      "drc": "DR Congo",
+      "empty": "Your answers appear here."
     }
   }
 }

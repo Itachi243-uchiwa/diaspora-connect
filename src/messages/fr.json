@@ -900,20 +900,24 @@
     "retry": "Réessayer",
     "nav": {
       "label": "Mon espace",
-      "dashboard": "Accueil",
+      "dashboard": "Mon espace",
       "profile": "Mon profil",
       "card": "Ma carte",
       "questionnaire": "Mes objectifs",
       "signOut": "Se déconnecter",
-      "signOutError": "La déconnexion a échoué. Réessayez."
+      "signOutError": "La déconnexion a échoué. Réessayez.",
+      "site": "Page d'accueil du site"
     },
     "dashboard": {
       "hello": "Bonjour, {name}.",
-      "cardTitle": "Ma carte",
       "openCard": "Ouvrir ma carte",
       "comingTitle": "Les services arrivent",
       "comingBody": "Onze services ouvriront l'un après l'autre. Ceux que les membres demandent le plus passent en premier.",
-      "comingLink": "Voir les services à venir"
+      "comingLink": "Voir les services à venir",
+      "expectedTitle": "Les services que vous attendez",
+      "changeServices": "Changer mes choix",
+      "chooseServices": "Choisir les services que j'attends",
+      "photoCredit": "Photo du boulevard du 30 Juin, Kinshasa : MONUSCO / Myriam Asmani, CC BY-SA 2.0"
     },
     "completeness": {
       "title": "Mon profil",
@@ -933,12 +937,12 @@
       "todo": "(à compléter)",
       "startQuestionnaire": "Dire ce que je cherche",
       "completeProfile": "Compléter mon profil",
-      "full": "Votre profil est complet."
+      "full": "Votre profil est complet.",
+      "remaining": "Ce qu'il reste à compléter"
     },
     "questionnaire": {
       "position": "Question {position} sur {total}",
       "progress": "Progression du questionnaire",
-      "choose": "Choisissez dans la liste",
       "multipleHint": "Plusieurs réponses possibles.",
       "rankHint": "Choisissez-en {count}, du plus attendu au moins attendu.",
       "rank": "Choix numéro {rank}",
@@ -954,7 +958,10 @@
       "alertsOff": "Comme vous l'avez demandé, nous ne vous écrirons pas à leur ouverture.",
       "noServices": "Vous n'avez pas choisi de services prioritaires. Vous pouvez le faire à tout moment.",
       "toProfile": "Continuer vers mon profil",
-      "edit": "Modifier mes réponses"
+      "edit": "Modifier mes réponses",
+      "mapHint": "Touchez une province pour la choisir.",
+      "searchCountry": "Chercher un pays",
+      "noCountry": "Aucun pays ne correspond. Vérifiez l'orthographe."
     },
     "profile": {
       "title": "Mon profil",
@@ -1058,6 +1065,12 @@
           "body": "Ce QR n'a pas été émis par Diaspora Connect."
         }
       }
+    },
+    "trip": {
+      "from": "Vous vivez ici",
+      "to": "Vous visez",
+      "drc": "RD Congo",
+      "empty": "Vos réponses s'inscrivent ici."
     }
   }
 }

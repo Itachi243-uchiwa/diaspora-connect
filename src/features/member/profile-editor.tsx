@@ -7,10 +7,13 @@ import { Field } from "@/components/ui/field";
 import { countryOptions } from "@/features/signup/countries";
 import { apiPatch } from "@/lib/api/client";
 import { cn } from "@/lib/cn";
+import { Icon, iconFor, Losange, type IconName } from "./icons";
 import { Loading } from "./loading";
 import { PhotoEditor } from "./photo-editor";
-import type { Profile, ProfileItem } from "./types";
+import { photoUrl, type Profile, type ProfileItem } from "./types";
 import { goToLogin, useMemberData } from "./use-member-data";
+import { useOrientation } from "./use-orientation";
+import { Weave } from "./weave";
 
 const CONTROL =
   "rounded-card border border-line bg-raised px-4 py-3 text-base text-fg focus:border-gold focus:ring-2 focus:ring-gold/30 focus:outline-none";
@@ -43,132 +46,153 @@ export function ProfileEditor() {
         </p>
       </div>
 
-      <div className="mt-10 grid gap-8">
-        <Panel title={t("photo.title")} missing={missing("PHOTO")}>
-          <PhotoEditor profile={profile} onChange={setData} />
-        </Panel>
+      <div className="mt-10 grid grid-cols-[minmax(0,1fr)] items-start gap-8 lg:grid-cols-[minmax(0,1fr)_340px] lg:gap-12">
+        <aside className="lg:sticky lg:top-28 lg:order-last">
+          <Portrait
+            profile={profile}
+            country={countries.find(({ code }) => code === identity.countryCode)?.name}
+            languages={languages.items}
+          />
+        </aside>
+        <div className="grid min-w-0 grid-cols-[minmax(0,1fr)] gap-8">
+          <Panel icon="camera" title={t("photo.title")} missing={missing("PHOTO")}>
+            <PhotoEditor profile={profile} onChange={setData} />
+          </Panel>
 
-        <Section title={t("identity.title")} missing={[]} onSaved={setData} read={text("firstName", "lastName")}>
-          {(error) => (
-            <>
-              <div className="grid gap-6 sm:grid-cols-2">
-                <Field
-                  name="firstName"
-                  autoComplete="given-name"
-                  label={t("identity.firstName")}
-                  defaultValue={identity.firstName}
-                  maxLength={80}
-                  error={error("firstName")}
-                  required
-                />
-                <Field
-                  name="lastName"
-                  autoComplete="family-name"
-                  label={t("identity.lastName")}
-                  defaultValue={identity.lastName}
-                  maxLength={80}
-                  error={error("lastName")}
-                  required
-                />
-              </div>
-              <dl className="m-0 grid grid-cols-[auto_1fr] gap-x-6 gap-y-2 text-sm">
-                <dt className="text-fg-soft">{t("identity.id")}</dt>
-                <dd className="m-0 tabular-nums">{identity.dcjId}</dd>
-                <dt className="text-fg-soft">{t("identity.email")}</dt>
-                <dd className="m-0 break-all">{identity.email}</dd>
-              </dl>
-            </>
-          )}
-        </Section>
-
-        <Section
-          title={t("contact.title")}
-          missing={missing("CITY", "PHONE")}
-          onSaved={setData}
-          read={text("countryCode", "city", "phone", "locale")}
-        >
-          {(error) => (
-            <div className="grid gap-6 sm:grid-cols-2">
-              <Select name="countryCode" label={t("contact.country")} defaultValue={identity.countryCode}>
-                {countries.map((country) => (
-                  <option key={country.code} value={country.code}>
-                    {country.name}
-                  </option>
-                ))}
-              </Select>
-              <Field
-                name="city"
-                autoComplete="address-level2"
-                label={t("contact.city")}
-                defaultValue={identity.city ?? ""}
-                maxLength={120}
-                error={error("city")}
-              />
-              <Field
-                name="phone"
-                type="tel"
-                autoComplete="tel"
-                label={t("contact.phone")}
-                hint={t("contact.phoneHint")}
-                defaultValue={identity.phone ?? ""}
-                maxLength={32}
-                error={error("phone")}
-              />
-              <Select name="locale" label={t("contact.locale")} defaultValue={identity.locale}>
-                <option value="fr">Français</option>
-                <option value="en">English</option>
-              </Select>
-            </div>
-          )}
-        </Section>
-
-        <Section
-          title={t("presentation.title")}
-          missing={missing("HEADLINE", "BIO", "LANGUAGES")}
-          onSaved={setData}
-          read={(form) => ({
-            ...text("headline", "bio")(form),
-            languages: form.getAll("languages").map(String),
-          })}
-        >
-          {(error) => (
-            <>
-              <Field
-                name="headline"
-                label={t("presentation.headline")}
-                hint={t("presentation.headlineHint")}
-                defaultValue={presentation.headline ?? ""}
-                maxLength={120}
-                error={error("headline")}
-              />
-              <Bio defaultValue={presentation.bio ?? ""} />
-              <fieldset className="m-0 border-0 p-0">
-                <legend className="mb-3 p-0 text-sm font-semibold">{t("presentation.languages")}</legend>
-                <div className="flex flex-wrap gap-x-6 gap-y-3">
-                  {languages.items.map((language) => (
-                    <label key={language.code} className="flex items-center gap-2 text-sm">
-                      <input
-                        type="checkbox"
-                        name="languages"
-                        value={language.code}
-                        defaultChecked={presentation.languages.includes(language.code)}
-                        className="size-4 accent-[var(--color-gold)]"
-                      />
-                      {language.label}
-                    </label>
-                  ))}
+          <Section
+            icon="person"
+            title={t("identity.title")}
+            missing={[]}
+            onSaved={setData}
+            read={text("firstName", "lastName")}
+          >
+            {(error) => (
+              <>
+                <div className="grid gap-6 sm:grid-cols-2">
+                  <Field
+                    name="firstName"
+                    autoComplete="given-name"
+                    label={t("identity.firstName")}
+                    defaultValue={identity.firstName}
+                    maxLength={80}
+                    error={error("firstName")}
+                    required
+                  />
+                  <Field
+                    name="lastName"
+                    autoComplete="family-name"
+                    label={t("identity.lastName")}
+                    defaultValue={identity.lastName}
+                    maxLength={80}
+                    error={error("lastName")}
+                    required
+                  />
                 </div>
-              </fieldset>
-            </>
-          )}
-        </Section>
+                <dl className="m-0 grid grid-cols-[auto_1fr] gap-x-6 gap-y-2 text-sm">
+                  <dt className="text-fg-soft">{t("identity.id")}</dt>
+                  <dd className="m-0 tabular-nums">{identity.dcjId}</dd>
+                  <dt className="text-fg-soft">{t("identity.email")}</dt>
+                  <dd className="m-0 break-all">{identity.email}</dd>
+                </dl>
+              </>
+            )}
+          </Section>
 
-        <Panel title={t("goals.title")} missing={missing("MOTIVATIONS", "SECTOR")}>
-          <p className="m-0 leading-relaxed text-fg-soft">{t("goals.body")}</p>
-          <ButtonLink href="/espace/questionnaire" variant="quiet" className="w-fit">
-            {t("goals.edit")}
-          </ButtonLink>
-        </Panel>
+          <Section
+            icon="pin"
+            title={t("contact.title")}
+            missing={missing("CITY", "PHONE")}
+            onSaved={setData}
+            read={text("countryCode", "city", "phone", "locale")}
+          >
+            {(error) => (
+              <div className="grid gap-6 sm:grid-cols-2">
+                <Select name="countryCode" label={t("contact.country")} defaultValue={identity.countryCode}>
+                  {countries.map((country) => (
+                    <option key={country.code} value={country.code}>
+                      {country.name}
+                    </option>
+                  ))}
+                </Select>
+                <Field
+                  name="city"
+                  autoComplete="address-level2"
+                  label={t("contact.city")}
+                  defaultValue={identity.city ?? ""}
+                  maxLength={120}
+                  error={error("city")}
+                />
+                <Field
+                  name="phone"
+                  type="tel"
+                  autoComplete="tel"
+                  label={t("contact.phone")}
+                  hint={t("contact.phoneHint")}
+                  defaultValue={identity.phone ?? ""}
+                  maxLength={32}
+                  error={error("phone")}
+                />
+                <Select name="locale" label={t("contact.locale")} defaultValue={identity.locale}>
+                  <option value="fr">Français</option>
+                  <option value="en">English</option>
+                </Select>
+              </div>
+            )}
+          </Section>
+
+          <Section
+            icon="pen"
+            title={t("presentation.title")}
+            missing={missing("HEADLINE", "BIO", "LANGUAGES")}
+            onSaved={setData}
+            read={(form) => ({
+              ...text("headline", "bio")(form),
+              languages: form.getAll("languages").map(String),
+            })}
+          >
+            {(error) => (
+              <>
+                <Field
+                  name="headline"
+                  label={t("presentation.headline")}
+                  hint={t("presentation.headlineHint")}
+                  defaultValue={presentation.headline ?? ""}
+                  maxLength={120}
+                  error={error("headline")}
+                />
+                <Bio defaultValue={presentation.bio ?? ""} />
+                <fieldset className="m-0 border-0 p-0">
+                  <legend className="mb-3 p-0 text-sm font-semibold">{t("presentation.languages")}</legend>
+                  <div className="flex flex-wrap gap-3">
+                    {languages.items.map((language) => (
+                      <label
+                        key={language.code}
+                        className="group flex h-11 cursor-pointer items-center gap-2 rounded-pill border border-line px-4 text-sm transition-colors duration-300 hover:border-gold has-checked:border-gold has-checked:bg-gold has-checked:text-navy-950 has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-gold"
+                      >
+                        <input
+                          type="checkbox"
+                          name="languages"
+                          value={language.code}
+                          defaultChecked={presentation.languages.includes(language.code)}
+                          className="sr-only"
+                        />
+                        <Icon name="check" className="hidden size-4 group-has-checked:block" />
+                        {language.label}
+                      </label>
+                    ))}
+                  </div>
+                </fieldset>
+              </>
+            )}
+          </Section>
+
+          <Panel icon="compass" title={t("goals.title")} missing={missing("MOTIVATIONS", "SECTOR")}>
+            <Goals profile={profile} />
+            <ButtonLink href="/espace/questionnaire" variant="quiet" className="w-fit">
+              {t("goals.edit")}
+            </ButtonLink>
+          </Panel>
+        </div>
       </div>
     </div>
   );
@@ -180,15 +204,124 @@ const text =
   (form: FormData): Record<string, unknown> =>
     Object.fromEntries(names.map((name) => [name, String(form.get(name) ?? "").trim()]));
 
-function Panel({ title, missing, children }: { title: string; missing: ProfileItem[]; children: ReactNode }) {
+/** Le profil tel qu'il est enregistré : chaque section sauvegardée s'y reflète aussitôt. */
+function Portrait({
+  profile,
+  country,
+  languages,
+}: {
+  profile: Profile;
+  country?: string;
+  languages: { code: string; label: string }[];
+}) {
+  const { identity, presentation, completeness, photoRevision } = profile;
+  const place = [identity.city, country].filter(Boolean).join(", ");
+  const spoken = languages
+    .filter(({ code }) => presentation.languages.includes(code))
+    .map(({ label }) => label)
+    .join(", ");
+  return (
+    <div className="dark relative overflow-hidden rounded-[30px] bg-navy-900 p-7 text-white">
+      <div aria-hidden="true" className="absolute inset-0 bg-kuba opacity-[0.09]" />
+      <div className="relative">
+        <div className="flex items-center gap-5 lg:block">
+          {photoRevision ? (
+            // eslint-disable-next-line @next/next/no-img-element -- image privée : ni optimiseur, ni cache partagé
+            <img
+              key={photoRevision}
+              src={photoUrl("medium", photoRevision)}
+              alt=""
+              className="size-24 tile-in rounded-[28px] object-cover lg:size-36"
+            />
+          ) : (
+            <span
+              aria-hidden="true"
+              className="grid size-24 shrink-0 place-items-center rounded-[28px] bg-navy-700 font-display text-4xl text-gold-soft lg:size-36 lg:text-5xl"
+            >
+              {[...identity.firstName][0]}
+              {[...identity.lastName][0]}
+            </span>
+          )}
+          <div className="min-w-0 lg:mt-6">
+            <p className="m-0 font-display text-2xl leading-tight break-words">
+              {identity.firstName} {identity.lastName}
+            </p>
+            {presentation.headline ? (
+              <p className="mt-1 mb-0 text-sm break-words text-navy-200">{presentation.headline}</p>
+            ) : null}
+          </div>
+        </div>
+        <ul className="m-0 mt-6 grid list-none gap-3 p-0 text-sm">
+          {place ? (
+            <li className="flex items-start gap-3">
+              <Icon name="pin" className="size-5 text-gold-soft" />
+              {place}
+            </li>
+          ) : null}
+          {spoken ? (
+            <li className="flex items-start gap-3">
+              <Icon name="chat" className="size-5 text-gold-soft" />
+              {spoken}
+            </li>
+          ) : null}
+        </ul>
+        <div className="mt-7">
+          <Weave items={completeness.items} />
+        </div>
+      </div>
+    </div>
+  );
+}
+
+/** Ce que la personne a répondu au questionnaire ; sinon, ce qu'il permet de dire. */
+function Goals({ profile }: { profile: Profile }) {
+  const t = useTranslations("Member.profile.goals");
+  const orientation = useOrientation(profile);
+  const chosen = orientation
+    ? ["MOTIVATIONS", "SECTOR", "TARGET_PROVINCE", "TIMEFRAME"].flatMap((question) =>
+        orientation.choices(question).map((choice) => ({ ...choice, question })),
+      )
+    : [];
+  if (chosen.length === 0) return <p className="m-0 leading-relaxed text-fg-soft">{t("body")}</p>;
+  return (
+    <ul className="m-0 flex list-none flex-wrap gap-3 p-0">
+      {chosen.map(({ question, code, label }) => (
+        <li key={question + code} className="flex items-center gap-2 rounded-pill bg-gold/15 py-2 pr-4 pl-3 text-sm">
+          <Icon name={question === "TARGET_PROVINCE" ? "pin" : iconFor(code)} className="size-[18px] text-accent" />
+          {label}
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+function Panel({
+  icon,
+  title,
+  missing,
+  children,
+}: {
+  icon: IconName;
+  title: string;
+  missing: ProfileItem[];
+  children: ReactNode;
+}) {
   const t = useTranslations("Member");
   const id = useId();
   return (
-    <section aria-labelledby={id} className="grid gap-6 rounded-[22px] border border-line bg-raised p-6 sm:p-8">
+    <section
+      aria-labelledby={id}
+      className="grid grid-cols-[minmax(0,1fr)] gap-6 rounded-[22px] border border-line bg-raised p-6 sm:p-8"
+    >
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <h2 id={id} className="m-0 text-xl">
-          {title}
-        </h2>
+        <div className="flex items-center gap-3">
+          <Losange active={missing.length === 0}>
+            <Icon name={icon} className="size-[22px]" />
+          </Losange>
+          <h2 id={id} className="m-0 text-2xl">
+            {title}
+          </h2>
+        </div>
         {missing.length > 0 ? (
           <p className="m-0 text-sm text-accent">
             {t("profile.missing", { items: missing.map((item) => t(`completeness.items.${item}`)).join(", ") })}
@@ -201,12 +334,14 @@ function Panel({ title, missing, children }: { title: string; missing: ProfileIt
 }
 
 function Section({
+  icon,
   title,
   missing,
   onSaved,
   read,
   children,
 }: {
+  icon: IconName;
   title: string;
   missing: ProfileItem[];
   onSaved: (profile: Profile) => void;
@@ -241,7 +376,7 @@ function Section({
   }
 
   return (
-    <Panel title={title} missing={missing}>
+    <Panel icon={icon} title={title} missing={missing}>
       <form
         onSubmit={submit}
         onChange={() => setState((now) => (now === "saving" ? now : "idle"))}
@@ -257,8 +392,12 @@ function Section({
           </Button>
           <p
             role="status"
-            className={cn("m-0 text-sm", state === "saved" ? "text-success dark:text-fg" : "text-danger")}
+            className={cn(
+              "m-0 flex items-center gap-2 text-sm",
+              state === "saved" ? "text-success dark:text-fg" : "text-danger",
+            )}
           >
+            {state === "saved" ? <Icon name="check" className="size-5 tile-in" /> : null}
             {state === "saved" || state === "invalid" || state === "failed" ? t(`state.${state}`) : ""}
           </p>
         </div>

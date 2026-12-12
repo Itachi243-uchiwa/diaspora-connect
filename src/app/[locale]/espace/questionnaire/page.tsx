@@ -16,7 +16,7 @@ export default async function Page({ params }: PageProps<"/[locale]/espace/quest
   const { locale } = await params;
   setRequestLocale(locale as Locale);
   return (
-    <MemberShell narrow>
+    <MemberShell>
       <Suspense>
         <Questionnaire />
       </Suspense>

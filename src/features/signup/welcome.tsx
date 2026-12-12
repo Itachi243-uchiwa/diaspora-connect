@@ -26,7 +26,15 @@ export function Welcome() {
       <h1 className="mt-4 text-[clamp(2.2rem,3.8vw,3.2rem)] leading-[1.08]">
         {t("titleNamed", { name: profile.identity.firstName })}
       </h1>
-      <div className="mt-10">{card ? <CardPreview card={card} /> : <Loading failed={cardFailed} />}</div>
+      <div className="mt-10">
+        {card ? (
+          <div className="card-in">
+            <CardPreview card={card} />
+          </div>
+        ) : (
+          <Loading failed={cardFailed} />
+        )}
+      </div>
       <p className="mt-6 mb-10 max-w-[52ch] text-sm leading-relaxed text-fg-soft">
         {t("idExplain", { id: profile.identity.dcjId })}
       </p>

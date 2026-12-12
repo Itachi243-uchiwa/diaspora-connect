@@ -53,6 +53,8 @@
   --color-fg: var(--fg);
   --color-fg-soft: var(--fg-soft);
   --color-line: var(--line);
+  /* Fond de la PAGE, même depuis une section .dark : les encoches du billet laissent voir la page. */
+  --color-canvas-page: var(--canvas-page);
   --color-accent: var(--accent);
   --font-sans: var(--font-jakarta), system-ui, sans-serif;
   --font-display: var(--font-fraunces), Georgia, serif;
@@ -63,6 +65,7 @@
 :root {
   /* Brume froide, alignée sur le bleu nuit — volontairement pas un crème chaud. */
   --canvas: #f2f4f8;
+  --canvas-page: #f2f4f8;
   --raised: #ffffff;
   --sunken: #e4e9f1;
   --fg: #081d48;
@@ -82,6 +85,10 @@
   --line: rgb(255 255 255 / 0.14);
   --accent: #e8bf7f;
   color-scheme: dark;
+}
+
+html.dark {
+  --canvas-page: #040c22;
 }
 
 @layer base {
@@ -160,6 +167,61 @@
 @utility settle {
   animation: settle 1.2s var(--ease-luxe) both;
   animation-delay: var(--delay, 0ms);
+}
+
+/*
+ * Espace membre. Chaque mouvement répond à un geste : l'écran suivant arrive du côté où l'on va, les
+ * tuiles se posent, la carte des provinces se tisse d'ouest en est.
+ */
+@keyframes step {
+  from {
+    opacity: 0;
+    transform: translateX(var(--from, 48px));
+  }
+}
+
+@keyframes tile-in {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.96);
+  }
+}
+
+@keyframes weave {
+  from {
+    opacity: 0;
+    transform: scale(0) rotate(-45deg);
+  }
+}
+
+/* La carte se pose devant soi, une fois, à l'arrivée. */
+@keyframes card-in {
+  from {
+    opacity: 0;
+    transform: perspective(1200px) translateY(60px) rotateX(38deg) rotateZ(-5deg) scale(0.9);
+  }
+}
+
+@utility card-in {
+  animation: card-in 1.1s var(--ease-luxe) both;
+}
+
+@utility step {
+  animation: step 0.55s var(--ease-luxe) both;
+}
+
+@utility tile-in {
+  animation: tile-in 0.6s var(--ease-luxe) backwards;
+  animation-delay: var(--delay, 0ms);
+}
+
+@utility weave {
+  animation: weave 0.7s var(--ease-luxe) backwards;
+  animation-delay: var(--delay, 0ms);
+}
+
+@utility clip-losange {
+  clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
 }
 
 /* Apparitions au défilement : actives seulement quand JavaScript a posé la classe, et jamais
