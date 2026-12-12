@@ -14,6 +14,10 @@ const nextConfig: NextConfig = {
           { key: "Cache-Control", value: "no-cache, no-store, must-revalidate" },
         ],
       },
+      // Version de démonstration : en ligne pour le client, absente des moteurs de recherche.
+      ...(process.env.DIASPORA_DEMO === "true"
+        ? [{ source: "/:path*", headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }] }]
+        : []),
     ];
   },
   // L'API Diaspora ID est servie sous le domaine du site (/api/…) : les cookies de session et
