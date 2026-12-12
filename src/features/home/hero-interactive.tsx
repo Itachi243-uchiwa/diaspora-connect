@@ -72,18 +72,11 @@ export function HeroInteractive({ children }: { children: ReactNode }) {
 
   return (
     <>
-      <div className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[min(100svh,960px)] opacity-20 lg:left-[47%] lg:opacity-100">
-        <div className="absolute inset-0 translate-y-[30%] scale-[1.2] lg:translate-x-[7%] lg:translate-y-0 lg:scale-100">
-          <GlobeStage focus={touched && cityIndex >= 0 ? cityIndex : null} />
-        </div>
-        <p className="sr-only">{t("globe")}</p>
-      </div>
-
-      <div className="container-page flex min-h-[min(calc(100svh-72px),888px)] flex-col justify-center pt-16 pb-16 lg:pb-24">
+      <div className="container-page flex flex-col justify-center pt-9 lg:min-h-[min(calc(100svh-72px),888px)] lg:pt-16 lg:pb-24">
         {children}
 
         <p
-          className="mt-10 max-w-[30ch] settle font-display text-[clamp(1.3rem,2.1vw,1.75rem)] leading-[1.6] text-fg-soft"
+          className="mt-6 max-w-[30ch] settle font-display text-[clamp(1.3rem,2.1vw,1.75rem)] leading-[1.6] text-fg-soft lg:mt-10"
           style={delay(560)}
         >
           {t("livePrefix")}{" "}
@@ -112,21 +105,29 @@ export function HeroInteractive({ children }: { children: ReactNode }) {
           {t("suffix")}
         </p>
 
-        <div className="mt-10 flex settle flex-wrap gap-3" style={delay(720)}>
+        <div className="mt-7 flex settle flex-wrap gap-3 lg:mt-10" style={delay(720)}>
           <ButtonLink
+            className="max-sm:w-full"
             href={{ pathname: "/inscription", query: { intention: intent, ...(country ? { pays: country } : {}) } }}
             {...signupStartAttributes("hero")}
           >
             {t("primary")}
           </ButtonLink>
-          <a href={`#parcours-${intent}`} className={buttonClasses({ variant: "quiet" })}>
+          <a href={`#parcours-${intent}`} className={buttonClasses({ variant: "quiet" }, "max-lg:hidden")}>
             {t("secondary")}
           </a>
         </div>
 
-        <p className="mt-12 max-w-md settle text-sm text-fg-soft" style={delay(860)}>
+        <p className="mt-12 max-w-md settle text-sm text-fg-soft max-lg:hidden" style={delay(860)}>
           {t("institution")}
         </p>
+      </div>
+      {/* Téléphone : le globe suit le texte, entier et bien visible. Grand écran : à droite, derrière. */}
+      <div className="pointer-events-none relative -z-10 mx-auto -mt-2 aspect-square w-full max-w-[560px] lg:absolute lg:inset-x-0 lg:top-0 lg:left-[47%] lg:mt-0 lg:aspect-auto lg:h-[min(100svh,960px)] lg:w-auto lg:max-w-none">
+        <div className="absolute inset-0 lg:translate-x-[7%]">
+          <GlobeStage focus={touched && cityIndex >= 0 ? cityIndex : null} />
+        </div>
+        <p className="sr-only">{t("globe")}</p>
       </div>
     </>
   );

@@ -127,7 +127,7 @@ export function LoginForm() {
           </Link>
         </div>
         <div className="flex flex-wrap items-center justify-between gap-4 pt-2">
-          <Button type="submit" disabled={sending}>
+          <Button type="submit" className="max-sm:w-full" disabled={sending}>
             {sending ? t("signingIn") : t("submit")}
           </Button>
           <p className="m-0 text-sm text-fg-soft">

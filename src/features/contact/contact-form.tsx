@@ -103,7 +103,7 @@ export function ContactForm() {
         <input id="contact-website" name="website" tabIndex={-1} autoComplete="off" />
       </div>
       <div className="flex flex-wrap items-center gap-4">
-        <Button type="submit" disabled={state === "sending"}>
+        <Button type="submit" className="max-sm:w-full" disabled={state === "sending"}>
           {state === "sending" ? t("sending") : t("submit")}
         </Button>
         {state === "failed" || state === "limited" ? (

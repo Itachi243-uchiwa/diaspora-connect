@@ -59,7 +59,7 @@ export function ForgotPassword() {
           </p>
         ) : null}
         <div className="flex flex-wrap items-center gap-4">
-          <Button type="submit" disabled={state === "sending"}>
+          <Button type="submit" className="max-sm:w-full" disabled={state === "sending"}>
             {state === "sending" ? t("sending") : t("submit")}
           </Button>
           <Link href="/connexion" className="text-sm text-accent">

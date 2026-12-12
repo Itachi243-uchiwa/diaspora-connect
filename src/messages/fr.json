@@ -298,7 +298,7 @@
     "trust": {
       "kicker": "Vos données",
       "title": "Votre accord, service par service.",
-      "lead": "Quand un service vous propose de vous connecter avec Diaspora ID, il vous dit ce qu'il demande, et vous décidez. Essayez : l'écran ci-contre est celui que vous verrez.",
+      "lead": "Quand un service vous propose de vous connecter avec Diaspora ID, il vous dit ce qu'il demande, et vous décidez. Essayez : l'écran présenté ici est celui que vous verrez.",
       "promises": {
         "see": {
           "name": "Tout voir avant d'accepter",
@@ -1013,7 +1013,9 @@
       "edit": "Modifier mes réponses",
       "mapHint": "Touchez une province pour la choisir.",
       "searchCountry": "Chercher un pays",
-      "noCountry": "Aucun pays ne correspond. Vérifiez l'orthographe."
+      "noCountry": "Aucun pays ne correspond. Vérifiez l'orthographe.",
+      "backShort": "Retour",
+      "skipShort": "Passer"
     },
     "profile": {
       "title": "Mon profil",

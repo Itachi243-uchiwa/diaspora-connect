@@ -22,7 +22,7 @@ const RESPONSE: [string, string][] = [
 export async function Partners() {
   const t = await getTranslations("Home.partners");
   return (
-    <section aria-labelledby="partenaires-titre" className="container-page py-28 lg:py-36">
+    <section aria-labelledby="partenaires-titre" className="container-page py-16 lg:py-36">
       <div className="grid items-center gap-16 lg:grid-cols-2 lg:gap-24">
         <div>
           <p className="m-0 text-sm text-accent">{t("kicker")}</p>

@@ -12,8 +12,8 @@ const PROMISES = ["see", "minimum", "revoke", "erase"] as const;
 export async function Trust() {
   const t = await getTranslations("Home.trust");
   return (
-    <section aria-labelledby="confiance-titre" className="container-page py-28 lg:py-36">
-      <div className="grid items-start gap-16 lg:grid-cols-[1fr_minmax(0,460px)] lg:gap-24">
+    <section aria-labelledby="confiance-titre" className="container-page py-16 lg:py-36">
+      <div className="grid items-start gap-10 lg:grid-cols-[1fr_minmax(0,460px)] lg:gap-24">
         <div>
           <p className="m-0 text-sm text-accent">{t("kicker")}</p>
           <h2
@@ -25,7 +25,7 @@ export async function Trust() {
           </h2>
           <p className="mt-6 max-w-[50ch] leading-relaxed text-fg-soft">{t("lead")}</p>
 
-          <dl className="m-0 mt-12 grid gap-x-10 gap-y-9 sm:grid-cols-2">
+          <dl className="m-0 mt-12 grid gap-x-10 gap-y-9 max-lg:hidden sm:grid-cols-2">
             {PROMISES.map((key, index) => (
               <div key={key} className="border-t border-line pt-5">
                 <dt className="flex items-baseline gap-3 font-sans text-base font-semibold">
@@ -36,7 +36,7 @@ export async function Trust() {
               </div>
             ))}
           </dl>
-          <p className="m-0 mt-10 max-w-[56ch] text-sm text-fg-soft">{t("noKyc")}</p>
+          <p className="m-0 mt-5 max-w-[56ch] text-sm text-fg-soft lg:mt-10">{t("noKyc")}</p>
         </div>
 
         <div className="lg:sticky lg:top-28">

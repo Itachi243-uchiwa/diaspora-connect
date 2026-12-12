@@ -15,7 +15,7 @@ export async function PitchWinner() {
     <section aria-labelledby="laureate" className="container-page">
       <div className="dark relative overflow-hidden rounded-[30px] bg-navy-900 text-white">
         <div aria-hidden="true" className="absolute inset-0 bg-kuba opacity-[0.1]" />
-        <div className="relative grid items-center gap-8 p-8 sm:grid-cols-[auto_1fr] sm:gap-12 sm:p-12 lg:px-16">
+        <div className="relative grid items-center gap-6 p-6 sm:grid-cols-[auto_1fr] sm:gap-12 sm:p-12 lg:px-16">
           <div className="w-44 overflow-hidden rounded-[22px] ring-2 ring-gold">
             <Image
               src={portrait(WINNER.file)}
@@ -55,16 +55,16 @@ export async function PitchWinner() {
 export async function PitchSteps() {
   const t = await getTranslations("Pitch.steps");
   return (
-    <section aria-labelledby="deroule" className="container-page py-24 lg:py-32">
+    <section aria-labelledby="deroule" className="container-page py-16 lg:py-32">
       <h2 id="deroule" className="m-0 text-[clamp(2rem,3.6vw,3.2rem)] leading-[1.08]">
         {t("title")}
       </h2>
-      <ol className="m-0 mt-14 grid list-none p-0 lg:grid-cols-4">
+      <ol className="m-0 mt-9 grid list-none p-0 lg:mt-14 lg:grid-cols-4">
         {STEPS.map(({ key, icon }, index) => (
           <li
             key={key}
             className={cn(
-              "relative grid grid-cols-[3.5rem_1fr] gap-x-5 pb-12 lg:block lg:pr-8 lg:pb-0",
+              "relative grid grid-cols-[3.5rem_1fr] gap-x-5 pb-8 lg:block lg:pr-8 lg:pb-0",
               // Le fil relie une étape à la suivante : la dernière n'en a pas.
               index < STEPS.length - 1 &&
                 "before:absolute before:top-7 before:left-7 before:h-full before:w-px before:bg-gold lg:before:h-px lg:before:w-full",
@@ -92,7 +92,7 @@ export async function PitchPrizes() {
   const t = await getTranslations("Pitch.prizes");
   const format = await getFormatter();
   return (
-    <section aria-labelledby="palmares" className="dark bg-navy-950 py-24 text-white lg:py-32">
+    <section aria-labelledby="palmares" className="dark bg-navy-950 py-16 text-white lg:py-32">
       <div className="container-page">
         <div className="flex flex-wrap items-end justify-between gap-6">
           <h2 id="palmares" className="m-0 max-w-[16ch] text-[clamp(2rem,3.6vw,3.2rem)] leading-[1.08]">
@@ -100,11 +100,11 @@ export async function PitchPrizes() {
           </h2>
           <p className="m-0 max-w-[40ch] leading-relaxed text-navy-200">{t("lead")}</p>
         </div>
-        <ul className="m-0 mt-14 list-none border-t border-white/15 p-0">
+        <ul className="m-0 mt-9 list-none border-t border-white/15 p-0 lg:mt-14">
           {PRIZES.map((prize) => (
             <li
               key={prize.key}
-              className="grid items-center gap-x-10 gap-y-4 border-b border-white/15 py-6 lg:grid-cols-[17rem_1fr_9rem]"
+              className="grid items-center gap-x-10 gap-y-3 border-b border-white/15 py-5 lg:grid-cols-[17rem_1fr_9rem] lg:py-6"
             >
               <div>
                 <p className={cn("m-0 font-display", prize.key === "grand" ? "text-3xl text-gold-soft" : "text-2xl")}>
@@ -145,14 +145,19 @@ export async function PitchPrizes() {
 export async function PitchFinalists() {
   const t = await getTranslations("Pitch.finalists");
   return (
-    <section aria-labelledby="finalistes" className="container-page pt-24 lg:pt-32">
+    <section aria-labelledby="finalistes" className="container-page pt-16 lg:pt-32">
       <h2 id="finalistes" className="m-0 text-[clamp(2rem,3.6vw,3.2rem)] leading-[1.08]">
         {t("title")}
       </h2>
       <p className="mt-5 mb-0 max-w-[58ch] leading-relaxed text-fg-soft">{t("lead")}</p>
-      <ul className="m-0 mt-12 grid list-none grid-cols-2 gap-5 p-0 sm:grid-cols-3 lg:grid-cols-5">
+      <ul className="m-0 mt-8 list-none max-lg:swipe max-lg:py-0 lg:mt-12 lg:grid lg:grid-cols-5 lg:gap-5 lg:p-0">
         {FINALISTS.map((finalist, index) => (
-          <li key={finalist.file} data-reveal="rise" style={{ "--delay": `${index * 80}ms` } as CSSProperties}>
+          <li
+            key={finalist.file}
+            className="max-lg:w-[39vw] max-lg:max-w-[200px]"
+            data-reveal="rise"
+            style={{ "--delay": `${index * 80}ms` } as CSSProperties}
+          >
             <figure className="m-0">
               <Image
                 src={portrait(finalist.file)}
@@ -178,7 +183,7 @@ export async function PitchFinalists() {
 export async function PitchSources() {
   const t = await getTranslations("Pitch.sources");
   return (
-    <section aria-labelledby="sources" className="container-page py-24 lg:py-32">
+    <section aria-labelledby="sources" className="container-page py-16 lg:py-32">
       <div className="grid gap-10 border-t border-line pt-10 lg:grid-cols-[1fr_1.6fr]">
         <div>
           <h2 id="sources" className="m-0 text-2xl">
@@ -213,7 +218,7 @@ export async function PitchCard() {
   return (
     <article className="dark relative overflow-hidden rounded-[30px] bg-navy-900 text-white">
       <div aria-hidden="true" className="absolute inset-0 bg-kuba opacity-[0.1]" />
-      <div className="relative grid items-center gap-10 p-8 sm:p-12 lg:grid-cols-[1.2fr_1fr] lg:gap-16 lg:p-16">
+      <div className="relative grid items-center gap-8 p-6 sm:p-12 lg:grid-cols-[1.2fr_1fr] lg:gap-16 lg:p-16">
         <div>
           <Image src="/images/pitch/logo.png" alt="" width={117} height={76} className="h-14 w-auto" />
           <p className="mt-8 mb-0 text-sm text-gold-soft">{t("card.date")}</p>

@@ -11,9 +11,9 @@ export async function Header() {
   const t = await getTranslations("Nav");
 
   return (
-    <header className="sticky top-0 z-40 border-b border-line bg-canvas/75 backdrop-blur-xl backdrop-saturate-150">
+    <header className="sticky top-0 z-40 border-b border-line bg-canvas/95 backdrop-blur-xl backdrop-saturate-150 lg:bg-canvas/75">
       <DrcBand />
-      <div className="relative container-page flex h-[72px] items-center justify-between gap-6">
+      <div className="relative container-page flex h-16 items-center justify-between gap-3 sm:gap-6 lg:h-[72px]">
         <Brand />
         <nav aria-label={t("label")} className="hidden xl:block">
           <NavLinks />

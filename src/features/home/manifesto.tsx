@@ -59,7 +59,7 @@ export function Manifesto() {
   }, []);
 
   return (
-    <section ref={root} aria-label={t("statement")} className="py-28 lg:py-36">
+    <section ref={root} aria-label={t("statement")} className="py-16 lg:py-36">
       <div data-lines className="container-page">
         {/* Une seule phrase, plein écran ; les mots s'allument au fil du défilement. */}
         <p

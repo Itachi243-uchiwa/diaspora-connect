@@ -95,7 +95,7 @@ export function ConfirmEmail() {
         ) : (
           <form onSubmit={resend} className="mt-8 grid max-w-md gap-4">
             <Field name="email" type="email" autoComplete="email" label={t("emailLabel")} required />
-            <Button type="submit" className="w-fit">
+            <Button type="submit" className="w-full sm:w-fit">
               {t("resend")}
             </Button>
             {resent === "error" ? (

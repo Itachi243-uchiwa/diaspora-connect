@@ -22,8 +22,8 @@ export default async function ContactPage({ params }: PageProps<"/[locale]/conta
   return (
     <>
       <PageIntro kicker={t("kicker")} title={t("title")} lead={t("lead")} />
-      <section className="container-page grid gap-14 pb-32 lg:grid-cols-[1fr_1.6fr] lg:gap-20">
-        <address className="not-italic">
+      <section className="container-page grid grid-cols-[minmax(0,1fr)] gap-12 pb-16 lg:grid-cols-[1fr_1.6fr] lg:gap-20 lg:pb-32">
+        <address className="not-italic max-lg:order-last">
           <h2 className="m-0 font-sans text-sm font-semibold tracking-normal text-fg-soft">{t("coordinates")}</h2>
           <span className="mt-8 block text-fg">
             <BrandMark size={56} />

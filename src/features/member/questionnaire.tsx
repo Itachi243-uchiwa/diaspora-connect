@@ -232,7 +232,7 @@ function QuestionScreen({
             role="group"
             aria-labelledby="question"
             aria-describedby={single ? undefined : "question-consigne"}
-            className={cn("grid gap-3", dense ? "sm:grid-cols-2 xl:grid-cols-3" : "sm:grid-cols-2")}
+            className={cn("grid grid-cols-2 gap-3", dense && "xl:grid-cols-3")}
           >
             {question.options.map((option, index) => {
               const rank = selected.indexOf(option.code);
@@ -246,7 +246,7 @@ function QuestionScreen({
                   onClick={() => choose(option.code)}
                   style={{ "--delay": `${index * 30}ms` } as CSSProperties}
                   className={cn(
-                    "group flex tile-in items-center gap-4 rounded-card border text-left transition-colors duration-300",
+                    "group relative flex tile-in items-center gap-4 rounded-card border text-left transition-colors duration-300 max-sm:flex-col max-sm:justify-center max-sm:gap-2 max-sm:text-center",
                     dense ? "min-h-16 px-3 py-2 text-sm" : "min-h-20 px-4 py-3 text-base",
                     active ? "border-gold bg-gold/15" : "border-line bg-raised hover:border-gold",
                     "disabled:opacity-50",
@@ -255,10 +255,10 @@ function QuestionScreen({
                   <Losange active={active}>
                     <Icon name={iconFor(option.code)} className="size-[22px]" />
                   </Losange>
-                  <span className="flex-1">{option.label}</span>
+                  <span className="sm:flex-1">{option.label}</span>
                   {active ? (
                     <span
-                      className="grid size-7 shrink-0 place-items-center rounded-full bg-gold text-sm font-semibold text-navy-950"
+                      className="grid size-7 shrink-0 place-items-center rounded-full bg-gold text-sm font-semibold text-navy-950 max-sm:absolute max-sm:top-2 max-sm:right-2 max-sm:size-6"
                       aria-label={ranking ? t("rank", { rank: rank + 1 }) : undefined}
                       aria-hidden={ranking ? undefined : true}
                     >
@@ -278,15 +278,21 @@ function QuestionScreen({
         </p>
       ) : null}
 
-      <div className="mt-8 flex flex-wrap items-center gap-3">
+      <div className="mt-8 flex flex-wrap items-center gap-3 max-sm:sticky max-sm:bottom-0 max-sm:z-20 max-sm:-mx-5 max-sm:flex-nowrap max-sm:gap-1.5 max-sm:border-t max-sm:border-line max-sm:bg-canvas/95 max-sm:px-5 max-sm:py-3 max-sm:backdrop-blur-xl">
         {!single || asMap || asSearch || selected.length > 0 ? (
-          <Button type="button" disabled={!ready || sending} onClick={() => void send({ options: selected })}>
+          <Button
+            type="button"
+            className="max-sm:order-last max-sm:ml-auto max-sm:px-5"
+            disabled={!ready || sending}
+            onClick={() => void send({ options: selected })}
+          >
             {sending ? t("saving") : t("continue")}
           </Button>
         ) : null}
         {onBack ? (
-          <Button type="button" variant="quiet" disabled={sending} onClick={onBack}>
-            {t("back")}
+          <Button type="button" variant="quiet" className="max-sm:px-4" disabled={sending} onClick={onBack}>
+            <span className="sm:hidden">{t("backShort")}</span>
+            <span className="max-sm:hidden">{t("back")}</span>
           </Button>
         ) : null}
         {!question.required ? (
@@ -294,9 +300,10 @@ function QuestionScreen({
             type="button"
             disabled={sending}
             onClick={() => void send({ skipped: true })}
-            className="px-3 py-2 text-sm text-fg-soft underline underline-offset-4 hover:text-fg disabled:opacity-50"
+            className="px-1.5 py-2 text-sm text-fg-soft underline underline-offset-4 hover:text-fg disabled:opacity-50 sm:px-3"
           >
-            {t("skip")}
+            <span className="sm:hidden">{t("skipShort")}</span>
+            <span className="max-sm:hidden">{t("skip")}</span>
           </button>
         ) : null}
       </div>

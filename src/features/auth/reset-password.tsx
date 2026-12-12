@@ -76,7 +76,7 @@ export function ResetPassword() {
             {error}
           </p>
         ) : null}
-        <Button type="submit" disabled={sending} className="w-fit">
+        <Button type="submit" disabled={sending} className="w-full sm:w-fit">
           {sending ? t("saving") : t("submit")}
         </Button>
       </form>

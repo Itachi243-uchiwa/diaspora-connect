@@ -109,7 +109,7 @@ function LaunchAlert({ module }: { module: ModuleKey }) {
           className="flex-1"
           required
         />
-        <Button type="submit" disabled={state === "sending"}>
+        <Button type="submit" className="max-sm:w-full" disabled={state === "sending"}>
           {state === "sending" ? t("sending") : t("submit")}
         </Button>
       </div>
@@ -162,7 +162,7 @@ export function Ecosystem({ header = true }: { header?: boolean }) {
     <section
       id="ecosysteme"
       aria-labelledby={titleId}
-      className="dark relative scroll-mt-24 overflow-hidden bg-sunken py-28 text-fg lg:py-36"
+      className="dark relative scroll-mt-24 overflow-hidden bg-sunken py-16 text-fg lg:py-36"
     >
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-kuba opacity-[0.045]" />
       <div className="relative container-page">
@@ -186,19 +186,26 @@ export function Ecosystem({ header = true }: { header?: boolean }) {
           </h2>
         )}
 
-        <h3 className={`${header ? "mt-16" : ""} mb-0 font-sans text-sm font-semibold tracking-normal text-fg-soft`}>
+        <h3
+          className={`${header ? "mt-10 lg:mt-16" : ""} mb-0 font-sans text-sm font-semibold tracking-normal text-fg-soft`}
+        >
           {t("featuredTitle")}
         </h3>
-        <ul className="m-0 mt-6 grid list-none gap-4 p-0 lg:grid-cols-3">
+        <ul className="m-0 mt-5 list-none max-lg:swipe max-lg:py-0 lg:mt-6 lg:grid lg:grid-cols-3 lg:gap-4 lg:p-0">
           {FEATURED.map((key, index) => (
-            <li key={key} data-reveal="rise" style={{ "--delay": `${index * 110}ms` } as React.CSSProperties}>
+            <li
+              key={key}
+              className="max-lg:w-[78vw] max-lg:max-w-[340px]"
+              data-reveal="rise"
+              style={{ "--delay": `${index * 110}ms` } as React.CSSProperties}
+            >
               <button
                 type="button"
                 onClick={() => openModule(key)}
                 onPointerMove={tilt}
                 onPointerLeave={untilt}
                 aria-haspopup="dialog"
-                className="group flex h-full min-h-80 w-full flex-col justify-between gap-10 rounded-[28px] border border-line bg-raised p-8 text-left transition-[transform,border-color] duration-500 ease-luxe will-change-transform hover:border-gold/60"
+                className="group flex h-full w-full flex-col justify-between gap-6 rounded-[28px] border border-line bg-raised p-6 text-left transition-[transform,border-color] duration-500 ease-luxe will-change-transform hover:border-gold/60 lg:min-h-80 lg:gap-10 lg:p-8"
               >
                 <span className="text-accent">
                   <ModuleIcon name={key} />
@@ -206,7 +213,7 @@ export function Ecosystem({ header = true }: { header?: boolean }) {
                 <span>
                   <span className="block font-display text-3xl">{t(`modules.${key}.name`)}</span>
                   <span className="mt-3 block leading-relaxed text-fg-soft">{t(`modules.${key}.body`)}</span>
-                  <span className="mt-8 inline-flex h-10 items-center rounded-pill bg-gold px-5 text-sm font-semibold text-navy-950 transition-colors group-hover:bg-gold-soft">
+                  <span className="mt-6 inline-flex h-10 items-center rounded-pill bg-gold px-5 text-sm font-semibold text-navy-950 transition-colors group-hover:bg-gold-soft">
                     {t("vote")}
                   </span>
                 </span>
@@ -215,7 +222,9 @@ export function Ecosystem({ header = true }: { header?: boolean }) {
           ))}
         </ul>
 
-        <h3 className="mt-16 mb-0 font-sans text-sm font-semibold tracking-normal text-fg-soft">{t("othersTitle")}</h3>
+        <h3 className="mt-10 mb-0 font-sans text-sm font-semibold tracking-normal text-fg-soft lg:mt-16">
+          {t("othersTitle")}
+        </h3>
         <ul className="m-0 mt-6 grid list-none border-t border-line p-0 md:grid-cols-2 md:gap-x-12">
           {others.map((key) => (
             <li key={key} className="border-b border-line">
@@ -223,14 +232,14 @@ export function Ecosystem({ header = true }: { header?: boolean }) {
                 type="button"
                 onClick={() => openModule(key)}
                 aria-haspopup="dialog"
-                className="group grid w-full grid-cols-[2rem_1fr_auto] items-center gap-4 py-5 text-left"
+                className="group grid min-h-14 w-full grid-cols-[2rem_1fr_auto] items-center gap-4 py-3 text-left lg:py-5"
               >
                 <span className={key === "sunga" ? "text-laterite" : "text-fg-soft group-hover:text-accent"}>
                   <ModuleIcon name={key} />
                 </span>
                 <span>
                   <span className="block font-display text-lg">{t(`modules.${key}.name`)}</span>
-                  <span className="block text-sm text-fg-soft">{t(`modules.${key}.line`)}</span>
+                  <span className="block text-sm text-fg-soft max-lg:hidden">{t(`modules.${key}.line`)}</span>
                 </span>
                 <span className="text-sm text-accent opacity-70 transition-opacity group-hover:opacity-100">
                   {t("voteShort")}

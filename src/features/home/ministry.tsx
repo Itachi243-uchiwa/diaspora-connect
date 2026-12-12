@@ -11,10 +11,10 @@ export async function Ministry() {
   const t = await getTranslations("Home.ministry");
   const actions = t.raw("actions") as string[];
   return (
-    <section aria-labelledby="ministere-titre" className="container-page py-24 lg:py-32">
-      <div className="grid items-center gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20">
+    <section aria-labelledby="ministere-titre" className="container-page py-16 lg:py-32">
+      <div className="grid items-center gap-8 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20">
         <figure data-reveal="mask" className="relative m-0">
-          <div className="relative aspect-[4/5] overflow-hidden rounded-[28px] bg-sunken">
+          <div className="relative aspect-square overflow-hidden rounded-[28px] bg-sunken lg:aspect-[4/5]">
             <Image
               src="/images/ministre-grace-kutino-portrait.jpg"
               alt={t("portraitAlt")}
@@ -35,15 +35,15 @@ export async function Ministry() {
           >
             {t("title")}
           </h2>
-          <div className="mt-10 flex items-center gap-5 border-y border-line py-6">
+          <div className="mt-7 flex items-center gap-5 border-y border-line py-5 lg:mt-10 lg:py-6">
             <DrcFlag className="h-10 w-auto shrink-0 rounded-[3px] ring-1 ring-line" label={t("flag")} />
             <div>
               <p className="m-0 font-display text-2xl">{t("name")}</p>
               <p className="m-0 mt-1 text-sm text-fg-soft">{t("role")}</p>
             </div>
           </div>
-          <p className="mt-8 max-w-[54ch] leading-relaxed text-fg-soft">{t("body")}</p>
-          <ul className="m-0 mt-8 grid list-none gap-4 p-0">
+          <p className="mt-6 max-w-[54ch] leading-relaxed text-fg-soft lg:mt-8">{t("body")}</p>
+          <ul className="m-0 mt-8 grid list-none gap-4 p-0 max-lg:hidden">
             {actions.map((action) => (
               <li key={action} className="grid grid-cols-[1.25rem_1fr] gap-3 leading-relaxed">
                 <svg aria-hidden="true" viewBox="0 0 20 20" className="mt-1.5 size-3 text-gold">
@@ -55,7 +55,7 @@ export async function Ministry() {
           </ul>
           <Link
             href="/evenements/pitch-ton-projet"
-            className="mt-10 inline-block text-sm text-accent underline-offset-4 hover:underline"
+            className="mt-4 inline-block py-2 text-sm text-accent underline-offset-4 hover:underline lg:mt-10"
           >
             {t("cta")}
           </Link>

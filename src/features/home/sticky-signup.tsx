@@ -4,6 +4,7 @@ import { useTranslations } from "next-intl";
 import { useEffect, useState } from "react";
 import { ButtonLink } from "@/components/ui/button";
 import { signupStartAttributes } from "@/features/analytics/track";
+import { useSignedIn } from "@/features/member/session-hint";
 import { cn } from "@/lib/cn";
 
 /**
@@ -12,6 +13,7 @@ import { cn } from "@/lib/cn";
  */
 export function StickySignup() {
   const t = useTranslations("Home.hero");
+  const signedIn = useSignedIn();
   const [shown, setShown] = useState(false);
 
   useEffect(() => {
@@ -25,6 +27,8 @@ export function StickySignup() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
+  // Déjà membre : le bouton « Mon espace » de l'en-tête suffit.
+  if (signedIn) return null;
   return (
     <div
       aria-hidden={!shown}

@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { useTranslations } from "next-intl";
 import { useEffect, useState } from "react";
+import { Link } from "@/i18n/navigation";
 import { ButtonLink } from "@/components/ui/button";
 import { signupStartAttributes } from "@/features/analytics/track";
 import { cn } from "@/lib/cn";
@@ -44,8 +45,8 @@ export function Journeys() {
   }, []);
 
   return (
-    <section id="parcours" aria-labelledby="parcours-titre" className="container-page scroll-mt-24 py-28 lg:py-36">
-      <div className="grid gap-14 lg:grid-cols-[1fr_1.05fr] lg:gap-20">
+    <section id="parcours" aria-labelledby="parcours-titre" className="container-page scroll-mt-24 py-16 lg:py-36">
+      <div className="grid grid-cols-[minmax(0,1fr)] gap-14 lg:grid-cols-[1fr_1.05fr] lg:gap-20">
         <div>
           <h2
             id="parcours-titre"
@@ -56,7 +57,28 @@ export function Journeys() {
           </h2>
           <p className="mt-6 max-w-[48ch] leading-relaxed text-fg-soft">{t("lead")}</p>
 
-          <ul className="m-0 mt-12 list-none border-t border-line p-0">
+          {/* Téléphone : les six parcours en photos, à faire glisser. */}
+          <ul className="m-0 swipe mt-8 list-none py-0 lg:hidden">
+            {INTENTS.map((key) => (
+              <li key={key} className="w-[76vw] max-w-[320px]">
+                <Link
+                  href={{ pathname: "/inscription", query: { intention: key } }}
+                  className="flex h-full flex-col text-fg no-underline"
+                  {...signupStartAttributes(`parcours-${key}`)}
+                >
+                  <span className="relative block aspect-[5/4] overflow-hidden rounded-[22px] bg-sunken">
+                    <Image src={IMAGES[key].src} alt="" fill sizes="320px" className="object-cover" />
+                  </span>
+                  <span className="mt-4 block font-display text-2xl">{t(`items.${key}.name`)}</span>
+                  <span className="mt-2 block text-[15px] leading-relaxed text-fg-soft">{t(`items.${key}.body`)}</span>
+                  <span className="mt-auto block pt-3 text-sm font-semibold text-accent">{t("start")}</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+          <p className="mt-4 mb-0 text-xs text-fg-soft lg:hidden">{IMAGES.return.credit}</p>
+
+          <ul className="m-0 mt-12 list-none border-t border-line p-0 max-lg:hidden">
             {INTENTS.map((key) => {
               const selected = key === active;
               return (
@@ -95,13 +117,6 @@ export function Journeys() {
                   >
                     <div className="overflow-hidden">
                       <div className="pb-8">
-                        {/* Sur mobile, la photo vient dans le parcours ouvert. */}
-                        <div className="relative mb-5 aspect-[16/10] overflow-hidden rounded-2xl bg-sunken lg:hidden">
-                          <Image src={IMAGES[key].src} alt="" fill sizes="100vw" className="object-cover" />
-                        </div>
-                        {IMAGES[key].credit ? (
-                          <p className="-mt-3 mb-4 text-xs text-fg-soft lg:hidden">{IMAGES[key].credit}</p>
-                        ) : null}
                         <p className="m-0 max-w-[52ch] leading-relaxed text-fg-soft">{t(`items.${key}.body`)}</p>
                         <ButtonLink
                           href={{ pathname: "/inscription", query: { intention: key } }}

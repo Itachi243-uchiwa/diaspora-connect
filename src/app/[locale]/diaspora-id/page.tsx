@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import type { Locale } from "@/i18n/routing";
+import { Partners } from "@/features/home/partners";
 import { pageMetadata } from "@/lib/seo/metadata";
 import { Faq } from "@/features/diaspora-id/faq";
 import { Closing } from "@/features/home/closing";
@@ -20,6 +21,7 @@ export default async function DiasporaIdPage({ params }: PageProps<"/[locale]/di
     <>
       <DiasporaIdSection intro={{ title: t("title"), lead: t("lead") }} />
       <Faq />
+      <Partners />
       <Closing />
     </>
   );

@@ -130,8 +130,8 @@ export function DiasporaIdSection({ intro }: { intro?: { title: string; lead: st
     >
       <div
         className={cn(
-          "container-page grid items-center gap-16 lg:sticky lg:top-0 lg:h-svh lg:grid-cols-2 lg:py-0",
-          intro ? "py-14" : "py-28",
+          "container-page grid items-center gap-10 lg:sticky lg:top-0 lg:h-svh lg:grid-cols-2 lg:gap-16 lg:py-0",
+          intro ? "py-12" : "py-16",
         )}
       >
         <div>
@@ -145,7 +145,7 @@ export function DiasporaIdSection({ intro }: { intro?: { title: string; lead: st
           </Title>
           <p className="mt-6 max-w-[46ch] leading-relaxed text-fg-soft">{intro?.lead ?? t("lead")}</p>
 
-          <ol className="m-0 mt-10 list-none space-y-6 p-0">
+          <ol className="m-0 mt-8 list-none space-y-6 p-0 lg:mt-10">
             {STEPS.map((key, index) => {
               const lit = step === -1 || index <= step;
               return (
@@ -168,12 +168,16 @@ export function DiasporaIdSection({ intro }: { intro?: { title: string; lead: st
               );
             })}
           </ol>
-          <ButtonLink href="/inscription" className="mt-12" {...signupStartAttributes("diaspora-id")}>
+          <ButtonLink
+            href="/inscription"
+            className="mt-9 max-sm:w-full lg:mt-12"
+            {...signupStartAttributes("diaspora-id")}
+          >
             {t("cta")}
           </ButtonLink>
         </div>
 
-        <figure className="m-0 flex flex-col items-center lg:items-end">
+        <figure className={cn("m-0 flex flex-col items-center lg:items-end", !intro && "max-lg:order-first")}>
           <IdCard cardRef={card} sheenRef={sheen} />
           {/* Pas de KYC dans ce projet : la carte ne doit jamais passer pour un document officiel. */}
           <figcaption className="mt-6 max-w-[40ch] text-center text-sm text-fg-soft lg:text-right">

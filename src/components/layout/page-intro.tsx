@@ -20,8 +20,8 @@ export function PageIntro({
   return (
     <section
       className={cn(
-        "container-page pt-14 pb-14 lg:pt-20 lg:pb-20",
-        visual ? "grid items-center gap-16 lg:grid-cols-[1.25fr_1fr]" : undefined,
+        "container-page pt-9 pb-10 lg:pt-20 lg:pb-20",
+        visual ? "grid items-center gap-8 lg:grid-cols-[1.25fr_1fr] lg:gap-16" : undefined,
       )}
     >
       <div>
@@ -32,13 +32,13 @@ export function PageIntro({
           </span>
         </h1>
         <p
-          className="mt-8 max-w-[58ch] settle text-[17px] leading-relaxed text-fg-soft"
+          className="mt-5 max-w-[58ch] settle text-[17px] leading-relaxed text-fg-soft lg:mt-8"
           style={{ "--delay": "380ms" } as React.CSSProperties}
         >
           {lead}
         </p>
       </div>
-      {visual ? <div className="hidden lg:block">{visual}</div> : null}
+      {visual ? <div className="w-full max-lg:mx-auto max-lg:max-w-[340px]">{visual}</div> : null}
     </section>
   );
 }

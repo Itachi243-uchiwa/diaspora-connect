@@ -3,7 +3,7 @@
 import dynamic from "next/dynamic";
 import Image from "next/image";
 import { useTheme } from "next-themes";
-import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { Component, useCallback, useEffect, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
 import type { GlobePalette } from "./globe-scene";
 
 const GlobeScene = dynamic(() => import("./globe-scene"), { ssr: false });
@@ -30,6 +30,20 @@ function supportsWebGL() {
   }
 }
 
+/** Une 3D qui ne se charge pas (réseau, mémoire) ne doit jamais emporter la page : l'image reste. */
+class Fallback extends Component<{ onError: () => void; children: ReactNode }, { failed: boolean }> {
+  state = { failed: false };
+  static getDerivedStateFromError() {
+    return { failed: true };
+  }
+  componentDidCatch() {
+    this.props.onError();
+  }
+  render() {
+    return this.state.failed ? null : this.props.children;
+  }
+}
+
 /**
  * Place du globe dans le hero. La scène 3D n'est montée qu'une fois la page au repos
  * (requestIdleCallback) : le message principal et l'appel à l'action s'affichent d'abord,
@@ -41,6 +55,7 @@ export function GlobeStage({ focus = null }: { focus?: number | null }) {
   const { resolvedTheme } = useTheme();
   const host = useRef<HTMLDivElement>(null);
   const [ready, setReady] = useState(false);
+  const [drawn, setDrawn] = useState(false);
   const [visible, setVisible] = useState(true);
   const reducedMotion = useSyncExternalStore(subscribeReducedMotion, prefersReducedMotion, () => false);
 
@@ -62,6 +77,13 @@ export function GlobeStage({ focus = null }: { focus?: number | null }) {
     return () => observer.disconnect();
   }, []);
 
+  const onDrawn = useCallback(() => setDrawn(true), []);
+  // Contexte graphique perdu (mémoire d'un téléphone) : retour à l'image fixe.
+  const onLost = useCallback(() => {
+    setDrawn(false);
+    setReady(false);
+  }, []);
+
   const theme = resolvedTheme === "light" ? "light" : "dark";
   const palette = PALETTES[theme];
 
@@ -73,15 +95,27 @@ export function GlobeStage({ focus = null }: { focus?: number | null }) {
       {(["light", "dark"] as const).map((variant) => (
         <Image
           key={variant}
-          src={`/images/globe-${variant}.webp`}
+          src={`/images/globe-full-${variant}.webp`}
           alt=""
           fill
           loading="eager"
           sizes="(min-width: 1024px) 53vw, 100vw"
-          className={`object-contain transition-opacity duration-1000 ${variant === "light" ? "dark:hidden" : "hidden dark:block"} ${ready ? "opacity-0" : "opacity-100"}`}
+          className={`object-contain transition-opacity duration-1000 ${variant === "light" ? "dark:hidden" : "hidden dark:block"} ${drawn ? "opacity-0" : "opacity-100"}`}
         />
       ))}
-      {ready ? <GlobeScene palette={palette} animate={!reducedMotion && visible} focus={focus} /> : null}
+      {ready ? (
+        <Fallback onError={onLost}>
+          <div className={`absolute inset-0 transition-opacity duration-1000 ${drawn ? "opacity-100" : "opacity-0"}`}>
+            <GlobeScene
+              palette={palette}
+              animate={!reducedMotion && visible}
+              focus={focus}
+              onDrawn={onDrawn}
+              onLost={onLost}
+            />
+          </div>
+        </Fallback>
+      ) : null}
     </div>
   );
 }

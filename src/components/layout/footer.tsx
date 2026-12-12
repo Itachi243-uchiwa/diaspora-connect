@@ -41,8 +41,8 @@ export async function Footer() {
   return (
     <footer className="border-t border-line bg-sunken text-fg-soft">
       <DotBand />
-      <div className="container-page grid gap-14 py-20 sm:grid-cols-2 lg:grid-cols-[1.6fr_1fr_1fr_auto]">
-        <div className="max-w-sm">
+      <div className="container-page grid grid-cols-2 gap-x-8 gap-y-10 py-12 lg:grid-cols-[1.6fr_1fr_1fr_auto] lg:gap-14 lg:py-20">
+        <div className="max-w-sm max-lg:col-span-2">
           <div className="flex items-center gap-4 text-fg">
             <BrandMark size={56} />
             <p className="m-0 font-brand text-sm font-light tracking-wordmark uppercase">

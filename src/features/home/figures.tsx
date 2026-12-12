@@ -67,7 +67,7 @@ export function Figures() {
     <section
       ref={root}
       aria-labelledby="chiffres-titre"
-      className="dark relative overflow-hidden bg-sunken py-28 text-fg lg:py-36"
+      className="dark relative overflow-hidden bg-sunken py-16 text-fg lg:py-36"
     >
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-kuba opacity-[0.04]" />
       <div className="relative container-page">
@@ -85,14 +85,18 @@ export function Figures() {
           <p className="m-0 max-w-[40ch] text-fg-soft lg:justify-self-end">{t("legend")}</p>
         </div>
 
-        <dl className="m-0 mt-20 grid gap-16 md:grid-cols-3 md:gap-10">
+        <dl className="m-0 mt-10 grid gap-9 md:mt-20 md:grid-cols-3 md:gap-10">
           {FIGURES.map(({ key, dots }) => {
             const raw = t(`items.${key}.value`);
             return (
-              <div key={key} data-figure className="flex flex-col">
+              <div
+                key={key}
+                data-figure
+                className="max-md:grid max-md:grid-cols-[minmax(0,1fr)_6.5rem] max-md:items-center max-md:gap-x-5 md:flex md:flex-col"
+              >
                 <div
                   aria-hidden="true"
-                  className="grid w-full max-w-[200px] grid-cols-10 gap-[5px] md:max-w-[280px] md:gap-[7px]"
+                  className="grid w-full grid-cols-10 gap-[3px] max-md:col-start-2 max-md:row-span-2 max-md:row-start-1 md:max-w-[280px] md:gap-[7px]"
                 >
                   {Array.from({ length: 100 }, (_, index) => (
                     <span
@@ -102,23 +106,23 @@ export function Figures() {
                     />
                   ))}
                 </div>
-                <dd className="order-first m-0 mb-8 flex items-baseline gap-2 font-display">
+                <dd className="m-0 flex items-baseline gap-2 font-display max-md:col-start-1 max-md:row-start-1 max-md:self-end md:order-first md:mb-8">
                   <span
                     data-count={raw.replace(",", ".")}
-                    className="text-[clamp(3.6rem,6.4vw,6rem)] leading-none tracking-[-0.03em] tabular-nums"
+                    className="text-[clamp(2.9rem,6.4vw,6rem)] leading-none tracking-[-0.03em] tabular-nums"
                   >
                     {raw}
                   </span>
-                  <span className="text-2xl text-accent">{t(`items.${key}.unit`)}</span>
+                  <span className="text-lg text-accent md:text-2xl">{t(`items.${key}.unit`)}</span>
                 </dd>
-                <dt className="mt-6 max-w-[24ch] text-[15px] leading-relaxed text-fg-soft">
+                <dt className="mt-2 max-w-[24ch] self-start text-[15px] leading-relaxed text-fg-soft max-md:col-start-1 md:mt-6 md:max-w-[24ch]">
                   {t(`items.${key}.label`)}
                 </dt>
               </div>
             );
           })}
         </dl>
-        <p className="mt-16 mb-0 text-xs text-fg-soft">{t("source")}</p>
+        <p className="mt-10 mb-0 text-xs text-fg-soft lg:mt-16">{t("source")}</p>
       </div>
     </section>
   );

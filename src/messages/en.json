@@ -298,7 +298,7 @@
     "trust": {
       "kicker": "Your data",
       "title": "Your consent, one service at a time.",
-      "lead": "When a service offers to sign you in with Diaspora ID, it tells you what it is asking for, and you decide. Try it: the screen opposite is the one you will see.",
+      "lead": "When a service offers to sign you in with Diaspora ID, it tells you what it is asking for, and you decide. Try it: the screen shown here is the one you will see.",
       "promises": {
         "see": {
           "name": "See everything before you accept",
@@ -1011,7 +1011,9 @@
       "edit": "Change my answers",
       "mapHint": "Tap a province to choose it.",
       "searchCountry": "Search for a country",
-      "noCountry": "No matching country. Check the spelling."
+      "noCountry": "No matching country. Check the spelling.",
+      "backShort": "Back",
+      "skipShort": "Skip"
     },
     "profile": {
       "title": "My profile",

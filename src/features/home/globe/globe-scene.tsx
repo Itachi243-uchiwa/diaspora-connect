@@ -145,9 +145,11 @@ function LandPoints({ palette, animate }: { palette: GlobePalette; animate: bool
     mountedAt.current = performance.now();
   }, []);
 
-  useFrame(({ gl }) => {
+  useFrame(({ gl, size }) => {
     const live = material.current?.uniforms;
     if (!live) return;
+    // Les points suivent la taille du globe : sur un téléphone, ils se toucheraient sinon.
+    live.uSize.value = Math.min(26, Math.max(13, size.height * 0.0325));
     live.uPixelRatio.value = gl.getPixelRatio();
     live.uReveal.value = animate ? revealSince(mountedAt.current) : 1;
     live.uLand.value.set(palette.land);
@@ -361,10 +363,14 @@ export default function GlobeScene({
   palette,
   animate,
   focus = null,
+  onDrawn,
+  onLost,
 }: {
   palette: GlobePalette;
   animate: boolean;
   focus?: number | null;
+  onDrawn: () => void;
+  onLost: () => void;
 }) {
   return (
     <Canvas
@@ -374,6 +380,11 @@ export default function GlobeScene({
       gl={{ antialias: true, alpha: true, powerPreference: "high-performance" }}
       frameloop={animate ? "always" : "demand"}
       aria-hidden="true"
+      onCreated={({ gl }) => {
+        gl.domElement.addEventListener("webglcontextlost", onLost, { once: true });
+        // L'image fixe ne s'efface qu'une fois le globe réellement dessiné.
+        requestAnimationFrame(() => requestAnimationFrame(onDrawn));
+      }}
     >
       <Globe palette={palette} animate={animate} focus={focus} />
     </Canvas>

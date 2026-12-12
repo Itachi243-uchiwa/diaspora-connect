@@ -21,7 +21,7 @@ export async function Hero() {
           </span>
           <span className="ml-2 text-fg-soft">{t("welcomeGloss")}</span>
         </p>
-        <h1 aria-label={t("title")} className="mt-6 text-[clamp(2.6rem,4.6vw,4.2rem)] leading-[1.02]">
+        <h1 aria-label={t("title")} className="mt-4 text-[clamp(2.5rem,4.6vw,4.2rem)] leading-[1.02] lg:mt-6">
           {lines.map((line, index) => (
             <span key={index} aria-hidden="true" className="block overflow-hidden pb-[0.1em]">
               <span className="block rise" style={delay(160 + index * 120)}>

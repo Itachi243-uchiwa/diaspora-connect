@@ -268,7 +268,9 @@ export function SignupForm() {
             error={touched.password ? errorFor("password") : undefined}
           />
           <div className="flex flex-wrap items-center justify-between gap-4 pt-2">
-            <Button type="submit">{t("continue")}</Button>
+            <Button type="submit" className="max-sm:w-full">
+              {t("continue")}
+            </Button>
             <p className="m-0 text-sm text-fg-soft">
               {t("haveAccount")}{" "}
               <Link href="/connexion" className="text-accent">
@@ -382,7 +384,7 @@ export function SignupForm() {
           </fieldset>
 
           <div className="flex flex-wrap items-center gap-3 pt-2">
-            <Button type="submit" disabled={sending}>
+            <Button type="submit" className="max-sm:w-full" disabled={sending}>
               {sending ? t("creating") : t("create")}
             </Button>
             <Button type="button" variant="quiet" onClick={() => setStep(1)}>

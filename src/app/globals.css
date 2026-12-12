@@ -220,6 +220,23 @@ html.dark {
   animation-delay: var(--delay, 0ms);
 }
 
+/* Téléphone : une rangée que l'on fait glisser du doigt, bord à bord, la carte suivante dépassant. */
+@utility swipe {
+  display: flex;
+  gap: 1rem;
+  margin-inline: -1.25rem;
+  padding-inline: 1.25rem;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: 1.25rem;
+  scrollbar-width: none;
+  & > * {
+    flex-shrink: 0;
+    scroll-snap-align: start;
+  }
+}
+
 @utility clip-losange {
   clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
 }

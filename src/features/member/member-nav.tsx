@@ -29,7 +29,7 @@ export function MemberNav() {
   }
 
   return (
-    <div className="flex flex-wrap items-center justify-between gap-x-8 gap-y-3 border-b border-line pb-4">
+    <div className="flex flex-wrap items-center justify-between gap-x-8 gap-y-1 border-b border-line pb-2 sm:gap-y-3 sm:pb-4">
       <nav aria-label={t("label")} className="w-full sm:w-auto">
         <ul className="m-0 grid list-none grid-cols-[repeat(4,auto)] gap-1 p-0 sm:flex">
           {ITEMS.map(({ href, key, icon }) => (
@@ -49,7 +49,7 @@ export function MemberNav() {
           ))}
         </ul>
       </nav>
-      <div className="flex items-center gap-4">
+      <div className="flex items-center gap-4 max-sm:ml-auto">
         {failed ? (
           <span role="alert" className="text-sm text-danger">
             {t("signOutError")}

@@ -28,18 +28,24 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
   // L'ordre raconte un trajet : l'accroche, la preuve, l'intention, l'identité, les services,
   // la confiance, les services, les partenaires, la vision, l'arrivée.
   return (
-    <div className="relative">
+    <div className="relative overflow-x-clip">
       <EventBanner />
       <Hero />
       <Ministry />
       <Journeys />
-      <Figures />
+      {/* Téléphone : l'essentiel seulement. Chiffres et vision restent lisibles sur « À propos »,
+          l'offre aux partenaires sur « Diaspora ID ». */}
+      <div className="max-lg:hidden">
+        <Figures />
+      </div>
       <FacesRibbon />
       <DiasporaIdSection />
       <Trust />
       <Ecosystem />
-      <Partners />
-      <Manifesto />
+      <div className="max-lg:hidden">
+        <Partners />
+        <Manifesto />
+      </div>
       <Closing />
       <GoldThread />
       <StickySignup />
