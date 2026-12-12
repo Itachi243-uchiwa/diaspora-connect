@@ -66,6 +66,12 @@ export function LoginForm() {
       <h1 className="text-[clamp(2rem,3.4vw,2.8rem)] leading-[1.1]">{t("title")}</h1>
       <p className="mt-3 text-fg-soft">{t("lead")}</p>
 
+      {params.get("confirme") && !failure ? (
+        <p role="status" className="mt-8 rounded-card bg-success-soft p-4 text-sm text-success">
+          {t("confirmed")}
+        </p>
+      ) : null}
+
       {params.get("reinitialise") && !failure ? (
         <p role="status" className="mt-8 rounded-card bg-success-soft p-4 text-sm text-success">
           {t("resetDone")}

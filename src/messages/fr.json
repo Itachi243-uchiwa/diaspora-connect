@@ -855,7 +855,8 @@
       "network": "Le service ne répond pas. Vérifiez votre connexion et réessayez.",
       "other": "La connexion n'a pas abouti. Réessayez dans un instant.",
       "resetDone": "Votre mot de passe est modifié. Connectez-vous avec le nouveau.",
-      "support": "Compte suspendu ou problème d'accès ? <contact>Contactez l'équipe</contact>."
+      "support": "Compte suspendu ou problème d'accès ? <contact>Contactez l'équipe</contact>.",
+      "confirmed": "Votre adresse est confirmée. Connectez-vous pour continuer."
     },
     "forgot": {
       "title": "Mot de passe oublié",

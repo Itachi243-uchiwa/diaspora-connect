@@ -36,23 +36,31 @@ export function ConfirmEmail() {
     }
     // Le jeton ne doit pas rester dans l'historique ni dans le referrer.
     window.history.replaceState(null, "", window.location.pathname);
-    void apiPost("/v1/email-verifications/confirmation", { token }, locale).then((result) => {
-      if (result.ok) {
-        signupStore.clear();
-        // La confirmation ouvre la session côté back-end (FE-C04).
-        setSignedIn(true);
-        track(EVENTS.signupComplete);
-        router.replace("/bienvenue");
-      } else {
-        setState(
-          result.error.code === "TOKEN_EXPIRED"
-            ? "expired"
-            : result.error.code === "TOKEN_INVALID"
-              ? "invalid"
-              : "error",
-        );
-      }
-    });
+    void apiPost<{ sessionOpened: boolean }>("/v1/email-verifications/confirmation", { token }, locale).then(
+      (result) => {
+        if (result.ok) {
+          signupStore.clear();
+          track(EVENTS.signupComplete);
+          if (result.data.sessionOpened) {
+            setSignedIn(true);
+            router.replace("/bienvenue");
+          } else {
+            // Lien ouvert dans un autre navigateur que celui de l'inscription : l'adresse est confirmée,
+            // mais le back-end demande le mot de passe (voir son README-DEV, FE-C04).
+            const welcome = locale === "en" ? "/en/bienvenue" : "/bienvenue";
+            router.replace(`/connexion?confirme=1&suivant=${encodeURIComponent(welcome)}`);
+          }
+        } else {
+          setState(
+            result.error.code === "TOKEN_EXPIRED"
+              ? "expired"
+              : result.error.code === "TOKEN_INVALID"
+                ? "invalid"
+                : "error",
+          );
+        }
+      },
+    );
   }, [token, locale, router]);
 
   async function resend(event: FormEvent<HTMLFormElement>) {

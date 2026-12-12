@@ -853,7 +853,8 @@
       "network": "The service is not responding. Check your connection and try again.",
       "other": "Sign-in did not go through. Try again in a moment.",
       "resetDone": "Your password has been changed. Sign in with the new one.",
-      "support": "Account suspended or trouble signing in? <contact>Contact the team</contact>."
+      "support": "Account suspended or trouble signing in? <contact>Contact the team</contact>.",
+      "confirmed": "Your address is confirmed. Sign in to continue."
     },
     "forgot": {
       "title": "Forgot password",
