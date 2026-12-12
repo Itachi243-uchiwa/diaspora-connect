@@ -11,7 +11,9 @@ export function safeNext(value: string | null, fallback = "/espace"): string {
   try {
     const url = new URL(value, window.location.origin);
     if (url.origin !== window.location.origin) return fallback;
-    return `${url.pathname}${url.search}${url.hash}`;
+    // L'adresse complète, déjà vérifiée : « /.//exemple.com » se réduit au chemin « //exemple.com »,
+    // qui, rendu seul, serait relu comme une autre origine.
+    return url.href;
   } catch {
     return fallback;
   }
