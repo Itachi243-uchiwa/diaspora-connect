@@ -16,6 +16,7 @@ export async function generateMetadata({
     path: PITCH_PATH,
     title: t("title"),
     description: t("description"),
+    image: "pitch",
   });
 }
 

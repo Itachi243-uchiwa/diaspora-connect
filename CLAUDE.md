@@ -15,7 +15,7 @@ emblème). `BrandMark` reprend les tracés de `diaspora-embleme.svg`. Or du logo
 
 Épique A — socle : **FE-A01** (sans Vercel : dépôt local, rien de poussé), **A02** (thème dans
 `globals.css`, composants `components/ui`), **A03**, **A04** (fr par défaut sans préfixe, `/en`), **A05**
-(`lib/seo` : `pageMetadata` pour chaque page, sitemap, robots, JSON-LD, `/og/<langue>.png`), **A07**
+(`lib/seo` : `pageMetadata` pour chaque page, sitemap, robots, JSON-LD, aperçus de partage `public/og/*.jpg` par `scripts/generate-share-images.mjs`), **A07**
 (manifeste, `public/sw.js`, invitation à installer) et **A08** livrés.
 
 **FE-A06** (mesure d'audience) livré : Umami auto-hébergé (pile du back-end, `stats.<domaine>`), sans cookie. Script chargé seulement si `NEXT_PUBLIC_UMAMI_*` est défini ; pages privées et paramètres d'URL jamais envoyés. Événements : `src/features/analytics/track.ts` — le parcours d'inscription (FE-C) doit appeler `track(EVENTS.signupComplete)`.

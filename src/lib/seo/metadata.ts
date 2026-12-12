@@ -3,6 +3,11 @@ import { getTranslations } from "next-intl/server";
 import type { Locale } from "@/i18n/routing";
 import { absoluteUrl, languageAlternates, SITE_URL } from "./site";
 
+/** Images de public/og, produites par scripts/generate-share-images.mjs. */
+export type ShareImage = "accueil" | "pitch";
+/** À incrémenter quand les images changent : WhatsApp garde longtemps celles d'une même adresse. */
+const SHARE_VERSION = 1;
+
 /**
  * FE-A05 — titre, description, URL canonique, versions linguistiques et aperçu de partage
  * d'une page. Chaque page passe par ici : une page oubliée hériterait de la description de
@@ -13,11 +18,13 @@ export async function pageMetadata({
   path,
   title,
   description,
+  image: shareImage = "accueil",
 }: {
   locale: Locale;
   path: string;
   title?: string;
   description?: string;
+  image?: ShareImage;
 }): Promise<Metadata> {
   const t = await getTranslations({ locale, namespace: "Metadata" });
   const resolvedDescription = description ?? t("description");
@@ -26,10 +33,11 @@ export async function pageMetadata({
   // Déclarée ici à chaque page : un bloc openGraph remplace celui du parent au lieu de s'y
   // ajouter, et une page sans image s'afficherait sans aperçu une fois partagée.
   const image = {
-    url: new URL(`/og/${locale}.png`, SITE_URL).toString(),
+    url: new URL(`/og/${shareImage}-${locale}.jpg?v=${SHARE_VERSION}`, SITE_URL).toString(),
     width: 1200,
     height: 630,
-    alt: t("title"),
+    type: "image/jpeg",
+    alt: shareTitle,
   };
 
   return {
