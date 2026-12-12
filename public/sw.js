@@ -27,6 +27,7 @@ const PRIVATE_PREFIXES = [
   "/reinitialisation",
   "/inscription",
   "/verification-email",
+  "/verification-carte",
   "/bienvenue",
   "/autorisation",
   "/api",

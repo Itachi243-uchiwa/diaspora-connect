@@ -6,6 +6,7 @@ import { useState, type FormEvent } from "react";
 import { Button } from "@/components/ui/button";
 import { Field } from "@/components/ui/field";
 import { Link, useRouter } from "@/i18n/navigation";
+import { setSignedIn } from "@/features/member/session-hint";
 import { apiPost } from "@/lib/api/client";
 import { safeNext } from "./safe-next";
 
@@ -39,6 +40,7 @@ export function LoginForm() {
     const result = await apiPost("/v1/sessions", { email: email.trim(), password }, locale);
     setSending(false);
     if (result.ok) {
+      setSignedIn(true);
       const next = params.get("suivant");
       // Une page demandée est un chemin déjà localisé : on y va tel quel ; sinon, l'espace membre.
       if (next) window.location.assign(safeNext(next));

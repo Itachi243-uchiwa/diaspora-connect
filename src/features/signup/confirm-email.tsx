@@ -7,6 +7,7 @@ import { Button } from "@/components/ui/button";
 import { Field } from "@/components/ui/field";
 import { EVENTS, track } from "@/features/analytics/track";
 import { Link, useRouter } from "@/i18n/navigation";
+import { setSignedIn } from "@/features/member/session-hint";
 import { apiPost } from "@/lib/api/client";
 import { signupStore } from "./signup-store";
 
@@ -35,11 +36,11 @@ export function ConfirmEmail() {
     }
     // Le jeton ne doit pas rester dans l'historique ni dans le referrer.
     window.history.replaceState(null, "", window.location.pathname);
-    void apiPost<{ dcjId: string }>("/v1/email-verifications/confirmation", { token }, locale).then((result) => {
+    void apiPost("/v1/email-verifications/confirmation", { token }, locale).then((result) => {
       if (result.ok) {
-        const draft = signupStore.draft();
-        signupStore.setWelcome({ dcjId: result.data.dcjId, firstName: draft?.firstName, intention: draft?.intention });
         signupStore.clear();
+        // La confirmation ouvre la session côté back-end (FE-C04).
+        setSignedIn(true);
         track(EVENTS.signupComplete);
         router.replace("/bienvenue");
       } else {

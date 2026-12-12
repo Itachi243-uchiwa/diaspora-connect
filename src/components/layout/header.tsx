@@ -1,11 +1,10 @@
 import { getTranslations } from "next-intl/server";
 import { ThemeToggle } from "@/components/theme/theme-toggle";
-import { ButtonLink } from "@/components/ui/button";
+import { AccountLinks } from "./account-links";
 import { Brand } from "./brand";
 import { LanguageSwitcher } from "./language-switcher";
 import { MobileMenu } from "./mobile-menu";
 import { NavLinks } from "./nav-links";
-import { signupStartAttributes } from "@/features/analytics/track";
 import { DrcBand } from "@/components/brand/drc-flag";
 
 export async function Header() {
@@ -22,12 +21,7 @@ export async function Header() {
         <div className="hidden items-center gap-3 xl:flex">
           <LanguageSwitcher />
           <ThemeToggle />
-          <ButtonLink href="/connexion" variant="quiet" size="sm">
-            {t("login")}
-          </ButtonLink>
-          <ButtonLink href="/inscription" variant="gold" size="sm" {...signupStartAttributes("header")}>
-            {t("register")}
-          </ButtonLink>
+          <AccountLinks source="header" size="sm" />
         </div>
         <div className="flex items-center gap-2 xl:hidden">
           <ThemeToggle />

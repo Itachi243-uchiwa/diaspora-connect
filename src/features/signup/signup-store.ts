@@ -12,11 +12,9 @@ export type SignupDraft = {
   intention: string;
 };
 
-type Welcome = { dcjId: string; firstName?: string; intention?: string };
-
 const DRAFT = "dc-signup-draft";
 const PENDING = "dc-signup-email";
-const WELCOME = "dc-welcome";
+const INTENTION = "dc-intention";
 
 function read<T>(key: string): T | null {
   try {
@@ -32,9 +30,25 @@ export const signupStore = {
   saveDraft: (draft: SignupDraft) => sessionStorage.setItem(DRAFT, JSON.stringify(draft)),
   pendingEmail: () => read<string>(PENDING),
   setPendingEmail: (email: string) => sessionStorage.setItem(PENDING, JSON.stringify(email)),
-  /** Après confirmation : l'identifiant DC et le prénom, pour l'écran de bienvenue. */
-  welcome: () => read<Welcome>(WELCOME),
-  setWelcome: (value: Welcome) => sessionStorage.setItem(WELCOME, JSON.stringify(value)),
+  /**
+   * Ce que la personne voulait faire en arrivant (« investir »), proposé ensuite au questionnaire.
+   * En localStorage, seul de ce fichier : le lien de confirmation s'ouvre dans un autre onglet.
+   */
+  intention: () => {
+    try {
+      return localStorage.getItem(INTENTION);
+    } catch {
+      return null;
+    }
+  },
+  setIntention: (value: string) => {
+    try {
+      if (value) localStorage.setItem(INTENTION, value);
+      else localStorage.removeItem(INTENTION);
+    } catch {
+      // Stockage refusé : la question s'affichera sans proposition.
+    }
+  },
   clear: () => {
     sessionStorage.removeItem(DRAFT);
     sessionStorage.removeItem(PENDING);

@@ -164,6 +164,7 @@ export function SignupForm() {
     if (result.ok) {
       signupStore.saveDraft(draft);
       signupStore.setPendingEmail(draft.email);
+      signupStore.setIntention(draft.intention);
       router.push("/inscription/verification");
       return;
     }

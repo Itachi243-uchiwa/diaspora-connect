@@ -24,7 +24,8 @@
     "skipToContent": "Skip to content",
     "language": "Language",
     "switchTo": "Français",
-    "events": "Events"
+    "events": "Events",
+    "space": "My space"
   },
   "Footer": {
     "label": "Legal links",
@@ -176,7 +177,7 @@
       "submit": "Vote and get notified",
       "sending": "Sending…",
       "done": "Noted. We will write to you when {module} opens.",
-      "error": "Launch alerts are not open yet. Please try again in a few days.",
+      "error": "Sign-up did not go through. Try again in a moment.",
       "invalid": "Enter a valid email address.",
       "modules": {
         "talent": {
@@ -239,7 +240,8 @@
       "othersTitle": "Other services",
       "vote": "Vote and get notified",
       "voteShort": "Vote",
-      "voteNote": "Leaving your address counts as a vote for this service, and we will tell you when it opens."
+      "voteNote": "Leaving your address counts as a vote for this service, and we will tell you when it opens.",
+      "limited": "Too many requests from this connection. Try again in a few minutes."
     },
     "figures": {
       "kicker": "The DRC in figures",
@@ -517,7 +519,8 @@
         "email": "Enter a valid email address.",
         "subject": "Enter a subject.",
         "message": "Your message must be at least 20 characters."
-      }
+      },
+      "limited": "Too many requests from this connection. Try again in a few minutes."
     }
   },
   "Legal": {
@@ -821,34 +824,16 @@
     },
     "welcome": {
       "kicker": "Address confirmed",
-      "title": "Welcome to Diaspora Connect.",
       "titleNamed": "Welcome, {name}.",
-      "idLabel": "Your identifier",
-      "idExplain": "Your DC identifier follows you across the ecosystem and never changes. It is an account identifier, not an identity document.",
-      "profileTitle": "Your profile",
-      "profileBody": "A complete profile leads you to the right procedures and the opportunities that concern you.",
-      "complete": "Sign in and complete my profile",
-      "done": "(done)",
-      "todo": "(to do)",
-      "items": {
-        "account": "Account created",
-        "email": "Address confirmed",
-        "residence": "Country of residence",
-        "intention": "What you want to do",
-        "sector": "Sector",
-        "skills": "Skills"
-      },
-      "missingTitle": "Your address is confirmed",
-      "missingBody": "Sign in to find your DC identifier and complete your profile.",
-      "signIn": "Sign in"
+      "idExplain": "Your identifier {id} follows you across the ecosystem and never changes. It is an account identifier, not an identity document.",
+      "later": "Later: go to my space"
     }
   },
   "Auth": {
     "meta": {
       "login": "Sign in",
       "forgot": "Forgot password",
-      "reset": "New password",
-      "space": "My space"
+      "reset": "New password"
     },
     "login": {
       "title": "Sign in",
@@ -897,17 +882,179 @@
       "invalidTitle": "This link is no longer valid",
       "invalidBody": "It has already been used or is incomplete. Ask for a new link.",
       "newLink": "Ask for a new link"
+    }
+  },
+  "Member": {
+    "meta": {
+      "dashboard": "My space",
+      "profile": "My profile",
+      "card": "My card",
+      "questionnaire": "My goals",
+      "verify": "Card verification"
     },
-    "space": {
-      "kicker": "My space",
-      "hello": "Hello, {name}.",
-      "idLabel": "Your DC identifier",
-      "name": "Name",
-      "email": "Email address",
-      "soon": "Your profile, connected services and preferences are coming here very soon.",
+    "loading": "Loading…",
+    "loadError": "The service is not responding. Check your connection and try again.",
+    "retry": "Try again",
+    "nav": {
+      "label": "My space",
+      "dashboard": "Home",
+      "profile": "My profile",
+      "card": "My card",
+      "questionnaire": "My goals",
       "signOut": "Sign out",
-      "loading": "Loading your space…",
-      "error": "Your space could not be loaded. Try again in a moment."
+      "signOutError": "Sign-out failed. Try again."
+    },
+    "dashboard": {
+      "hello": "Hello, {name}.",
+      "cardTitle": "My card",
+      "openCard": "Open my card",
+      "comingTitle": "Services are on their way",
+      "comingBody": "Eleven services will open one after another. The ones members ask for most come first.",
+      "comingLink": "See upcoming services"
+    },
+    "completeness": {
+      "title": "My profile",
+      "items": {
+        "ACCOUNT": "Address confirmed",
+        "RESIDENCE": "Country of residence",
+        "PHOTO": "Photo",
+        "MOTIVATIONS": "What brings you here",
+        "SECTOR": "Sector",
+        "HEADLINE": "Occupation",
+        "BIO": "About you",
+        "CITY": "City",
+        "LANGUAGES": "Languages",
+        "PHONE": "Phone"
+      },
+      "done": "(done)",
+      "todo": "(to complete)",
+      "startQuestionnaire": "Say what I am looking for",
+      "completeProfile": "Complete my profile",
+      "full": "Your profile is complete."
+    },
+    "questionnaire": {
+      "position": "Question {position} of {total}",
+      "progress": "Questionnaire progress",
+      "choose": "Choose from the list",
+      "multipleHint": "You can choose several answers.",
+      "rankHint": "Choose {count}, from most to least wanted.",
+      "rank": "Choice number {rank}",
+      "continue": "Continue",
+      "saving": "Saving…",
+      "back": "Previous question",
+      "skip": "Skip this question",
+      "error": "Your answer could not be saved. Try again.",
+      "doneTitle": "Thank you, noted.",
+      "servicesIntro": "The services you want first:",
+      "soon": "Coming soon",
+      "alertsOn": "We will write to you when each of them opens.",
+      "alertsOff": "As you asked, we will not write to you when they open.",
+      "noServices": "You have not chosen any priority services. You can do so at any time.",
+      "toProfile": "Continue to my profile",
+      "edit": "Change my answers"
+    },
+    "profile": {
+      "title": "My profile",
+      "score": "{score}% complete",
+      "missing": "To complete: {items}",
+      "save": "Save",
+      "saving": "Saving…",
+      "state": {
+        "saved": "Saved.",
+        "invalid": "Correct the fields shown, then save.",
+        "failed": "Saving failed. What you typed is still here: try again."
+      },
+      "errors": {
+        "invalid": "This value is not valid.",
+        "phone": "The number can only contain digits, spaces and the + sign."
+      },
+      "identity": {
+        "title": "Identity",
+        "firstName": "First name",
+        "lastName": "Last name",
+        "id": "DC identifier",
+        "email": "Email address"
+      },
+      "contact": {
+        "title": "Contact details",
+        "country": "Country of residence",
+        "city": "City",
+        "phone": "Phone",
+        "phoneHint": "With the country code, for example +32 470 12 34 56.",
+        "locale": "Email language"
+      },
+      "presentation": {
+        "title": "About you",
+        "headline": "Occupation",
+        "headlineHint": "What you do, in one line. For example: nurse in Liège.",
+        "bio": "A few words about you",
+        "bioCount": "{count} characters out of 600",
+        "languages": "Languages spoken"
+      },
+      "goals": {
+        "title": "Goals",
+        "body": "What brings you here, your sector, the province that interests you and the services you are waiting for.",
+        "edit": "See and change my answers"
+      },
+      "photo": {
+        "title": "Photo",
+        "alt": "Your profile photo",
+        "hint": "Choose an image or drop it here. You will crop it next.",
+        "add": "Add a photo",
+        "replace": "Change photo",
+        "delete": "Delete",
+        "cropTitle": "Crop the photo",
+        "cropLabel": "Photo framing. Drag the image, or use the arrow keys.",
+        "zoom": "Zoom",
+        "save": "Save photo",
+        "sending": "Uploading…",
+        "cancel": "Close",
+        "errors": {
+          "format": "This file could not be read as an image. Choose a JPEG or PNG photo.",
+          "weight": "This photo is too large: 25 MB at most.",
+          "small": "This photo is too small: at least 200 pixels per side.",
+          "unavailable": "Photo upload is temporarily unavailable. Try again later.",
+          "failed": "The photo could not be saved. Try again."
+        }
+      }
+    },
+    "card": {
+      "title": "My Diaspora ID card",
+      "idLabel": "Identifier",
+      "since": "Member since {date}",
+      "alt": "Diaspora ID card of {name}, identifier {id}, {country}",
+      "fullscreen": "Show the QR full screen",
+      "png": "Download as PNG",
+      "pdf": "Download as PDF",
+      "downloadError": "The download failed. Try again.",
+      "explain": "The QR lets others check that this card is genuine. It only shows your first name and the initial of your last name. This one is valid until {date}; a new one is issued whenever you open this page on another day.",
+      "addPhoto": "Add my photo",
+      "qrAlt": "Verification QR of your card",
+      "close": "Close"
+    },
+    "verify": {
+      "checking": "Checking the card…",
+      "limited": "Too many rejected checks from this connection. Try again in a few minutes.",
+      "failed": "The service is not responding. Check your connection and try again.",
+      "retry": "Try again",
+      "status": {
+        "VALID": {
+          "title": "Valid card",
+          "body": "Compare this first name with the person in front of you."
+        },
+        "EXPIRED": {
+          "title": "Expired QR",
+          "body": "The card is genuine, but its QR is too old. Ask the person to reopen their card in their space."
+        },
+        "REVOKED": {
+          "title": "Revoked card",
+          "body": "The account linked to this card is no longer active."
+        },
+        "UNKNOWN": {
+          "title": "Unknown card",
+          "body": "This QR was not issued by Diaspora Connect."
+        }
+      }
     }
   }
 }

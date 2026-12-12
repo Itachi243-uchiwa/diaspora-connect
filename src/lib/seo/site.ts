@@ -36,6 +36,7 @@ export const PRIVATE_PATHS = [
   "/reinitialisation",
   "/inscription",
   "/verification-email",
+  "/verification-carte",
   "/bienvenue",
   "/autorisation",
 ] as const;

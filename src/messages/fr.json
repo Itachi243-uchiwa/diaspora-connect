@@ -24,7 +24,8 @@
     "skipToContent": "Aller au contenu",
     "language": "Langue",
     "switchTo": "English",
-    "events": "Événements"
+    "events": "Événements",
+    "space": "Mon espace"
   },
   "Footer": {
     "label": "Liens légaux",
@@ -176,7 +177,7 @@
       "submit": "Voter et être prévenu",
       "sending": "Envoi…",
       "done": "C'est noté. Nous vous écrirons à l'ouverture de {module}.",
-      "error": "L'inscription aux alertes n'est pas encore ouverte. Réessayez dans quelques jours.",
+      "error": "L'inscription n'a pas abouti. Réessayez dans un instant.",
       "invalid": "Saisissez une adresse e-mail valide.",
       "modules": {
         "talent": {
@@ -239,7 +240,8 @@
       "othersTitle": "Les autres services",
       "vote": "Je vote et je veux être prévenu",
       "voteShort": "Voter",
-      "voteNote": "Laisser votre adresse compte comme un vote pour ce service, et vous serez prévenu à son ouverture."
+      "voteNote": "Laisser votre adresse compte comme un vote pour ce service, et vous serez prévenu à son ouverture.",
+      "limited": "Trop d'envois depuis cette connexion. Réessayez dans quelques minutes."
     },
     "figures": {
       "kicker": "La RDC en chiffres",
@@ -517,7 +519,8 @@
         "email": "Indiquez une adresse e-mail valide.",
         "subject": "Indiquez l'objet de votre message.",
         "message": "Votre message doit compter au moins 20 caractères."
-      }
+      },
+      "limited": "Trop d'envois depuis cette connexion. Réessayez dans quelques minutes."
     }
   },
   "Legal": {
@@ -823,34 +826,16 @@
     },
     "welcome": {
       "kicker": "Adresse confirmée",
-      "title": "Bienvenue dans Diaspora Connect.",
       "titleNamed": "Bienvenue, {name}.",
-      "idLabel": "Votre identifiant",
-      "idExplain": "Votre identifiant DC vous suit dans tout l'écosystème et ne change jamais. C'est un identifiant de compte, pas une pièce d'identité.",
-      "profileTitle": "Votre profil",
-      "profileBody": "Un profil complet vous oriente vers les bonnes démarches et les opportunités qui vous concernent.",
-      "complete": "Me connecter et compléter mon profil",
-      "done": "(fait)",
-      "todo": "(à faire)",
-      "items": {
-        "account": "Compte créé",
-        "email": "Adresse confirmée",
-        "residence": "Pays de résidence",
-        "intention": "Ce que vous voulez faire",
-        "sector": "Secteur d'activité",
-        "skills": "Compétences"
-      },
-      "missingTitle": "Votre adresse est confirmée",
-      "missingBody": "Connectez-vous pour retrouver votre identifiant DC et compléter votre profil.",
-      "signIn": "Se connecter"
+      "idExplain": "Votre identifiant {id} vous suit dans tout l'écosystème et ne change jamais. C'est un identifiant de compte, pas une pièce d'identité.",
+      "later": "Plus tard : aller à mon espace"
     }
   },
   "Auth": {
     "meta": {
       "login": "Se connecter",
       "forgot": "Mot de passe oublié",
-      "reset": "Nouveau mot de passe",
-      "space": "Mon espace"
+      "reset": "Nouveau mot de passe"
     },
     "login": {
       "title": "Se connecter",
@@ -899,17 +884,179 @@
       "invalidTitle": "Ce lien n'est plus valable",
       "invalidBody": "Il a déjà servi ou il est incomplet. Demandez un nouveau lien.",
       "newLink": "Demander un nouveau lien"
+    }
+  },
+  "Member": {
+    "meta": {
+      "dashboard": "Mon espace",
+      "profile": "Mon profil",
+      "card": "Ma carte",
+      "questionnaire": "Mes objectifs",
+      "verify": "Vérification d'une carte"
     },
-    "space": {
-      "kicker": "Mon espace",
-      "hello": "Bonjour, {name}.",
-      "idLabel": "Votre identifiant DC",
-      "name": "Nom",
-      "email": "Adresse e-mail",
-      "soon": "Votre profil, vos services connectés et vos préférences arrivent ici très bientôt.",
+    "loading": "Chargement…",
+    "loadError": "Le service ne répond pas. Vérifiez votre connexion et réessayez.",
+    "retry": "Réessayer",
+    "nav": {
+      "label": "Mon espace",
+      "dashboard": "Accueil",
+      "profile": "Mon profil",
+      "card": "Ma carte",
+      "questionnaire": "Mes objectifs",
       "signOut": "Se déconnecter",
-      "loading": "Chargement de votre espace…",
-      "error": "Votre espace n'a pas pu être chargé. Réessayez dans un instant."
+      "signOutError": "La déconnexion a échoué. Réessayez."
+    },
+    "dashboard": {
+      "hello": "Bonjour, {name}.",
+      "cardTitle": "Ma carte",
+      "openCard": "Ouvrir ma carte",
+      "comingTitle": "Les services arrivent",
+      "comingBody": "Onze services ouvriront l'un après l'autre. Ceux que les membres demandent le plus passent en premier.",
+      "comingLink": "Voir les services à venir"
+    },
+    "completeness": {
+      "title": "Mon profil",
+      "items": {
+        "ACCOUNT": "Adresse confirmée",
+        "RESIDENCE": "Pays de résidence",
+        "PHOTO": "Photo",
+        "MOTIVATIONS": "Ce qui vous amène",
+        "SECTOR": "Secteur d'activité",
+        "HEADLINE": "Activité",
+        "BIO": "Présentation",
+        "CITY": "Ville",
+        "LANGUAGES": "Langues",
+        "PHONE": "Téléphone"
+      },
+      "done": "(fait)",
+      "todo": "(à compléter)",
+      "startQuestionnaire": "Dire ce que je cherche",
+      "completeProfile": "Compléter mon profil",
+      "full": "Votre profil est complet."
+    },
+    "questionnaire": {
+      "position": "Question {position} sur {total}",
+      "progress": "Progression du questionnaire",
+      "choose": "Choisissez dans la liste",
+      "multipleHint": "Plusieurs réponses possibles.",
+      "rankHint": "Choisissez-en {count}, du plus attendu au moins attendu.",
+      "rank": "Choix numéro {rank}",
+      "continue": "Continuer",
+      "saving": "Enregistrement…",
+      "back": "Question précédente",
+      "skip": "Passer cette question",
+      "error": "Votre réponse n'a pas pu être enregistrée. Réessayez.",
+      "doneTitle": "Merci, c'est noté.",
+      "servicesIntro": "Les services que vous attendez en priorité :",
+      "soon": "Bientôt disponible",
+      "alertsOn": "Nous vous écrirons à l'ouverture de chacun d'eux.",
+      "alertsOff": "Comme vous l'avez demandé, nous ne vous écrirons pas à leur ouverture.",
+      "noServices": "Vous n'avez pas choisi de services prioritaires. Vous pouvez le faire à tout moment.",
+      "toProfile": "Continuer vers mon profil",
+      "edit": "Modifier mes réponses"
+    },
+    "profile": {
+      "title": "Mon profil",
+      "score": "Complet à {score} %",
+      "missing": "À compléter : {items}",
+      "save": "Enregistrer",
+      "saving": "Enregistrement…",
+      "state": {
+        "saved": "C'est enregistré.",
+        "invalid": "Corrigez les champs signalés, puis enregistrez.",
+        "failed": "L'enregistrement a échoué. Votre saisie est conservée : réessayez."
+      },
+      "errors": {
+        "invalid": "Cette valeur n'est pas valide.",
+        "phone": "Le numéro ne peut contenir que des chiffres, des espaces et le signe +."
+      },
+      "identity": {
+        "title": "Identité",
+        "firstName": "Prénom",
+        "lastName": "Nom",
+        "id": "Identifiant DC",
+        "email": "Adresse e-mail"
+      },
+      "contact": {
+        "title": "Coordonnées",
+        "country": "Pays de résidence",
+        "city": "Ville",
+        "phone": "Téléphone",
+        "phoneHint": "Avec l'indicatif du pays, par exemple +32 470 12 34 56.",
+        "locale": "Langue des e-mails"
+      },
+      "presentation": {
+        "title": "Présentation",
+        "headline": "Activité",
+        "headlineHint": "Ce que vous faites, en une ligne. Par exemple : infirmière à Liège.",
+        "bio": "Quelques mots sur vous",
+        "bioCount": "{count} caractères sur 600",
+        "languages": "Langues parlées"
+      },
+      "goals": {
+        "title": "Objectifs",
+        "body": "Ce qui vous amène, votre secteur, la province qui vous intéresse et les services que vous attendez.",
+        "edit": "Voir et modifier mes réponses"
+      },
+      "photo": {
+        "title": "Photo",
+        "alt": "Votre photo de profil",
+        "hint": "Choisissez une image ou déposez-la ici. Vous la recadrerez ensuite.",
+        "add": "Ajouter une photo",
+        "replace": "Changer la photo",
+        "delete": "Supprimer",
+        "cropTitle": "Recadrer la photo",
+        "cropLabel": "Cadrage de la photo. Faites glisser l'image, ou utilisez les flèches du clavier.",
+        "zoom": "Agrandir",
+        "save": "Enregistrer la photo",
+        "sending": "Envoi…",
+        "cancel": "Fermer",
+        "errors": {
+          "format": "Ce fichier n'a pas pu être lu comme une image. Choisissez une photo JPEG ou PNG.",
+          "weight": "Cette photo est trop lourde : 25 Mo au maximum.",
+          "small": "Cette photo est trop petite : 200 pixels de côté au minimum.",
+          "unavailable": "L'envoi de photos est momentanément indisponible. Réessayez plus tard.",
+          "failed": "La photo n'a pas pu être enregistrée. Réessayez."
+        }
+      }
+    },
+    "card": {
+      "title": "Ma carte Diaspora ID",
+      "idLabel": "Identifiant",
+      "since": "Membre depuis {date}",
+      "alt": "Carte Diaspora ID de {name}, identifiant {id}, {country}",
+      "fullscreen": "Afficher le QR en plein écran",
+      "png": "Télécharger en PNG",
+      "pdf": "Télécharger en PDF",
+      "downloadError": "Le téléchargement a échoué. Réessayez.",
+      "explain": "Le QR permet de vérifier que cette carte est authentique. Il ne montre que votre prénom et l'initiale de votre nom. Celui-ci est valable jusqu'au {date} ; un nouveau est émis à chaque fois que vous ouvrez cette page un autre jour.",
+      "addPhoto": "Ajouter ma photo",
+      "qrAlt": "QR de vérification de votre carte",
+      "close": "Fermer"
+    },
+    "verify": {
+      "checking": "Vérification de la carte…",
+      "limited": "Trop de vérifications refusées depuis cette connexion. Réessayez dans quelques minutes.",
+      "failed": "Le service ne répond pas. Vérifiez votre connexion et réessayez.",
+      "retry": "Réessayer",
+      "status": {
+        "VALID": {
+          "title": "Carte valide",
+          "body": "Comparez ce prénom avec la personne devant vous."
+        },
+        "EXPIRED": {
+          "title": "QR expiré",
+          "body": "La carte est authentique, mais son QR est trop ancien. Demandez à la personne de rouvrir sa carte dans son espace."
+        },
+        "REVOKED": {
+          "title": "Carte révoquée",
+          "body": "Le compte associé à cette carte n'est plus actif."
+        },
+        "UNKNOWN": {
+          "title": "Carte inconnue",
+          "body": "Ce QR n'a pas été émis par Diaspora Connect."
+        }
+      }
     }
   }
 }

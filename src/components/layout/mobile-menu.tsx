@@ -3,10 +3,9 @@
 import { useEffect, useId, useRef, useState } from "react";
 import { useTranslations } from "next-intl";
 import { usePathname } from "@/i18n/navigation";
-import { ButtonLink } from "@/components/ui/button";
+import { AccountLinks } from "./account-links";
 import { LanguageSwitcher } from "./language-switcher";
 import { NavLinks } from "./nav-links";
-import { signupStartAttributes } from "@/features/analytics/track";
 
 export function MobileMenu() {
   const t = useTranslations("Nav");
@@ -67,12 +66,7 @@ export function MobileMenu() {
           <NavLinks orientation="vertical" onNavigate={() => setOpen(false)} />
         </nav>
         <div className="mt-4 flex flex-col gap-3">
-          <ButtonLink href="/connexion" variant="quiet">
-            {t("login")}
-          </ButtonLink>
-          <ButtonLink href="/inscription" variant="gold" {...signupStartAttributes("menu")}>
-            {t("register")}
-          </ButtonLink>
+          <AccountLinks source="menu" />
           <div className="pt-2 text-center">
             <LanguageSwitcher />
           </div>

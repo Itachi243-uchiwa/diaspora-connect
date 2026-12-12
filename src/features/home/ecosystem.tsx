@@ -1,11 +1,12 @@
 "use client";
 
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { useId, useState, type FormEvent, type ReactNode } from "react";
 import { Button } from "@/components/ui/button";
 import { Dialog } from "@/components/ui/dialog";
 import { Field } from "@/components/ui/field";
 import { EVENTS, track } from "@/features/analytics/track";
+import { apiPost } from "@/lib/api/client";
 
 /**
  * FE-B03 / FE-B04 — les onze services de l'écosystème, tous « à venir ».
@@ -65,31 +66,14 @@ function ModuleIcon({ name }: { name: ModuleKey }) {
   );
 }
 
-const API_URL = process.env.NEXT_PUBLIC_API_URL;
-
 /**
  * Alerte de lancement (FE-B04) : l'email et le module choisi partent au back-end, qui les
- * enregistre pour la priorisation (BE-L01). Tant que ce service n'est pas ouvert, la réponse
- * le dit honnêtement — aucune fausse confirmation.
+ * enregistre pour la priorisation et confirme par email (BE-L01).
  */
-async function subscribeToLaunch(email: string, module: ModuleKey): Promise<boolean> {
-  if (!API_URL) return false;
-  try {
-    const response = await fetch(`${API_URL}/v1/launch-alerts`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      credentials: "include",
-      body: JSON.stringify({ email, module }),
-    });
-    return response.ok;
-  } catch {
-    return false;
-  }
-}
-
 function LaunchAlert({ module }: { module: ModuleKey }) {
   const t = useTranslations("Home.ecosystem");
-  const [state, setState] = useState<"idle" | "sending" | "done" | "error" | "invalid">("idle");
+  const locale = useLocale();
+  const [state, setState] = useState<"idle" | "sending" | "done" | "error" | "limited" | "invalid">("idle");
 
   async function onSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -99,7 +83,9 @@ function LaunchAlert({ module }: { module: ModuleKey }) {
       return;
     }
     setState("sending");
-    setState((await subscribeToLaunch(email, module)) ? "done" : "error");
+    const result = await apiPost("/v1/waitlist-entries", { email, module: module.toUpperCase() }, locale);
+    if (result.ok) setState("done");
+    else setState(result.error.status === 429 ? "limited" : "error");
   }
 
   if (state === "done") {
@@ -127,9 +113,9 @@ function LaunchAlert({ module }: { module: ModuleKey }) {
           {state === "sending" ? t("sending") : t("submit")}
         </Button>
       </div>
-      {state === "error" ? (
+      {state === "error" || state === "limited" ? (
         <p role="alert" className="m-0 mt-3 text-sm text-fg-soft">
-          {t("error")}
+          {t(state)}
         </p>
       ) : null}
     </form>

@@ -1,0 +1,313 @@
+"use client";
+
+import { useLocale, useTranslations } from "next-intl";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { Button, ButtonLink } from "@/components/ui/button";
+import { signupStore } from "@/features/signup/signup-store";
+import { apiPut } from "@/lib/api/client";
+import { cn } from "@/lib/cn";
+import { Loading } from "./loading";
+import type { Answer, Profile, Progress, Question } from "./types";
+import { goToLogin, useMemberData } from "./use-member-data";
+
+// Au-delà, une liste déroulante : 249 pays ne se parcourent pas en boutons.
+const MAX_BUTTONS = 12;
+
+/** Ce que la personne avait choisi sur l'accueil (« je veux investir »), repris comme proposition. */
+const INTENTION_TO_MOTIVATION: Record<string, string> = {
+  business: "START_BUSINESS",
+  job: "FIND_JOB",
+  invest: "INVEST",
+  study: "TRAIN",
+  project: "SUPPORT_PROJECT",
+};
+
+function isDisplayed(question: Question, answers: Map<string, Answer>) {
+  const condition = question.displayCondition;
+  if (!condition) return true;
+  return answers.get(condition.question)?.options.some((option) => condition.anyOf.includes(option)) ?? false;
+}
+
+/**
+ * FE-O01 et FE-O02 — le questionnaire d'orientation, une question par écran. Chaque réponse part
+ * aussitôt au back-end : fermer l'onglet ne perd rien, et l'on reprend à la première question sans
+ * réponse. Une fois terminé, la synthèse ; « modifier » repart du début, réponses conservées.
+ */
+export function Questionnaire() {
+  const locale = useLocale();
+  const { data: questionnaire, failed: f1 } = useMemberData<{ questions: Question[] }>(
+    "/v1/questionnaires/current",
+    locale,
+  );
+  const { data: progress, setData: setProgress, failed: f2 } = useMemberData<Progress>("/v1/members/me/questionnaire");
+  const { data: profile, failed: f3 } = useMemberData<Profile>("/v1/members/me/profile");
+  // Question affichée ; indéfini tant que la personne n'a pas navigué : on suit alors la reprise.
+  const [current, setCurrent] = useState<string | null | undefined>(undefined);
+
+  if (!questionnaire || !progress || !profile) return <Loading failed={f1 || f2 || f3} />;
+
+  const answers = new Map(progress.answers.map((answer) => [answer.question, answer]));
+  const displayed = questionnaire.questions.filter((question) => isDisplayed(question, answers));
+  const code = current === undefined ? (progress.nextQuestion ?? null) : current;
+  const index = displayed.findIndex((question) => question.code === code);
+
+  if (index < 0)
+    return <Summary questions={displayed} answers={answers} onEdit={() => setCurrent(displayed[0]?.code ?? null)} />;
+
+  const question = displayed[index];
+  const suggestion =
+    question.code === "RESIDENCE_COUNTRY"
+      ? [profile.identity.countryCode]
+      : question.code === "MOTIVATIONS"
+        ? [INTENTION_TO_MOTIVATION[signupStore.intention() ?? ""]].filter(Boolean)
+        : [];
+
+  return (
+    <QuestionScreen
+      key={question.code}
+      question={question}
+      position={index + 1}
+      total={displayed.length}
+      initial={answers.get(question.code)?.options ?? suggestion}
+      onBack={index > 0 ? () => setCurrent(displayed[index - 1].code) : undefined}
+      onAnswered={(updated) => {
+        // Les questions affichées dépendent des réponses : la suivante se cherche après mise à jour.
+        const after = new Map(updated.answers.map((answer) => [answer.question, answer]));
+        const next = questionnaire.questions.find(
+          (candidate) => candidate.position > question.position && isDisplayed(candidate, after),
+        );
+        setProgress(updated);
+        // Après la dernière question : celle qui resterait sans réponse, sinon la synthèse.
+        setCurrent(next?.code ?? updated.nextQuestion ?? null);
+      }}
+    />
+  );
+}
+
+function QuestionScreen({
+  question,
+  position,
+  total,
+  initial,
+  onBack,
+  onAnswered,
+}: {
+  question: Question;
+  position: number;
+  total: number;
+  initial: string[];
+  onBack?: () => void;
+  onAnswered: (progress: Progress) => void;
+}) {
+  const t = useTranslations("Member.questionnaire");
+  const [selected, setSelected] = useState<string[]>(initial);
+  const [sending, setSending] = useState(false);
+  const [failed, setFailed] = useState(false);
+  const heading = useRef<HTMLHeadingElement>(null);
+
+  // Nouvelle question, nouvel écran : le lecteur d'écran et le clavier repartent du titre.
+  useEffect(() => {
+    if (position > 1) heading.current?.focus();
+  }, [position]);
+
+  const single = question.type === "SINGLE_CHOICE";
+  const ranking = question.type === "RANKING";
+  const asList = single && question.options.length > MAX_BUTTONS;
+  const min = Math.max(1, question.minChoices);
+  const ready = selected.length >= min && selected.length <= question.maxChoices;
+
+  async function send(payload: { options: string[] } | { skipped: true }) {
+    setSending(true);
+    setFailed(false);
+    const result = await apiPut<Progress>(`/v1/members/me/questionnaire/answers/${question.code}`, payload);
+    setSending(false);
+    if (result.ok) onAnswered(result.data);
+    else if (result.error.status === 401) goToLogin();
+    else setFailed(true);
+  }
+
+  function choose(code: string) {
+    if (single) {
+      // Un choix unique répond et avance : un geste par question.
+      setSelected([code]);
+      void send({ options: [code] });
+      return;
+    }
+    setSelected((now) =>
+      now.includes(code)
+        ? now.filter((item) => item !== code)
+        : now.length < question.maxChoices
+          ? [...now, code]
+          : now,
+    );
+  }
+
+  const full = !single && selected.length >= question.maxChoices;
+
+  return (
+    <div>
+      <p className="m-0 text-sm text-fg-soft">{t("position", { position, total })}</p>
+      <div
+        role="progressbar"
+        aria-valuenow={position - 1}
+        aria-valuemin={0}
+        aria-valuemax={total}
+        aria-label={t("progress")}
+        className="mt-3 h-1.5 overflow-hidden rounded-full bg-line"
+      >
+        <div
+          className="h-full rounded-full bg-gold transition-[width] duration-500 motion-reduce:transition-none"
+          style={{ width: `${((position - 1) / total) * 100}%` }}
+        />
+      </div>
+
+      <h1
+        ref={heading}
+        tabIndex={-1}
+        id="question"
+        className="mt-10 mb-0 text-[clamp(1.8rem,3.2vw,2.6rem)] leading-[1.12] outline-none"
+      >
+        {question.label}
+      </h1>
+      {!single ? (
+        <p id="question-consigne" className="mt-3 mb-0 text-fg-soft">
+          {ranking ? t("rankHint", { count: question.maxChoices }) : t("multipleHint")}
+        </p>
+      ) : null}
+
+      {asList ? (
+        <select
+          aria-labelledby="question"
+          value={selected[0] ?? ""}
+          onChange={(event) => setSelected(event.target.value ? [event.target.value] : [])}
+          className="mt-8 w-full rounded-card border border-line bg-raised px-4 py-3 text-base text-fg focus:border-gold focus:ring-2 focus:ring-gold/30 focus:outline-none"
+        >
+          <option value="">{t("choose")}</option>
+          {question.options.map((option) => (
+            <option key={option.code} value={option.code}>
+              {option.label}
+            </option>
+          ))}
+        </select>
+      ) : (
+        <div
+          role="group"
+          aria-labelledby="question"
+          aria-describedby={single ? undefined : "question-consigne"}
+          className="mt-8 grid gap-3 sm:grid-cols-2"
+        >
+          {question.options.map((option) => {
+            const rank = selected.indexOf(option.code);
+            const active = rank >= 0;
+            return (
+              <button
+                key={option.code}
+                type="button"
+                aria-pressed={active}
+                disabled={sending || (full && !active)}
+                onClick={() => choose(option.code)}
+                className={cn(
+                  "flex min-h-14 items-center justify-between gap-3 rounded-card border px-5 py-3 text-left text-base transition-colors",
+                  active ? "border-gold bg-gold/15" : "border-line bg-raised hover:border-gold",
+                  "disabled:opacity-50",
+                )}
+              >
+                <span>{option.label}</span>
+                {active ? (
+                  <span
+                    className="grid size-6 shrink-0 place-items-center rounded-full bg-gold text-xs font-semibold text-navy-950"
+                    aria-label={ranking ? t("rank", { rank: rank + 1 }) : undefined}
+                    aria-hidden={ranking ? undefined : true}
+                  >
+                    {ranking ? rank + 1 : "✓"}
+                  </span>
+                ) : null}
+              </button>
+            );
+          })}
+        </div>
+      )}
+
+      {failed ? (
+        <p role="alert" className="mt-6 mb-0 rounded-card bg-danger-soft p-4 text-sm text-danger">
+          {t("error")}
+        </p>
+      ) : null}
+
+      <div className="mt-8 flex flex-wrap items-center gap-3">
+        {!single || asList || selected.length > 0 ? (
+          <Button type="button" disabled={!ready || sending} onClick={() => void send({ options: selected })}>
+            {sending ? t("saving") : t("continue")}
+          </Button>
+        ) : null}
+        {onBack ? (
+          <Button type="button" variant="quiet" disabled={sending} onClick={onBack}>
+            {t("back")}
+          </Button>
+        ) : null}
+        {!question.required ? (
+          <button
+            type="button"
+            disabled={sending}
+            onClick={() => void send({ skipped: true })}
+            className="px-3 py-2 text-sm text-fg-soft underline underline-offset-4 hover:text-fg disabled:opacity-50"
+          >
+            {t("skip")}
+          </button>
+        ) : null}
+      </div>
+    </div>
+  );
+}
+
+/** FE-O02 — les trois services demandés, ce qui va se passer, et le chemin pour changer d'avis. */
+function Summary({
+  questions,
+  answers,
+  onEdit,
+}: {
+  questions: Question[];
+  answers: Map<string, Answer>;
+  onEdit: () => void;
+}) {
+  const t = useTranslations("Member.questionnaire");
+  const services = useMemo(() => {
+    const labels = new Map(
+      questions.find((question) => question.code === "PRIORITY_SERVICES")?.options.map((o) => [o.code, o.label]),
+    );
+    return (answers.get("PRIORITY_SERVICES")?.options ?? []).map((code) => labels.get(code) ?? code);
+  }, [questions, answers]);
+  const refused = answers.get("LAUNCH_ALERTS")?.options.includes("NO") ?? false;
+
+  return (
+    <div>
+      <h1 className="m-0 text-[clamp(2rem,3.4vw,2.8rem)] leading-[1.1]">{t("doneTitle")}</h1>
+      {services.length > 0 ? (
+        <>
+          <p className="mt-4 mb-0 text-lg text-fg-soft">{t("servicesIntro")}</p>
+          <ol className="m-0 mt-6 grid list-none gap-3 p-0">
+            {services.map((service, index) => (
+              <li
+                key={service}
+                className="flex items-center gap-4 rounded-card border border-line bg-raised px-5 py-4 text-lg"
+              >
+                <span className="font-display text-2xl text-accent tabular-nums">{index + 1}</span>
+                <span className="flex-1">{service}</span>
+                <span className="rounded-pill bg-gold/15 px-3 py-1 text-xs text-accent">{t("soon")}</span>
+              </li>
+            ))}
+          </ol>
+          <p className="mt-6 mb-0 leading-relaxed text-fg-soft">{refused ? t("alertsOff") : t("alertsOn")}</p>
+        </>
+      ) : (
+        <p className="mt-4 mb-0 text-lg text-fg-soft">{t("noServices")}</p>
+      )}
+      <div className="mt-8 flex flex-wrap gap-3">
+        <ButtonLink href="/espace/profil">{t("toProfile")}</ButtonLink>
+        <Button type="button" variant="quiet" onClick={onEdit}>
+          {t("edit")}
+        </Button>
+      </div>
+    </div>
+  );
+}

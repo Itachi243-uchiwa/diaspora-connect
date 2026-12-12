@@ -1,11 +1,11 @@
 "use client";
 
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { useState, type FormEvent } from "react";
 import { Button } from "@/components/ui/button";
 import { Field } from "@/components/ui/field";
+import { apiPost } from "@/lib/api/client";
 
-const API_URL = process.env.NEXT_PUBLIC_API_URL;
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 type Values = { name: string; email: string; subject: string; message: string };
@@ -17,8 +17,9 @@ type Errors = Partial<Record<keyof Values, string>>;
  */
 export function ContactForm() {
   const t = useTranslations("Contact.form");
+  const locale = useLocale();
   const [errors, setErrors] = useState<Errors>({});
-  const [state, setState] = useState<"idle" | "sending" | "sent" | "failed">("idle");
+  const [state, setState] = useState<"idle" | "sending" | "sent" | "failed" | "limited">("idle");
 
   function validate(values: Values): Errors {
     const found: Errors = {};
@@ -45,18 +46,13 @@ export function ContactForm() {
       return;
     }
     setState("sending");
-    try {
-      const response = API_URL
-        ? await fetch(`${API_URL}/v1/contact`, {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ ...values, website: String(data.get("website") ?? "") }),
-          })
-        : null;
-      setState(response?.ok ? "sent" : "failed");
-    } catch {
-      setState("failed");
-    }
+    const result = await apiPost(
+      "/v1/contact-messages",
+      { ...values, website: String(data.get("website") ?? "") },
+      locale,
+    );
+    if (result.ok) setState("sent");
+    else setState(result.error.status === 429 ? "limited" : "failed");
   }
 
   if (state === "sent") {
@@ -110,9 +106,9 @@ export function ContactForm() {
         <Button type="submit" disabled={state === "sending"}>
           {state === "sending" ? t("sending") : t("submit")}
         </Button>
-        {state === "failed" ? (
+        {state === "failed" || state === "limited" ? (
           <p role="alert" className="m-0 text-sm text-fg-soft">
-            {t("failed")}
+            {t(state)}
           </p>
         ) : null}
       </div>
