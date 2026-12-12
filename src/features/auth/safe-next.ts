@@ -1,8 +1,18 @@
 /**
- * Page demandée avant la connexion (?suivant=…). Seul un chemin interne est suivi : jamais une
- * autre origine (« //exemple.com », « https:… »), pour ne pas offrir de redirection ouverte.
+ * Page demandée avant la connexion (?suivant=…). Seul un chemin du site est suivi, jamais une
+ * autre origine : pas de redirection ouverte.
+ *
+ * La valeur est résolue par le parseur d'URL du navigateur, celui-là même qui suivra la
+ * redirection : « /\t/exemple.com » ou « /\exemple.com », qu'une comparaison de chaînes laisserait
+ * passer, sont ramenés à leur vraie origine et refusés.
  */
 export function safeNext(value: string | null, fallback = "/espace"): string {
-  if (!value || !value.startsWith("/") || value.startsWith("//") || value.startsWith("/\\")) return fallback;
-  return value;
+  if (!value || !value.startsWith("/") || /[\\\u0000-\u001f\u007f]/.test(value)) return fallback;
+  try {
+    const url = new URL(value, window.location.origin);
+    if (url.origin !== window.location.origin) return fallback;
+    return `${url.pathname}${url.search}${url.hash}`;
+  } catch {
+    return fallback;
+  }
 }
