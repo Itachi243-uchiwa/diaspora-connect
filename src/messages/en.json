@@ -79,27 +79,28 @@
     "event": {
       "kicker": "Event",
       "title": "Pitch ton projet, the grand prize for young Congolese entrepreneurs",
-      "body": "Launched by the Ministry of Youth and Patriotic Awakening, the contest opened to 18–35 year-olds across all 26 provinces. After the selection rounds, the grand final takes place at the Centre culturel de Kinshasa.",
+      "body": "Launched by the Ministry of Youth and Patriotic Awakening, the contest opened to 18–35 year-olds across all 26 provinces. After the selection rounds, the grand final was held in Kinshasa, attended by the President of the Republic.",
       "date": "Saturday 12 December 2026",
-      "place": "Centre culturel de Kinshasa",
-      "countdownFuture": "{days, plural, =1 {Tomorrow} other {In # days}}",
-      "countdownToday": "Today",
-      "countdownPast": "The final took place on 12 December",
+      "place": "Centre culturel et artistique des pays d'Afrique centrale, Kinshasa",
       "stats": {
         "applicants": "applications in one week",
         "provinces": "provinces represented",
         "prize": "for the grand prize",
         "funded": "projects funded"
       },
-      "cta": "Follow the contest",
+      "cta": "Visit the contest website",
       "source": "Figures: Ministry of Youth and Patriotic Awakening, October 2026.",
       "logoAlt": "Pitch ton projet",
-      "finalistsTitle": "The six grand-final finalists",
+      "finalistsTitle": "The five other finalists",
       "finalistsNote": "194 semi-final winners awarded. Source: pitchtonprojet.com",
-      "banner": "Pitch ton projet grand final, Saturday 12 December in Kinshasa.",
-      "bannerCta": "Meet the finalists",
+      "banner": "Noellie Matondo Kuanzambi wins the Pitch ton projet grand prize.",
+      "bannerCta": "See the result",
       "pageTitle": "Events",
-      "pageLead": "Where young Congolese meet, at home and across the diaspora."
+      "pageLead": "Where young Congolese meet, at home and across the diaspora.",
+      "winnerLabel": "Winner of the 2026 Pitch ton projet grand prize",
+      "winnerBody": "A finalist from {province}, she wins 100,000 dollars and a new vehicle.",
+      "winnerAlt": "Portrait of {name}",
+      "winnerSource": "Read the RTNC announcement (in French)"
     },
     "journeys": {
       "title": "Say what you want to do. The platform takes you to the right place.",
@@ -297,7 +298,8 @@
     "faces": {
       "title": "They are already building tomorrow's Congo.",
       "cta": "Discover Pitch ton projet",
-      "finalist": "Pitch ton projet finalist"
+      "finalist": "Pitch ton projet finalist",
+      "winner": "Pitch ton projet grand prize winner"
     },
     "ministry": {
       "kicker": "A public initiative",

@@ -3,10 +3,11 @@
 import Image from "next/image";
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
-import { FINALISTS } from "./event-spotlight";
+import { cn } from "@/lib/cn";
+import { FINALISTS, WINNER } from "./event-spotlight";
 
 /**
- * Des visages, enfin : les finalistes de Pitch ton projet,  en grille.
+ * Des visages, enfin : la lauréate et les finalistes de Pitch ton projet, en grille.
  * Ce sont de vraies personnes, nommées, liées à la page Événements.
  */
 export function FacesRibbon() {
@@ -26,10 +27,15 @@ export function FacesRibbon() {
         </Link>
       </div>
       <ul className="m-0 container-page mt-14 grid list-none grid-cols-2 gap-5 sm:grid-cols-3 lg:grid-cols-6">
-        {FINALISTS.map((finalist) => (
+        {[WINNER, ...FINALISTS].map((finalist) => (
           <li key={finalist.file}>
             <figure className="group m-0">
-              <div className="relative aspect-[3/4] overflow-hidden rounded-[22px] bg-sunken">
+              <div
+                className={cn(
+                  "relative aspect-[3/4] overflow-hidden rounded-[22px] bg-sunken",
+                  finalist.file === WINNER.file && "ring-3 ring-gold",
+                )}
+              >
                 <Image
                   src={`/images/pitch/${finalist.file}-portrait.jpg`}
                   alt=""
@@ -41,7 +47,7 @@ export function FacesRibbon() {
               <figcaption className="mt-4">
                 <span className="block font-display text-xl">{finalist.name}</span>
                 <span className="mt-1 block text-sm text-fg-soft">
-                  {t("finalist")}, {finalist.province}
+                  {t(finalist.file === WINNER.file ? "winner" : "finalist")}, {finalist.province}
                 </span>
               </figcaption>
             </figure>

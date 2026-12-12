@@ -15,7 +15,12 @@ export function NavLinks({ orientation = "horizontal", onNavigate }: NavLinksPro
   const pathname = usePathname();
 
   return (
-    <ul className={cn("m-0 flex list-none p-0", orientation === "horizontal" ? "gap-6" : "flex-col gap-1")}>
+    <ul
+      className={cn(
+        "m-0 flex list-none p-0",
+        orientation === "horizontal" ? "gap-4 min-[1400px]:gap-6" : "flex-col gap-1",
+      )}
+    >
       {NAV_ITEMS.map((item) => {
         const active = isActive(pathname, item.href);
         return (

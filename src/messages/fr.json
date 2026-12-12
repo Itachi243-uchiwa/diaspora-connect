@@ -79,27 +79,28 @@
     "event": {
       "kicker": "Événement",
       "title": "Pitch ton projet, le grand prix des jeunes entrepreneurs congolais",
-      "body": "Lancé par le ministère de la Jeunesse et de l'Éveil patriotique, le concours a ouvert ses inscriptions aux 18–35 ans des 26 provinces. Après les phases de sélection, la grande finale se joue au Centre culturel de Kinshasa.",
+      "body": "Lancé par le ministère de la Jeunesse et de l'Éveil patriotique, le concours a ouvert ses inscriptions aux 18–35 ans des 26 provinces. Après les phases de sélection, la grande finale s'est tenue à Kinshasa, en présence du président de la République.",
       "date": "Samedi 12 décembre 2026",
-      "place": "Centre culturel de Kinshasa",
-      "countdownFuture": "{days, plural, =1 {Demain} other {Dans # jours}}",
-      "countdownToday": "Aujourd'hui",
-      "countdownPast": "La finale s'est tenue le 12 décembre",
+      "place": "Centre culturel et artistique des pays d'Afrique centrale, Kinshasa",
       "stats": {
         "applicants": "candidatures en une semaine",
         "provinces": "provinces représentées",
         "prize": "pour le grand prix",
         "funded": "projets financés"
       },
-      "cta": "Suivre le concours",
+      "cta": "Voir le site du concours",
       "source": "Chiffres : ministère de la Jeunesse et de l'Éveil patriotique, octobre 2026.",
       "logoAlt": "Pitch ton projet",
-      "finalistsTitle": "Les six finalistes de la grande finale",
+      "finalistsTitle": "Les cinq autres finalistes",
       "finalistsNote": "194 lauréats récompensés en demi-finale. Source : pitchtonprojet.com",
-      "banner": "Grande finale de Pitch ton projet, samedi 12 décembre à Kinshasa.",
-      "bannerCta": "Voir les finalistes",
+      "banner": "Noellie Matondo Kuanzambi remporte le grand prix Pitch ton projet.",
+      "bannerCta": "Voir le résultat",
       "pageTitle": "Événements",
-      "pageLead": "Les rendez-vous de la jeunesse congolaise, au pays et dans la diaspora."
+      "pageLead": "Les rendez-vous de la jeunesse congolaise, au pays et dans la diaspora.",
+      "winnerLabel": "Lauréate du grand prix Pitch ton projet 2026",
+      "winnerBody": "Finaliste du {province}, elle remporte 100 000 dollars et un véhicule neuf.",
+      "winnerAlt": "Portrait de {name}",
+      "winnerSource": "Lire l'annonce de la RTNC"
     },
     "journeys": {
       "title": "Dites ce que vous voulez faire. La plateforme vous emmène au bon endroit.",
@@ -297,7 +298,8 @@
     "faces": {
       "title": "Ils bâtissent déjà le Congo de demain.",
       "cta": "Découvrir Pitch ton projet",
-      "finalist": "Finaliste Pitch ton projet"
+      "finalist": "Finaliste Pitch ton projet",
+      "winner": "Lauréate du grand prix Pitch ton projet"
     },
     "ministry": {
       "kicker": "Une initiative publique",

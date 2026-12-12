@@ -4,8 +4,8 @@ import { useTranslations } from "next-intl";
 import { useSyncExternalStore } from "react";
 import { Link } from "@/i18n/navigation";
 
-// Le bandeau s'efface de lui-même le lendemain de la finale (13 décembre 2026, 0 h à Kinshasa).
-const EXPIRES = Date.UTC(2026, 11, 12, 23, 0, 0);
+// Le résultat reste à l'accueil une semaine (jusqu'au 20 décembre 2026, 0 h à Kinshasa).
+const EXPIRES = Date.UTC(2026, 11, 19, 23, 0, 0);
 
 const subscribe = () => () => {};
 
