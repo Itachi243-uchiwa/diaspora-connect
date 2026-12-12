@@ -85,9 +85,12 @@ function IdCard({
  *
  * Sur grand écran, la section reste épinglée le temps du défilement : la carte pivote jusqu'à
  * se présenter de face, et les étapes s'allument une à une — c'est une vraie séquence.
+ *
+ * `intro` : la section ouvre la page Diaspora ID et en porte le titre.
  */
-export function DiasporaIdSection() {
+export function DiasporaIdSection({ intro }: { intro?: { title: string; lead: string } }) {
   const t = useTranslations("Home.id");
+  const Title = intro ? "h1" : "h2";
   const section = useRef<HTMLElement>(null);
   const card = useRef<HTMLDivElement>(null);
   const sheen = useRef<HTMLDivElement>(null);
@@ -120,18 +123,27 @@ export function DiasporaIdSection() {
   }, []);
 
   return (
-    <section ref={section} aria-labelledby="diaspora-id-titre" className="relative lg:h-[160vh]">
-      <div className="container-page grid items-center gap-16 py-28 lg:sticky lg:top-0 lg:h-svh lg:grid-cols-2 lg:py-0">
+    <section
+      ref={section}
+      aria-labelledby="diaspora-id-titre"
+      className="relative lg:h-[160vh] motion-reduce:lg:h-auto"
+    >
+      <div
+        className={cn(
+          "container-page grid items-center gap-16 lg:sticky lg:top-0 lg:h-svh lg:grid-cols-2 lg:py-0",
+          intro ? "py-14" : "py-28",
+        )}
+      >
         <div>
           <p className="m-0 text-sm text-accent">{t("kicker")}</p>
-          <h2
-            data-reveal="rise"
+          <Title
+            data-reveal={intro ? undefined : "rise"}
             id="diaspora-id-titre"
             className="mt-5 max-w-[16ch] text-[clamp(2rem,3.6vw,3.4rem)] leading-[1.08]"
           >
-            {t("title")}
-          </h2>
-          <p className="mt-6 max-w-[46ch] leading-relaxed text-fg-soft">{t("lead")}</p>
+            {intro?.title ?? t("title")}
+          </Title>
+          <p className="mt-6 max-w-[46ch] leading-relaxed text-fg-soft">{intro?.lead ?? t("lead")}</p>
 
           <ol className="m-0 mt-10 list-none space-y-6 p-0">
             {STEPS.map((key, index) => {

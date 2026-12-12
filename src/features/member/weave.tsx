@@ -4,7 +4,7 @@ import { useTranslations } from "next-intl";
 import type { CSSProperties } from "react";
 import { Link } from "@/i18n/navigation";
 import { cn } from "@/lib/cn";
-import { Icon, iconFor } from "./icons";
+import { Icon, iconFor } from "@/components/ui/icons";
 import { itemHref, type Profile } from "./types";
 
 /**

@@ -3,7 +3,7 @@ import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { BrandMark } from "./brand-mark";
 import { DotBand } from "./dot-band";
-import { NAV_ITEMS } from "./nav-items";
+import { SITE_ITEMS } from "./nav-items";
 import { DrcFlag } from "@/components/brand/drc-flag";
 
 // Pages légales (FE-B07) : accessibles depuis toutes les pages.
@@ -41,7 +41,7 @@ export async function Footer() {
   return (
     <footer className="border-t border-line bg-sunken text-fg-soft">
       <DotBand />
-      <div className="container-page grid gap-14 py-20 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
+      <div className="container-page grid gap-14 py-20 sm:grid-cols-2 lg:grid-cols-[1.6fr_1fr_1fr_auto]">
         <div className="max-w-sm">
           <div className="flex items-center gap-4 text-fg">
             <BrandMark size={56} />
@@ -61,7 +61,7 @@ export async function Footer() {
         <nav aria-label={t("siteLabel")}>
           <h2 className="m-0 font-sans text-sm font-semibold tracking-normal text-fg">{t("site")}</h2>
           <ul className="m-0 mt-5 flex list-none flex-col gap-3 p-0">
-            {NAV_ITEMS.map((item) => (
+            {SITE_ITEMS.map((item) => (
               <li key={item.href}>
                 <Link href={item.href} className="text-sm no-underline transition-colors hover:text-fg">
                   {nav(item.key)}
@@ -84,28 +84,25 @@ export async function Footer() {
           </ul>
         </nav>
 
-        <div>
-          <h2 className="m-0 font-sans text-sm font-semibold tracking-normal text-fg">{t("follow")}</h2>
-          <ul className="m-0 mt-5 flex list-none flex-col gap-3 p-0">
-            {SOCIAL_LINKS.map((link) => (
-              <li key={link.name}>
-                <a
-                  href={link.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-sm no-underline transition-colors hover:text-fg"
-                >
-                  {link.name}
-                </a>
-              </li>
-            ))}
-            <li>
-              <Link href="/contact" className="text-sm text-accent no-underline hover:underline">
-                {t("write")}
-              </Link>
-            </li>
-          </ul>
-        </div>
+        {SOCIAL_LINKS.length > 0 ? (
+          <div>
+            <h2 className="m-0 font-sans text-sm font-semibold tracking-normal text-fg">{t("follow")}</h2>
+            <ul className="m-0 mt-5 flex list-none flex-col gap-3 p-0">
+              {SOCIAL_LINKS.map((link) => (
+                <li key={link.name}>
+                  <a
+                    href={link.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-sm no-underline transition-colors hover:text-fg"
+                  >
+                    {link.name}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ) : null}
       </div>
       <div className="border-t border-line">
         <p className="m-0 container-page py-6 text-xs">{t("copyright", { year: await copyrightYear() })}</p>

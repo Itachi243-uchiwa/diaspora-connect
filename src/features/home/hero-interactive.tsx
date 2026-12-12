@@ -72,7 +72,7 @@ export function HeroInteractive({ children }: { children: ReactNode }) {
 
   return (
     <>
-      <div className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[min(100svh,960px)] opacity-35 lg:left-[47%] lg:opacity-100">
+      <div className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[min(100svh,960px)] opacity-20 lg:left-[47%] lg:opacity-100">
         <div className="absolute inset-0 translate-y-[30%] scale-[1.2] lg:translate-x-[7%] lg:translate-y-0 lg:scale-100">
           <GlobeStage focus={touched && cityIndex >= 0 ? cityIndex : null} />
         </div>

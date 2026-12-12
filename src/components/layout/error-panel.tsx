@@ -14,8 +14,9 @@ export function ErrorPanel({
   actions: ReactNode;
 }) {
   return (
-    <section className="bg-navy-900 text-white">
-      <div className="mx-auto flex min-h-[60vh] max-w-[1180px] flex-col justify-center px-4 py-20 sm:px-7">
+    <section className="dark relative bg-navy-900 text-white">
+      <div aria-hidden="true" className="absolute inset-0 bg-kuba opacity-[0.09]" />
+      <div className="relative mx-auto flex min-h-[60vh] max-w-[1240px] flex-col justify-center px-5 py-20 sm:px-8">
         <Eyebrow>{code}</Eyebrow>
         <h1 className="mt-4 text-[clamp(30px,4vw,48px)] leading-tight font-normal">{title}</h1>
         <p className="mt-4 max-w-lg text-fg-soft">{body}</p>

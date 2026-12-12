@@ -18,6 +18,7 @@ export const PUBLIC_PATHS = [
   "/ecosysteme",
   "/diaspora-id",
   "/evenements",
+  "/evenements/pitch-ton-projet",
   "/contact",
   "/mentions-legales",
   "/confidentialite",

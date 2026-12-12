@@ -1,6 +1,12 @@
+import { Icon, Losange } from "@/components/ui/icons";
 import { getTranslations } from "next-intl/server";
 
-const PILLARS = ["identity", "guidance", "opportunities", "network"] as const;
+const PILLARS = [
+  { key: "identity", icon: "card" },
+  { key: "guidance", icon: "compass" },
+  { key: "opportunities", icon: "bulb" },
+  { key: "network", icon: "people" },
+] as const;
 
 /** FE-B02 — pourquoi : le constat de départ, en trois manques. */
 export async function Why() {
@@ -47,14 +53,16 @@ export async function Pillars() {
           {t("title")}
         </h2>
         <ul className="m-0 mt-16 grid list-none gap-px overflow-hidden rounded-[28px] bg-line p-0 sm:grid-cols-2 lg:grid-cols-4">
-          {PILLARS.map((key, index) => (
+          {PILLARS.map(({ key, icon }, index) => (
             <li
               key={key}
               data-reveal="rise"
               style={{ "--delay": `${index * 110}ms` } as React.CSSProperties}
-              className="flex min-h-72 flex-col justify-between gap-10 bg-canvas p-8"
+              className="flex flex-col gap-8 bg-canvas p-8 lg:pb-14"
             >
-              <span className="h-px w-10 bg-gold" aria-hidden="true" />
+              <Losange active className="size-14">
+                <Icon name={icon} />
+              </Losange>
               <div>
                 <h3 className="m-0 text-2xl font-normal">{t(`items.${key}.name`)}</h3>
                 <p className="mt-3 mb-0 text-[15px] leading-relaxed text-fg-soft">{t(`items.${key}.body`)}</p>

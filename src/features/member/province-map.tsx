@@ -3,7 +3,7 @@
 import { useTranslations } from "next-intl";
 import { useState } from "react";
 import { cn } from "@/lib/cn";
-import { Icon } from "./icons";
+import { Icon } from "@/components/ui/icons";
 import type { Question } from "./types";
 
 /**

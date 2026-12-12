@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { PageIntro } from "@/components/layout/page-intro";
-import { EventSpotlight } from "@/features/home/event-spotlight";
+import { PitchCard } from "@/features/events/pitch-sections";
 import type { Locale } from "@/i18n/routing";
 import { pageMetadata } from "@/lib/seo/metadata";
 
@@ -22,9 +22,9 @@ export default async function EventsPage({ params }: PageProps<"/[locale]/evenem
   const t = await getTranslations("Home.event");
   return (
     <>
-      <PageIntro kicker={t("pageTitle")} title={t("title")} lead={t("pageLead")} />
-      <div className="pb-24">
-        <EventSpotlight />
+      <PageIntro title={t("pageTitle")} lead={t("pageLead")} />
+      <div className="container-page pb-28">
+        <PitchCard />
       </div>
     </>
   );

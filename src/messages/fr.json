@@ -14,7 +14,7 @@
     "label": "Navigation principale",
     "home": "Accueil",
     "about": "À propos",
-    "ecosystem": "L'écosystème",
+    "ecosystem": "Les services",
     "diasporaId": "Diaspora ID",
     "contact": "Contact",
     "login": "Se connecter",
@@ -39,7 +39,6 @@
     "siteLabel": "Le site",
     "legal": "Informations légales",
     "follow": "Nous suivre",
-    "write": "Nous écrire",
     "country": "République démocratique du Congo"
   },
   "Home": {
@@ -77,30 +76,10 @@
       }
     },
     "event": {
-      "kicker": "Événement",
-      "title": "Pitch ton projet, le grand prix des jeunes entrepreneurs congolais",
-      "body": "Lancé par le ministère de la Jeunesse et de l'Éveil patriotique, le concours a ouvert ses inscriptions aux 18–35 ans des 26 provinces. Après les phases de sélection, la grande finale s'est tenue à Kinshasa, en présence du président de la République.",
-      "date": "Samedi 12 décembre 2026",
-      "place": "Centre culturel et artistique des pays d'Afrique centrale, Kinshasa",
-      "stats": {
-        "applicants": "candidatures en une semaine",
-        "provinces": "provinces représentées",
-        "prize": "pour le grand prix",
-        "funded": "projets financés"
-      },
-      "cta": "Voir le site du concours",
-      "source": "Chiffres : ministère de la Jeunesse et de l'Éveil patriotique, octobre 2026.",
-      "logoAlt": "Pitch ton projet",
-      "finalistsTitle": "Les cinq autres finalistes",
-      "finalistsNote": "194 lauréats récompensés en demi-finale. Source : pitchtonprojet.com",
       "banner": "Noellie Matondo Kuanzambi remporte le grand prix Pitch ton projet.",
       "bannerCta": "Voir le résultat",
       "pageTitle": "Événements",
-      "pageLead": "Les rendez-vous de la jeunesse congolaise, au pays et dans la diaspora.",
-      "winnerLabel": "Lauréate du grand prix Pitch ton projet 2026",
-      "winnerBody": "Finaliste du {province}, elle remporte 100 000 dollars et un véhicule neuf.",
-      "winnerAlt": "Portrait de {name}",
-      "winnerSource": "Lire l'annonce de la RTNC"
+      "pageLead": "Les rendez-vous de la jeunesse congolaise, au pays et dans la diaspora."
     },
     "journeys": {
       "title": "Dites ce que vous voulez faire. La plateforme vous emmène au bon endroit.",
@@ -167,7 +146,7 @@
       "notId": "Un identifiant de compte, pas une pièce d'identité. Le Diaspora ID ne remplace aucun document officiel."
     },
     "ecosystem": {
-      "kicker": "L'écosystème",
+      "kicker": "Les services",
       "title": "Votez pour le prochain service.",
       "lead": "Onze services ouvriront avec votre Diaspora ID. Dites-nous lesquels vous attendez : les plus demandés ouvrent en premier.",
       "soon": "À venir",
@@ -384,6 +363,77 @@
       "caption": "Réponse réelle de l'API pour le scope profile.basic. Un champ non autorisé est absent, jamais vide."
     }
   },
+  "Pitch": {
+    "title": "Pitch ton projet : grand prix 2026",
+    "description": "Le concours national des jeunes entrepreneurs congolais : la lauréate, le déroulé, le palmarès et les finalistes de l'édition 2026.",
+    "lead": "Le concours du ministère de la Jeunesse et de l'Éveil patriotique ouvre le financement aux entrepreneurs de 18 à 35 ans, dans les 26 provinces du pays.",
+    "card": {
+      "date": "Samedi 12 décembre 2026, Kinshasa",
+      "body": "Plus de 20 800 candidatures, 200 projets retenus, six finalistes. {name} remporte le grand prix.",
+      "cta": "Revivre l'événement"
+    },
+    "winner": {
+      "label": "Lauréate du grand prix",
+      "alt": "Portrait de {name}",
+      "body": "Finaliste du {province}, elle a convaincu le jury par la pertinence, la viabilité et l'impact de son projet.",
+      "prize": "100 000 dollars",
+      "vehicle": "Un véhicule neuf"
+    },
+    "steps": {
+      "title": "Deux mois, quatre étapes",
+      "items": {
+        "launch": {
+          "date": "12 octobre 2026",
+          "name": "Le lancement",
+          "body": "Le ministère ouvre le concours, dans la suite du village des opportunités organisé à Kinshasa et à Lubumbashi."
+        },
+        "applications": {
+          "date": "Du 12 au 21 octobre",
+          "name": "Les candidatures",
+          "body": "Plus de 20 800 jeunes de 18 à 35 ans déposent un projet, depuis les 26 provinces."
+        },
+        "semifinal": {
+          "date": "Avant la finale",
+          "name": "La demi-finale",
+          "body": "200 projets sont retenus : 194 gagnants, et six finalistes qui se préparent pour le dernier tour."
+        },
+        "final": {
+          "date": "12 décembre 2026",
+          "name": "La grande finale",
+          "body": "Au Centre culturel et artistique des pays d'Afrique centrale, les six finalistes défendent leur projet devant le jury et le président de la République."
+        }
+      }
+    },
+    "prizes": {
+      "title": "200 projets au palmarès",
+      "lead": "Un losange par projet. Les montants sont ceux de la liste officielle, en francs congolais.",
+      "amount": "{amount} FC",
+      "winners": "{count, plural, =1 {1 lauréate} other {# lauréats}}",
+      "grand": {
+        "name": "Le grand prix",
+        "detail": "100 000 dollars et un véhicule neuf"
+      },
+      "finalists": {
+        "name": "Les finalistes",
+        "detail": "Arrivés jusqu'à la grande finale",
+        "count": "{count, plural, =1 {1 finaliste} other {# finalistes}}"
+      }
+    },
+    "finalists": {
+      "title": "Les cinq autres finalistes",
+      "lead": "Ils ont défendu leur projet jusqu'au dernier tour, à Kinshasa."
+    },
+    "sources": {
+      "title": "Sources",
+      "site": "Voir le site du concours",
+      "items": {
+        "winner": "La victoire de Noellie Matondo Kuanzambi (RTNC, 12 décembre 2026)",
+        "final": "Le récit de la grande finale (RTNC, 12 décembre 2026)",
+        "list": "La liste officielle des gagnants (PDF, ministère de la Jeunesse)",
+        "launch": "Le lancement du concours (ACP, 12 octobre 2026)"
+      }
+    }
+  },
   "Placeholder": {
     "eyebrow": "Bientôt",
     "body": "Cette page est en cours de rédaction."
@@ -461,10 +511,11 @@
       "body": "Diaspora Connect est porté par l'Ambassade de la Jeunesse RDC, sous l'impulsion du ministère de la Jeunesse et de l'Éveil patriotique.",
       "data": "Vos données servent à vous orienter et à vous connecter, jamais à autre chose. Vous pouvez à tout moment les consulter, les exporter ou supprimer votre compte.",
       "imageAlt": "Une jeune femme consulte son téléphone."
-    }
+    },
+    "photoCredit": "Boulevard du 30 Juin, Kinshasa. Photo MONUSCO / Myriam Asmani, CC BY-SA 2.0"
   },
   "EcosystemPage": {
-    "kicker": "L'écosystème",
+    "kicker": "Les services",
     "title": "Onze services, une seule connexion.",
     "lead": "Chaque service ouvre avec votre Diaspora ID, sans nouveau compte à créer. Choisissez ceux qui vous concernent : nous ouvrons d'abord les plus attendus."
   },
@@ -907,8 +958,7 @@
       "card": "Ma carte",
       "questionnaire": "Mes objectifs",
       "signOut": "Se déconnecter",
-      "signOutError": "La déconnexion a échoué. Réessayez.",
-      "site": "Page d'accueil du site"
+      "signOutError": "La déconnexion a échoué. Réessayez."
     },
     "dashboard": {
       "hello": "Bonjour, {name}.",

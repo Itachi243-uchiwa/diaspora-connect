@@ -3,7 +3,7 @@
 import { useTranslations } from "next-intl";
 import { Link, usePathname } from "@/i18n/navigation";
 import { cn } from "@/lib/cn";
-import { isActive, NAV_ITEMS } from "./nav-items";
+import { HEADER_ITEMS, isActive, SITE_ITEMS } from "./nav-items";
 
 type NavLinksProps = {
   orientation?: "horizontal" | "vertical";
@@ -15,13 +15,8 @@ export function NavLinks({ orientation = "horizontal", onNavigate }: NavLinksPro
   const pathname = usePathname();
 
   return (
-    <ul
-      className={cn(
-        "m-0 flex list-none p-0",
-        orientation === "horizontal" ? "gap-4 min-[1400px]:gap-6" : "flex-col gap-1",
-      )}
-    >
-      {NAV_ITEMS.map((item) => {
+    <ul className={cn("m-0 flex list-none p-0", orientation === "horizontal" ? "gap-5" : "flex-col gap-1")}>
+      {(orientation === "horizontal" ? HEADER_ITEMS : SITE_ITEMS).map((item) => {
         const active = isActive(pathname, item.href);
         return (
           <li key={item.href}>

@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { useTranslations } from "next-intl";
 import { cn } from "@/lib/cn";
-import { Icon, iconFor, type IconName } from "./icons";
+import { Icon, iconFor, type IconName } from "@/components/ui/icons";
 import type { Answer, Question } from "./types";
 
 const KINSHASA = "/images/kinshasa-boulevard-30-juin.jpg";

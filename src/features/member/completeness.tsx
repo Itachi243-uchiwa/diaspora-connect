@@ -3,7 +3,7 @@
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import { ButtonLink } from "@/components/ui/button";
-import { Icon, iconFor } from "./icons";
+import { Icon, iconFor } from "@/components/ui/icons";
 import { itemHref, type Profile } from "./types";
 import { Weave } from "./weave";
 

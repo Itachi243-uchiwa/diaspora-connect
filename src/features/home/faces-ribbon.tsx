@@ -4,7 +4,7 @@ import Image from "next/image";
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import { cn } from "@/lib/cn";
-import { FINALISTS, WINNER } from "./event-spotlight";
+import { FINALISTS, PITCH_PATH, WINNER } from "@/features/events/pitch";
 
 /**
  * Des visages, enfin : la lauréate et les finalistes de Pitch ton projet, en grille.
@@ -22,7 +22,7 @@ export function FacesRibbon() {
         >
           {t("title")}
         </h2>
-        <Link href="/evenements" className="text-sm text-accent underline-offset-4 hover:underline">
+        <Link href={PITCH_PATH} className="text-sm text-accent underline-offset-4 hover:underline">
           {t("cta")}
         </Link>
       </div>

@@ -19,7 +19,7 @@ export async function Hero() {
           <span lang="ln" className="font-display text-base text-accent italic">
             {t("welcome")}
           </span>
-          <span className="text-fg-soft"> {t("welcomeGloss")}</span>
+          <span className="ml-2 text-fg-soft">{t("welcomeGloss")}</span>
         </p>
         <h1 aria-label={t("title")} className="mt-6 text-[clamp(2.6rem,4.6vw,4.2rem)] leading-[1.02]">
           {lines.map((line, index) => (

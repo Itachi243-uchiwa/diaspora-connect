@@ -14,7 +14,7 @@
     "label": "Main navigation",
     "home": "Home",
     "about": "About",
-    "ecosystem": "The ecosystem",
+    "ecosystem": "Services",
     "diasporaId": "Diaspora ID",
     "contact": "Contact",
     "login": "Sign in",
@@ -39,7 +39,6 @@
     "siteLabel": "The site",
     "legal": "Legal information",
     "follow": "Follow us",
-    "write": "Write to us",
     "country": "Democratic Republic of the Congo"
   },
   "Home": {
@@ -77,30 +76,10 @@
       }
     },
     "event": {
-      "kicker": "Event",
-      "title": "Pitch ton projet, the grand prize for young Congolese entrepreneurs",
-      "body": "Launched by the Ministry of Youth and Patriotic Awakening, the contest opened to 18–35 year-olds across all 26 provinces. After the selection rounds, the grand final was held in Kinshasa, attended by the President of the Republic.",
-      "date": "Saturday 12 December 2026",
-      "place": "Centre culturel et artistique des pays d'Afrique centrale, Kinshasa",
-      "stats": {
-        "applicants": "applications in one week",
-        "provinces": "provinces represented",
-        "prize": "for the grand prize",
-        "funded": "projects funded"
-      },
-      "cta": "Visit the contest website",
-      "source": "Figures: Ministry of Youth and Patriotic Awakening, October 2026.",
-      "logoAlt": "Pitch ton projet",
-      "finalistsTitle": "The five other finalists",
-      "finalistsNote": "194 semi-final winners awarded. Source: pitchtonprojet.com",
       "banner": "Noellie Matondo Kuanzambi wins the Pitch ton projet grand prize.",
       "bannerCta": "See the result",
       "pageTitle": "Events",
-      "pageLead": "Where young Congolese meet, at home and across the diaspora.",
-      "winnerLabel": "Winner of the 2026 Pitch ton projet grand prize",
-      "winnerBody": "A finalist from {province}, she wins 100,000 dollars and a new vehicle.",
-      "winnerAlt": "Portrait of {name}",
-      "winnerSource": "Read the RTNC announcement (in French)"
+      "pageLead": "Where young Congolese meet, at home and across the diaspora."
     },
     "journeys": {
       "title": "Say what you want to do. The platform takes you to the right place.",
@@ -167,7 +146,7 @@
       "notId": "An account identifier, not an identity document. The Diaspora ID does not replace any official document."
     },
     "ecosystem": {
-      "kicker": "The ecosystem",
+      "kicker": "Services",
       "title": "Vote for the next service.",
       "lead": "Eleven services will open with your Diaspora ID. Tell us which ones you are waiting for: the most requested open first.",
       "soon": "Coming soon",
@@ -384,6 +363,77 @@
       "caption": "Actual API response for the profile.basic scope. A field that was not allowed is absent, never empty."
     }
   },
+  "Pitch": {
+    "title": "Pitch ton projet: 2026 grand prize",
+    "description": "The national contest for young Congolese entrepreneurs: the winner, how it unfolded, the awards and the finalists of the 2026 edition.",
+    "lead": "The contest run by the Ministry of Youth and Patriotic Awakening opens up funding to entrepreneurs aged 18 to 35 in all 26 provinces.",
+    "card": {
+      "date": "Saturday 12 December 2026, Kinshasa",
+      "body": "More than 20,800 applications, 200 selected projects, six finalists. {name} wins the grand prize.",
+      "cta": "Relive the event"
+    },
+    "winner": {
+      "label": "Grand prize winner",
+      "alt": "Portrait of {name}",
+      "body": "A finalist from {province}, she won the jury over with the relevance, viability and impact of her project.",
+      "prize": "100,000 dollars",
+      "vehicle": "A new vehicle"
+    },
+    "steps": {
+      "title": "Two months, four stages",
+      "items": {
+        "launch": {
+          "date": "12 October 2026",
+          "name": "The launch",
+          "body": "The ministry opens the contest, following the opportunities village held in Kinshasa and Lubumbashi."
+        },
+        "applications": {
+          "date": "12 to 21 October",
+          "name": "Applications",
+          "body": "More than 20,800 people aged 18 to 35 submit a project, from all 26 provinces."
+        },
+        "semifinal": {
+          "date": "Before the final",
+          "name": "The semi-final",
+          "body": "200 projects are selected: 194 winners, and six finalists who prepare for the last round."
+        },
+        "final": {
+          "date": "12 December 2026",
+          "name": "The grand final",
+          "body": "At the Centre culturel et artistique des pays d'Afrique centrale, the six finalists defend their project before the jury and the President of the Republic."
+        }
+      }
+    },
+    "prizes": {
+      "title": "200 award-winning projects",
+      "lead": "One diamond per project. Amounts come from the official list, in Congolese francs.",
+      "amount": "{amount} FC",
+      "winners": "{count, plural, =1 {1 winner} other {# winners}}",
+      "grand": {
+        "name": "The grand prize",
+        "detail": "100,000 dollars and a new vehicle"
+      },
+      "finalists": {
+        "name": "The finalists",
+        "detail": "Reached the grand final",
+        "count": "{count, plural, =1 {1 finalist} other {# finalists}}"
+      }
+    },
+    "finalists": {
+      "title": "The five other finalists",
+      "lead": "They defended their project all the way to the last round, in Kinshasa."
+    },
+    "sources": {
+      "title": "Sources",
+      "site": "Visit the contest website",
+      "items": {
+        "winner": "Noellie Matondo Kuanzambi's win (RTNC, 12 December 2026, in French)",
+        "final": "The story of the grand final (RTNC, 12 December 2026, in French)",
+        "list": "The official list of winners (PDF, Ministry of Youth, in French)",
+        "launch": "The launch of the contest (ACP, 12 October 2026, in French)"
+      }
+    }
+  },
   "Placeholder": {
     "eyebrow": "Coming soon",
     "body": "This page is being written."
@@ -461,10 +511,11 @@
       "body": "Diaspora Connect is run by the DRC Youth Embassy, under the Ministry of Youth and Patriotic Awakening.",
       "data": "Your data is used to guide and connect you, never for anything else. You can view it, export it or delete your account at any time.",
       "imageAlt": "A young woman looks at her phone."
-    }
+    },
+    "photoCredit": "Boulevard du 30 Juin, Kinshasa. Photo MONUSCO / Myriam Asmani, CC BY-SA 2.0"
   },
   "EcosystemPage": {
-    "kicker": "The ecosystem",
+    "kicker": "Services",
     "title": "Eleven services, one sign-in.",
     "lead": "Each service opens with your Diaspora ID, with no new account to create. Pick the ones that matter to you: we open the most awaited first."
   },
@@ -905,8 +956,7 @@
       "card": "My card",
       "questionnaire": "My goals",
       "signOut": "Sign out",
-      "signOutError": "Sign-out failed. Try again.",
-      "site": "Site home page"
+      "signOutError": "Sign-out failed. Try again."
     },
     "dashboard": {
       "hello": "Hello, {name}.",

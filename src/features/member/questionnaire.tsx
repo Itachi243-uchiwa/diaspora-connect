@@ -7,7 +7,7 @@ import { signupStore } from "@/features/signup/signup-store";
 import { apiPut } from "@/lib/api/client";
 import { cn } from "@/lib/cn";
 import { CountryPicker } from "./country-picker";
-import { Icon, iconFor, Losange } from "./icons";
+import { Icon, iconFor, Losange } from "@/components/ui/icons";
 import { Loading } from "./loading";
 import { ProvinceMap } from "./province-map";
 import { buildTrip, RouteStrip, TravelPass } from "./trip";

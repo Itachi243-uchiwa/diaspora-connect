@@ -7,7 +7,7 @@ import { Field } from "@/components/ui/field";
 import { countryOptions } from "@/features/signup/countries";
 import { apiPatch } from "@/lib/api/client";
 import { cn } from "@/lib/cn";
-import { Icon, iconFor, Losange, type IconName } from "./icons";
+import { Icon, iconFor, Losange, type IconName } from "@/components/ui/icons";
 import { Loading } from "./loading";
 import { PhotoEditor } from "./photo-editor";
 import { photoUrl, type Profile, type ProfileItem } from "./types";

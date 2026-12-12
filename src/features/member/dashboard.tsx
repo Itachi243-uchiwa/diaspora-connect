@@ -6,7 +6,7 @@ import { ButtonLink } from "@/components/ui/button";
 import { Link } from "@/i18n/navigation";
 import { CardPreview } from "./card-preview";
 import { Completeness } from "./completeness";
-import { Icon, iconFor, Losange } from "./icons";
+import { Icon, iconFor, Losange } from "@/components/ui/icons";
 import { Loading } from "./loading";
 import { Place, Route } from "./trip";
 import type { Card, Profile } from "./types";

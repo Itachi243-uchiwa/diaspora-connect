@@ -54,7 +54,7 @@ export async function Ministry() {
             ))}
           </ul>
           <Link
-            href="/evenements"
+            href="/evenements/pitch-ton-projet"
             className="mt-10 inline-block text-sm text-accent underline-offset-4 hover:underline"
           >
             {t("cta")}

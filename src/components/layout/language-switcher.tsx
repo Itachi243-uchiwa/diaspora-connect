@@ -15,7 +15,7 @@ export function LanguageSwitcher() {
   const pathname = usePathname();
 
   return (
-    <div className="flex h-9 items-center rounded-pill border border-line p-0.5 text-xs font-semibold">
+    <div className="inline-flex h-9 items-center rounded-pill border border-line p-0.5 text-xs font-semibold">
       {routing.locales.map((candidate) =>
         candidate === locale ? (
           <span
