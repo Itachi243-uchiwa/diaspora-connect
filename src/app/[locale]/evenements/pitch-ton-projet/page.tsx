@@ -26,7 +26,7 @@ export default async function PitchPage({ params }: PageProps<"/[locale]/eveneme
   const t = await getTranslations("Pitch");
   return (
     <>
-      <PageIntro kicker={t("card.date")} title={t("title")} lead={t("lead")} />
+      <PageIntro title={t("title")} lead={t("lead")} note={t("card.date")} tone="flame" />
       <PitchWinner />
       <PitchSteps />
       <PitchPrizes />

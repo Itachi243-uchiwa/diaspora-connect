@@ -50,7 +50,7 @@ export function PasswordField({
     <div className="grid gap-2">
       <label htmlFor={id} className="text-sm font-semibold text-fg">
         {t("label")}
-        <span aria-hidden="true" className="ml-0.5 text-gold">
+        <span aria-hidden="true" className="ml-0.5 text-flame dark:text-accent">
           *
         </span>
       </label>
@@ -68,7 +68,7 @@ export function PasswordField({
           aria-invalid={error ? true : undefined}
           aria-describedby={`${id}-rules ${id}-meter${error ? ` ${id}-error` : ""}`}
           className={cn(
-            "w-full rounded-card border bg-raised px-4 py-3 pr-28 text-base text-fg transition focus:border-gold focus:ring-2 focus:ring-gold/30 focus:outline-none",
+            "w-full rounded-card border bg-raised px-4 py-3 pr-28 text-base text-fg transition focus:border-action focus:ring-2 focus:ring-action/30 focus:outline-none",
             error ? "border-danger" : "border-line",
           )}
         />

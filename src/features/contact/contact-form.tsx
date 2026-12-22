@@ -57,7 +57,7 @@ export function ContactForm() {
 
   if (state === "sent") {
     return (
-      <div role="status" className="rounded-[28px] border border-line bg-raised p-10">
+      <div role="status" className="rounded-card border border-line bg-raised p-10">
         <h2 className="m-0 text-2xl font-normal">{t("sentTitle")}</h2>
         <p className="mt-4 mb-0 leading-relaxed text-fg-soft">{t("sentBody")}</p>
       </div>
@@ -68,7 +68,7 @@ export function ContactForm() {
     <form
       onSubmit={onSubmit}
       noValidate
-      className="relative grid gap-6 rounded-[28px] border border-line bg-canvas p-8 sm:p-10"
+      className="relative grid gap-6 rounded-card border border-line bg-canvas p-8 sm:p-10"
     >
       <div className="grid gap-6 sm:grid-cols-2">
         <Field name="name" autoComplete="name" label={t("name")} error={errors.name} required />
@@ -78,7 +78,7 @@ export function ContactForm() {
       <div className="grid gap-2">
         <label htmlFor="contact-message" className="text-sm font-semibold text-fg">
           {t("message")}
-          <span aria-hidden="true" className="ml-0.5 text-gold">
+          <span aria-hidden="true" className="ml-0.5 text-flame dark:text-accent">
             *
           </span>
         </label>
@@ -89,7 +89,7 @@ export function ContactForm() {
           required
           aria-invalid={errors.message ? true : undefined}
           aria-describedby={errors.message ? "contact-message-error" : undefined}
-          className={`rounded-card border bg-raised px-4 py-3 text-base text-fg transition focus:border-gold focus:ring-2 focus:ring-gold/30 focus:outline-none ${errors.message ? "border-danger" : "border-line"}`}
+          className={`rounded-card border bg-raised px-4 py-3 text-base text-fg transition focus:border-action focus:ring-2 focus:ring-action/30 focus:outline-none ${errors.message ? "border-danger" : "border-line"}`}
         />
         {errors.message ? (
           <p id="contact-message-error" className="m-0 text-sm font-medium text-danger">

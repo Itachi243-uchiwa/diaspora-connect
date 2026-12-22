@@ -4,7 +4,7 @@ import { cn } from "@/lib/cn";
 /**
  * Pictogrammes de l'espace membre, au trait, sur une grille de 24. Les clés sont les codes du back-end
  * (options du questionnaire, éléments de complétude) : une option ajoutée depuis l'administration et
- * inconnue ici prend le losange.
+ * inconnue ici prend le pictogramme par défaut.
  */
 const P = {
   person: "M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM4.5 20c.9-3.7 3.9-5.5 7.5-5.5s6.6 1.8 7.5 5.5",
@@ -157,8 +157,8 @@ export function Icon({ name, className }: { name: IconName; className?: string }
   );
 }
 
-/** Le losange des velours du Kasaï, support de tous les pictogrammes de l'espace membre. */
-export function Losange({
+/** Un pictogramme sur sa case. `active` : la case est choisie ou remplie. */
+export function IconTile({
   children,
   active = false,
   className,
@@ -168,16 +168,15 @@ export function Losange({
   className?: string;
 }) {
   return (
-    <span aria-hidden="true" className={cn("relative grid size-12 shrink-0 place-items-center", className)}>
-      <span
-        className={cn(
-          "absolute inset-[14%] rounded-[22%] transition-[background-color,rotate] duration-500 ease-luxe",
-          active ? "rotate-[135deg] bg-gold" : "rotate-45 bg-gold/15 group-hover:bg-gold/30",
-        )}
-      />
-      <span className={cn("relative transition-colors duration-300", active ? "text-navy-950" : "text-accent")}>
-        {children}
-      </span>
+    <span
+      aria-hidden="true"
+      className={cn(
+        "grid size-11 shrink-0 place-items-center rounded-card transition-colors duration-200",
+        active ? "bg-sun text-navy-900" : "bg-sunken text-fg group-hover:bg-sky group-hover:text-navy-900",
+        className,
+      )}
+    >
+      {children}
     </span>
   );
 }

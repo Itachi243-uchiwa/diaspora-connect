@@ -75,7 +75,7 @@ export function ConfirmEmail() {
       <div role="status" className="flex items-center gap-4">
         <span
           aria-hidden="true"
-          className="size-5 animate-spin rounded-full border-2 border-gold border-t-transparent"
+          className="size-5 animate-spin rounded-full border-2 border-action border-t-transparent"
         />
         <p className="m-0 text-lg">{t("checking")}</p>
       </div>

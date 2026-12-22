@@ -24,7 +24,7 @@ export function ConsentDemo() {
 
   return (
     <figure className="m-0">
-      <div className="relative overflow-hidden rounded-card bg-raised text-fg shadow-[0_40px_80px_-40px_rgb(4_12_34/0.7)] ring-1 ring-line">
+      <div className="relative overflow-hidden rounded-card border-2 border-fg bg-raised text-fg">
         {/* Barre de fenêtre : on regarde un vrai écran, pas une illustration. */}
         <div className="flex items-center gap-3 border-b border-line px-5 py-3 text-xs text-fg-soft">
           <span aria-hidden="true" className="flex gap-1.5">
@@ -41,7 +41,7 @@ export function ConsentDemo() {
               <div className="flex items-center gap-4">
                 <span
                   aria-hidden="true"
-                  className="grid size-12 shrink-0 place-items-center rounded-2xl bg-sunken font-display text-lg text-accent"
+                  className="grid size-12 shrink-0 place-items-center rounded-card bg-sky text-lg font-bold text-navy-900"
                 >
                   {t("appInitial")}
                 </span>
@@ -50,7 +50,7 @@ export function ConsentDemo() {
                 </p>
               </div>
 
-              <p className="m-0 mt-6 text-xs font-semibold tracking-wide text-fg-soft uppercase">{t("required")}</p>
+              <p className="m-0 mt-6 text-sm font-semibold text-fg-soft">{t("required")}</p>
               <ul className="m-0 mt-3 list-none space-y-2.5 p-0">
                 {REQUIRED.map((key) => (
                   <li key={key} className="flex items-center gap-3 text-[15px]">
@@ -60,14 +60,14 @@ export function ConsentDemo() {
                 ))}
               </ul>
 
-              <p className="m-0 mt-6 text-xs font-semibold tracking-wide text-fg-soft uppercase">{t("optional")}</p>
+              <p className="m-0 mt-6 text-sm font-semibold text-fg-soft">{t("optional")}</p>
               <label htmlFor={emailId} className="mt-3 flex cursor-pointer items-center gap-3 text-[15px]">
                 <input
                   id={emailId}
                   type="checkbox"
                   checked={shareEmail}
                   onChange={(event) => setShareEmail(event.target.checked)}
-                  className="size-[18px] accent-gold"
+                  className="size-[18px] accent-action"
                 />
                 {t("scopes.email")}
               </label>
@@ -108,7 +108,7 @@ function Result({ outcome, shareEmail, onReset }: { outcome: Outcome; shareEmail
   ];
 
   return (
-    <div className="settle">
+    <div>
       <p className={cn("m-0 text-[15px] font-semibold", outcome === "allowed" ? "text-success" : "text-fg")}>
         {outcome === "allowed" ? t("allowedTitle") : t("deniedTitle")}
       </p>
@@ -116,13 +116,13 @@ function Result({ outcome, shareEmail, onReset }: { outcome: Outcome; shareEmail
         {outcome === "allowed" ? t("allowedBody") : t("deniedBody")}
       </p>
       {outcome === "allowed" ? (
-        <pre className="m-0 mt-5 overflow-x-auto rounded-2xl bg-navy-950 p-5 font-mono text-[13px] leading-relaxed text-navy-200">
+        <pre className="m-0 mt-5 overflow-x-auto rounded-card bg-sunken p-5 font-mono text-[13px] leading-relaxed">
           <code>
             {"{\n"}
             {claims.map(([key, value], index) => (
               <span key={key}>
                 {"  "}
-                <span className="text-gold-soft">&quot;{key}&quot;</span>: {value}
+                <span className="text-accent">&quot;{key}&quot;</span>: {value}
                 {index < claims.length - 1 ? "," : ""}
                 {"\n"}
               </span>
@@ -143,7 +143,7 @@ function Check() {
     <svg
       aria-hidden="true"
       viewBox="0 0 20 20"
-      className="size-[18px] shrink-0 text-gold"
+      className="size-[18px] shrink-0 text-accent"
       fill="none"
       stroke="currentColor"
       strokeWidth="1.8"

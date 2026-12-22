@@ -20,33 +20,29 @@ const image = (path, type) =>
 
 const source = readFileSync(join(root, "src/components/layout/brand-mark.tsx"), "utf8");
 const path = (name) => source.match(new RegExp(`${name} =\\s*"([^"]+)"`))[1];
-const mark = `<svg width="84" viewBox="142 15 185 208"><path fill="#fff" fill-rule="evenodd" d="${path("BRAND_INK_PATH")}"/><path fill="#c4822b" fill-rule="evenodd" d="${path("BRAND_GOLD_PATH")}"/></svg>`;
+const mark = `<svg width="72" viewBox="142 15 185 208"><path fill="#081d48" fill-rule="evenodd" d="${path("BRAND_INK_PATH")}"/><path fill="#c4822b" fill-rule="evenodd" d="${path("BRAND_GOLD_PATH")}"/></svg>`;
 
 const page = (brand, body) => `<!doctype html><meta charset="utf-8">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400&family=Montserrat:wght@300&family=Plus+Jakarta+Sans:wght@400;600&display=block">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gloock&family=Figtree:wght@600&family=Montserrat:wght@300&display=block">
 <style>
 *{box-sizing:border-box;margin:0}
-body{width:1200px;height:630px;overflow:hidden;position:relative;background:#081d48;color:#fff;font-family:"Plus Jakarta Sans"}
-.flag{position:absolute;inset:0 0 auto;height:12px;background:linear-gradient(90deg,#007fff 0 40%,#f7d618 40% 46%,#ce1021 46% 54%,#f7d618 54% 60%,#007fff 60%)}
-.brand{position:absolute;left:64px;top:56px;display:flex;align-items:center;gap:22px;font:300 27px Montserrat;letter-spacing:.2em;text-transform:uppercase}
-.text{position:absolute;left:64px;bottom:60px;width:660px}
-h1{text-wrap:balance}.globe + .text{width:590px}
-h1{font:400 78px/1.06 Fraunces;letter-spacing:-.015em}
-p{margin-top:24px;font-size:31px;line-height:1.35;color:#c9d3ea}
-.gold{color:#e0a352}
-.globe{position:absolute;width:760px;right:-130px;top:-40px}
-.face{position:absolute;right:84px;top:92px;width:340px;height:460px;object-fit:cover;border-radius:34px;outline:6px solid #c4822b;outline-offset:8px}
-</style><div class="flag"></div><div class="brand">${mark}${brand}</div>${body}`;
+body{width:1200px;height:630px;overflow:hidden;position:relative;background:#3b9bff;color:#081d48;font-family:Figtree}
+.sun{position:absolute;right:-90px;top:-120px;width:420px;height:420px;border-radius:50%;background:#f7d618}
+.brand{position:absolute;left:56px;top:50px;display:flex;align-items:center;gap:20px;font:300 23px Montserrat;letter-spacing:.2em;text-transform:uppercase}
+h1{position:absolute;left:56px;top:196px;width:640px;font:400 94px/.95 Gloock;letter-spacing:-.025em}
+.photo{position:absolute;right:20px;top:26px;width:500px;height:500px;border-radius:50%;object-fit:cover;object-position:50% 40%}
+.strip{position:absolute;inset:auto 0 0;height:126px;padding:0 56px;display:flex;align-items:center;background:#f7d618;font-size:28px;line-height:1.3;font-weight:600}
+</style><div class="sun"></div><div class="brand">${mark}${brand}</div>${body}`;
 
 const work = mkdtempSync(join(tmpdir(), "share-"));
 try {
   for (const locale of ["fr", "en"]) {
     const m = JSON.parse(readFileSync(join(root, `src/messages/${locale}.json`), "utf8"));
     const images = {
-      accueil: `<img class="globe" src="${image("globe-full-dark.webp", "webp")}">
-        <div class="text"><h1>${m.Home.hero.titleLines.join(" ")}</h1><p>${m.Metadata.share}</p></div>`,
-      pitch: `<img class="face" src="${image("pitch/matondo-portrait.jpg", "jpeg")}">
-        <div class="text"><p class="gold">${m.Pitch.title}</p><h1 style="margin-top:14px;font-size:70px">Noellie Matondo Kuanzambi</h1><p>${m.Pitch.winner.label}</p></div>`,
+      accueil: `<img class="photo" src="${image("projet.jpg", "jpeg")}">
+        <h1>${m.Home.hero.titleLines.join("<br>")}</h1><p class="strip">${m.Metadata.share}</p>`,
+      pitch: `<img class="photo" src="${image("pitch/matondo-portrait.jpg", "jpeg")}">
+        <h1 style="font-size:82px">Noellie Matondo Kuanzambi</h1><p class="strip">${m.Pitch.winner.label}. ${m.Pitch.title}</p>`,
     };
     for (const [name, body] of Object.entries(images)) {
       const html = join(work, "page.html");

@@ -23,7 +23,7 @@ export function DrcFlag({ className, label }: { className?: string; label?: stri
   );
 }
 
-/** L'écharpe et l'étoile seules, en grand, pour les panneaux de nuit. */
+/** L'écharpe et l'étoile seules, en grand, sur l'aplat bleu de la clôture. */
 export function DrcSash({ className }: { className?: string }) {
   return (
     <svg viewBox="0 0 400 400" className={className} aria-hidden="true" fill="none">

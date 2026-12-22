@@ -7,9 +7,9 @@ import { Icon } from "@/components/ui/icons";
 import type { Question } from "./types";
 
 /**
- * Carte schématique des 26 provinces : un losange chacune, à sa place les unes par rapport aux autres,
+ * Carte schématique des 26 provinces : une brique chacune, à sa place les unes par rapport aux autres,
  * toutes de la même taille donc toutes faciles à toucher (Kinshasa comme la Tshopo). Colonne et rangée
- * comptent en demi-losanges ; une province a la même parité de somme que ses voisines.
+ * comptent en demi-briques, un rang sur deux décalé comme un mur.
  */
 const PLACES: Record<string, [column: number, row: number]> = {
   "CD-SU": [3, 0],
@@ -40,7 +40,7 @@ const PLACES: Record<string, [column: number, row: number]> = {
   "CD-HK": [9, 6],
 };
 const COLUMNS = 12;
-const ROWS = 8;
+const ROWS = 7;
 
 const onMap = (option: { code: string }) => option.code in PLACES;
 
@@ -59,7 +59,7 @@ export function ProvinceMap({
 
   return (
     <div>
-      <div role="group" aria-labelledby="question" className="relative aspect-[12/8] w-full max-w-[680px]">
+      <div role="group" aria-labelledby="question" className="relative aspect-[12/7] w-full max-w-[680px]">
         {options.filter(onMap).map((option) => {
           const [column, row] = PLACES[option.code];
           const active = option.code === value;
@@ -79,24 +79,21 @@ export function ProvinceMap({
                   left: `${(column / COLUMNS) * 100}%`,
                   top: `${(row / ROWS) * 100}%`,
                   width: `${(2 / COLUMNS) * 100}%`,
-                  height: `${(2 / ROWS) * 100}%`,
-                  "--delay": `${(column + row) * 35}ms`,
+                  height: `${100 / ROWS}%`,
                 } as React.CSSProperties
               }
-              className="group absolute weave p-[0.35%] clip-losange focus-visible:outline-none"
+              className="group absolute p-0.5"
             >
               <span
                 className={cn(
-                  "grid size-full place-items-center text-center text-[10px] leading-[1.15] font-medium transition-colors duration-300 clip-losange sm:text-[11px]",
-                  active
-                    ? "bg-gold text-navy-950"
-                    : "bg-navy-900 text-navy-200 group-hover:bg-navy-700 group-hover:text-white group-focus-visible:bg-gold-soft group-focus-visible:text-navy-950 dark:bg-navy-800",
+                  "grid size-full place-items-center rounded-card text-center text-xs leading-[1.15] font-medium transition-colors duration-300 sm:text-xs",
+                  active ? "bg-sun text-navy-950" : "bg-sunken text-fg group-hover:bg-sky group-hover:text-navy-900",
                 )}
               >
                 <span aria-hidden="true" className="sm:hidden">
                   {option.code.slice(3)}
                 </span>
-                <span aria-hidden="true" className="hidden max-w-[70%] sm:block">
+                <span aria-hidden="true" className="hidden px-1 sm:block">
                   {option.label}
                 </span>
               </span>
@@ -104,7 +101,7 @@ export function ProvinceMap({
           );
         })}
       </div>
-      <p className="mt-5 mb-0 flex min-h-10 items-baseline gap-3 font-display text-2xl" aria-live="polite">
+      <p className="mt-5 mb-0 flex min-h-10 items-baseline gap-3 font-display text-2xl font-normal" aria-live="polite">
         {shown?.label ?? <span className="font-sans text-base text-fg-soft">{t("mapHint")}</span>}
       </p>
       {/* « Pas encore décidé », et toute réponse ajoutée depuis l'administration. */}
@@ -119,7 +116,9 @@ export function ProvinceMap({
               onClick={() => onChange(option.code)}
               className={cn(
                 "flex h-12 items-center gap-3 rounded-pill border px-5 text-[15px] transition-colors duration-300",
-                option.code === value ? "border-gold bg-gold text-navy-950" : "border-line bg-raised hover:border-gold",
+                option.code === value
+                  ? "border-action bg-sun text-navy-950"
+                  : "border-line bg-raised hover:border-action",
               )}
             >
               <Icon name="compass" className="size-5" />

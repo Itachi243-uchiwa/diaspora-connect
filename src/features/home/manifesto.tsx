@@ -1,95 +1,31 @@
-"use client";
-
-import { gsap } from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Image from "next/image";
-import { useTranslations } from "next-intl";
-import { useEffect, useRef } from "react";
+import { getTranslations } from "next-intl/server";
+import { Wax } from "@/features/voyage/shapes";
 
-gsap.registerPlugin(ScrollTrigger);
-
-/**
- * Le positionnement de la charte, en quatre lignes qui s'allument au rythme du défilement,
- * puis la vision et la gouvernance. Sans animation, les lignes sont simplement pleines.
- */
-export function Manifesto() {
-  const t = useTranslations("Home.manifesto");
-  const brand = useTranslations("Brand");
-  const words = t("statement").split(" ");
-  const root = useRef<HTMLElement>(null);
-
-  useEffect(() => {
-    const element = root.current;
-    if (!element) return;
-    const media = gsap.matchMedia();
-    media.add("(prefers-reduced-motion: no-preference)", () => {
-      const lineNodes = element.querySelectorAll("[data-line]");
-      gsap.fromTo(
-        lineNodes,
-        { opacity: 0.14 },
-        {
-          opacity: 1,
-          stagger: 0.12,
-          ease: "none",
-          scrollTrigger: {
-            trigger: element.querySelector("[data-lines]"),
-            start: "top 70%",
-            end: "bottom 45%",
-            scrub: 0.6,
-          },
-        },
-      );
-      gsap.fromTo(
-        element.querySelector("[data-photo]"),
-        { scale: 1.14, yPercent: -6 },
-        {
-          scale: 1,
-          yPercent: 6,
-          ease: "none",
-          scrollTrigger: {
-            trigger: element.querySelector("[data-frame]"),
-            start: "top bottom",
-            end: "bottom top",
-            scrub: true,
-          },
-        },
-      );
-    });
-    return () => media.revert();
-  }, []);
-
+/** La vision, en une phrase, contre une photo. */
+export async function Manifesto({ photo = "kinshasa" }: { photo?: "kinshasa" | "youth" }) {
+  const t = await getTranslations("Home.manifesto");
+  const about = await getTranslations("About");
   return (
-    <section ref={root} aria-label={t("statement")} className="py-16 lg:py-36">
-      <div data-lines className="container-page">
-        {/* Une seule phrase, plein écran ; les mots s'allument au fil du défilement. */}
-        <p
-          aria-hidden="true"
-          className="m-0 max-w-[22ch] font-display text-[clamp(2.4rem,6.4vw,6rem)] leading-[1.06] tracking-[-0.025em]"
-        >
-          {words.map((word, index) => (
-            <span key={index} data-line>
-              {word}{" "}
-            </span>
-          ))}
-        </p>
-      </div>
-
-      <div className="container-page mt-24 grid gap-12 lg:grid-cols-[1.2fr_1fr] lg:items-end">
-        <div data-frame data-reveal="mask" className="relative aspect-[16/10] overflow-hidden rounded-[28px] bg-sunken">
-          <div data-photo className="absolute inset-0">
-            <Image
-              src="/images/engagement.jpg"
-              alt={t("imageAlt")}
-              fill
-              sizes="(min-width: 1024px) 680px, 100vw"
-              className="object-cover"
-            />
-          </div>
-        </div>
-        <div>
-          <p className="m-0 max-w-[40ch] font-display text-[clamp(1.3rem,2vw,1.7rem)] leading-snug">{brand("motto")}</p>
-        </div>
-      </div>
+    <section aria-label={t("statement")} className="relative isolate page-grid overflow-clip flat-sun">
+      <Wax className="absolute -bottom-[40%] -left-[12%] -z-10 w-[62vw] opacity-10" />
+      <p className="col-[content] m-0 self-center py-14 font-display text-[clamp(1.9rem,3.6vw,3.4rem)] leading-[1.08] font-normal tracking-[-0.02em] text-balance lg:col-[2/9] lg:py-28 lg:pr-16">
+        {t("statement")}
+      </p>
+      <figure className="relative col-[full] m-0 aspect-[4/3] iris lg:col-[9/full-end] lg:aspect-auto lg:min-h-[620px]">
+        <Image
+          src={photo === "youth" ? "/images/projet.jpg" : "/images/kinshasa-boulevard-30-juin.jpg"}
+          alt=""
+          fill
+          sizes="(min-width: 1024px) 45vw, 100vw"
+          className="object-cover"
+        />
+        {photo === "kinshasa" ? (
+          <figcaption className="absolute right-0 bottom-0 bg-white px-3 py-1.5 text-xs">
+            {about("photoCredit")}
+          </figcaption>
+        ) : null}
+      </figure>
     </section>
   );
 }

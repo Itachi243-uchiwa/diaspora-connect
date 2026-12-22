@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import type { Locale } from "@/i18n/routing";
 import { pageMetadata } from "@/lib/seo/metadata";
-import { ServicesWeave } from "@/components/layout/intro-visuals";
 import { PageIntro } from "@/components/layout/page-intro";
 import { Closing } from "@/features/home/closing";
 import { Ecosystem } from "@/features/home/ecosystem";
@@ -19,11 +18,14 @@ export default async function EcosystemRoute({ params }: PageProps<"/[locale]/ec
   const t = await getTranslations("EcosystemPage");
   return (
     <>
-      <PageIntro kicker={t("kicker")} title={t("title")} lead={t("lead")} visual={<ServicesWeave />} />
+      <PageIntro
+        title={t("title")}
+        lead={t("lead")}
+        tone="sun"
+        photo={{ src: "/images/entreprendre.jpg", position: "object-[50%_30%]" }}
+      />
       <Ecosystem header={false} />
-      <div className="pt-24">
-        <Closing />
-      </div>
+      <Closing />
     </>
   );
 }

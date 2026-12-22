@@ -55,7 +55,7 @@ export function CountryPicker({
           onChange={(event) => setQuery(event.target.value)}
           placeholder={t("searchCountry")}
           autoComplete="off"
-          className="h-14 w-full rounded-pill border border-line bg-raised pr-5 pl-12 text-base text-fg placeholder:text-fg-soft focus:border-gold focus:ring-2 focus:ring-gold/30 focus:outline-none"
+          className="h-14 w-full rounded-pill border border-line bg-raised pr-5 pl-12 text-base text-fg placeholder:text-fg-soft focus:border-action focus:ring-2 focus:ring-action/30 focus:outline-none"
         />
       </label>
       <div role="group" aria-labelledby="question" className="mt-6 flex flex-wrap gap-3">
@@ -69,15 +69,15 @@ export function CountryPicker({
               onClick={() => onChange(option.code)}
               style={{ "--delay": `${index * 25}ms` } as React.CSSProperties}
               className={cn(
-                "flex h-12 tile-in items-center gap-3 rounded-pill border pr-5 pl-2 text-[15px] transition-colors duration-300",
-                active ? "border-gold bg-gold text-navy-950" : "border-line bg-raised hover:border-gold",
+                "flex h-12 items-center gap-3 rounded-pill border pr-5 pl-2 text-[15px] transition-colors duration-300",
+                active ? "border-action bg-sun text-navy-950" : "border-line bg-raised hover:border-action",
               )}
             >
               <span
                 aria-hidden="true"
                 className={cn(
                   "grid size-8 place-items-center rounded-full text-[11px] font-semibold",
-                  active ? "bg-navy-950 text-gold-soft" : "bg-gold/15 text-accent",
+                  active ? "bg-navy-900 text-white" : "bg-sun/30 text-accent",
                 )}
               >
                 {active ? <Icon name="check" className="size-4" /> : option.code}

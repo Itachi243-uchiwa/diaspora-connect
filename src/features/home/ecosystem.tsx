@@ -5,8 +5,10 @@ import { useId, useState, type FormEvent, type ReactNode } from "react";
 import { Button } from "@/components/ui/button";
 import { Dialog } from "@/components/ui/dialog";
 import { Field } from "@/components/ui/field";
+import { PanelStack } from "@/features/voyage/panel-stack";
 import { EVENTS, track } from "@/features/analytics/track";
 import { apiPost } from "@/lib/api/client";
+import { cn } from "@/lib/cn";
 
 /**
  * FE-B03 / FE-B04 — les onze services de l'écosystème, tous « à venir ».
@@ -56,7 +58,7 @@ function ModuleIcon({ name }: { name: ModuleKey }) {
       className="size-7"
       fill="none"
       stroke="currentColor"
-      strokeWidth="1.3"
+      strokeWidth="1.6"
       strokeLinecap="round"
       strokeLinejoin="round"
       aria-hidden="true"
@@ -122,23 +124,14 @@ function LaunchAlert({ module }: { module: ModuleKey }) {
   );
 }
 
-/** Inclinaison au pointeur : la carte suit la main, à peine. Rien sous « mouvement réduit ». */
-function tilt(event: React.PointerEvent<HTMLElement>) {
-  if (event.pointerType !== "mouse" || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-  const box = event.currentTarget.getBoundingClientRect();
-  const x = (event.clientX - box.left) / box.width - 0.5;
-  const y = (event.clientY - box.top) / box.height - 0.5;
-  event.currentTarget.style.transform = `perspective(900px) rotateY(${x * 7}deg) rotateX(${-y * 7}deg) translateY(-4px)`;
-}
-
-function untilt(event: React.PointerEvent<HTMLElement>) {
-  event.currentTarget.style.transform = "";
-}
-
 // Les trois services mis au vote en premier. À ajuster avec Diaspora Connect.
-const FEATURED: ModuleKey[] = ["talent", "business", "invest"];
+const FEATURED: { key: ModuleKey; flat: string }[] = [
+  { key: "talent", flat: "flat-sky" },
+  { key: "business", flat: "flat-sun" },
+  { key: "invest", flat: "flat-flame" },
+];
 
-/** Bouton d'ouverture d'une fiche, commun aux deux présentations. */
+/** Bouton d'ouverture d'une fiche, commun aux services en tête et à la liste. */
 function useModuleOpener(setOpen: (key: ModuleKey) => void) {
   return (key: ModuleKey) => {
     setOpen(key);
@@ -156,99 +149,62 @@ export function Ecosystem({ header = true }: { header?: boolean }) {
   const [open, setOpen] = useState<ModuleKey | null>(null);
   const openModule = useModuleOpener(setOpen);
   const titleId = useId();
-  const others = MODULES.filter((key) => !FEATURED.includes(key));
+  const others = MODULES.filter((key) => !FEATURED.some((featured) => featured.key === key));
 
   return (
-    <section
-      id="ecosysteme"
-      aria-labelledby={titleId}
-      className="dark relative scroll-mt-24 overflow-hidden bg-sunken py-16 text-fg lg:py-36"
-    >
-      <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-kuba opacity-[0.045]" />
-      <div className="relative container-page">
-        {header ? (
-          <div className="grid gap-6 lg:grid-cols-2 lg:items-end">
-            <div>
-              <p className="m-0 text-sm text-accent">{t("kicker")}</p>
-              <h2
-                data-reveal="rise"
-                id={titleId}
-                className="mt-5 max-w-[16ch] text-[clamp(2rem,3.6vw,3.4rem)] leading-[1.08]"
-              >
-                {t("title")}
-              </h2>
-            </div>
-            <p className="m-0 max-w-[48ch] leading-relaxed text-fg-soft lg:justify-self-end">{t("lead")}</p>
-          </div>
-        ) : (
-          <h2 id={titleId} className="sr-only">
+    <section id="ecosysteme" aria-labelledby={titleId} className="container-page scroll-mt-20 py-16 lg:py-28">
+      {header ? (
+        <div className="grid gap-6 lg:grid-cols-[1.6fr_1fr] lg:items-end lg:gap-16">
+          <h2 id={titleId} className="m-0 max-w-[16ch] title-section">
             {t("title")}
           </h2>
-        )}
+          <p className="m-0 max-w-[46ch] leading-relaxed text-fg-soft">{t("lead")}</p>
+        </div>
+      ) : (
+        <h2 id={titleId} className="sr-only">
+          {t("title")}
+        </h2>
+      )}
 
-        <h3
-          className={`${header ? "mt-10 lg:mt-16" : ""} mb-0 font-sans text-sm font-semibold tracking-normal text-fg-soft`}
-        >
-          {t("featuredTitle")}
-        </h3>
-        <ul className="m-0 mt-5 list-none max-lg:swipe max-lg:py-0 lg:mt-6 lg:grid lg:grid-cols-3 lg:gap-4 lg:p-0">
-          {FEATURED.map((key, index) => (
-            <li
-              key={key}
-              className="max-lg:w-[78vw] max-lg:max-w-[340px]"
-              data-reveal="rise"
-              style={{ "--delay": `${index * 110}ms` } as React.CSSProperties}
-            >
-              <button
-                type="button"
-                onClick={() => openModule(key)}
-                onPointerMove={tilt}
-                onPointerLeave={untilt}
-                aria-haspopup="dialog"
-                className="group flex h-full w-full flex-col justify-between gap-6 rounded-[28px] border border-line bg-raised p-6 text-left transition-[transform,border-color] duration-500 ease-luxe will-change-transform hover:border-gold/60 lg:min-h-80 lg:gap-10 lg:p-8"
-              >
-                <span className="text-accent">
-                  <ModuleIcon name={key} />
-                </span>
-                <span>
-                  <span className="block font-display text-3xl">{t(`modules.${key}.name`)}</span>
-                  <span className="mt-3 block leading-relaxed text-fg-soft">{t(`modules.${key}.body`)}</span>
-                  <span className="mt-6 inline-flex h-10 items-center rounded-pill bg-gold px-5 text-sm font-semibold text-navy-950 transition-colors group-hover:bg-gold-soft">
-                    {t("vote")}
-                  </span>
-                </span>
-              </button>
-            </li>
-          ))}
-        </ul>
-
-        <h3 className="mt-10 mb-0 font-sans text-sm font-semibold tracking-normal text-fg-soft lg:mt-16">
-          {t("othersTitle")}
-        </h3>
-        <ul className="m-0 mt-6 grid list-none border-t border-line p-0 md:grid-cols-2 md:gap-x-12">
-          {others.map((key) => (
-            <li key={key} className="border-b border-line">
-              <button
-                type="button"
-                onClick={() => openModule(key)}
-                aria-haspopup="dialog"
-                className="group grid min-h-14 w-full grid-cols-[2rem_1fr_auto] items-center gap-4 py-3 text-left lg:py-5"
-              >
-                <span className={key === "sunga" ? "text-laterite" : "text-fg-soft group-hover:text-accent"}>
-                  <ModuleIcon name={key} />
-                </span>
-                <span>
-                  <span className="block font-display text-lg">{t(`modules.${key}.name`)}</span>
-                  <span className="block text-sm text-fg-soft max-lg:hidden">{t(`modules.${key}.line`)}</span>
-                </span>
-                <span className="text-sm text-accent opacity-70 transition-opacity group-hover:opacity-100">
-                  {t("voteShort")}
-                </span>
-              </button>
-            </li>
-          ))}
-        </ul>
+      <h3 className={cn("mb-0 text-lg tracking-normal", header ? "mt-10 lg:mt-14" : "mt-0")}>{t("featuredTitle")}</h3>
+      <div className="mt-6">
+        <PanelStack
+          titleAs="h4"
+          panels={FEATURED.map(({ key, flat }) => ({
+            key,
+            flat,
+            icon: <ModuleIcon name={key} />,
+            title: t(`modules.${key}.name`),
+            body: t(`modules.${key}.line`),
+            action: (
+              <Button type="button" aria-haspopup="dialog" onClick={() => openModule(key)}>
+                {t("vote")}
+              </Button>
+            ),
+          }))}
+        />
       </div>
+
+      <h3 className="mt-16 mb-0 text-lg tracking-normal">{t("othersTitle")}</h3>
+      <ul className="m-0 mt-4 grid list-none border-t border-line p-0 md:grid-cols-2 md:gap-x-12">
+        {others.map((key) => (
+          <li key={key} className="border-b border-line">
+            <button
+              type="button"
+              onClick={() => openModule(key)}
+              aria-haspopup="dialog"
+              className="group grid min-h-14 w-full grid-cols-[2rem_1fr_auto] items-center gap-4 py-4 text-left transition-[padding,background-color] duration-300 ease-luxe hover:bg-sun hover:px-4 hover:text-navy-900 hover:[&_*]:text-navy-900"
+            >
+              <ModuleIcon name={key} />
+              <span>
+                <span className="block font-display text-2xl leading-tight">{t(`modules.${key}.name`)}</span>
+                <span className="block text-[15px] text-fg-soft">{t(`modules.${key}.line`)}</span>
+              </span>
+              <span className="font-semibold text-accent group-hover:underline sm:pr-3">{t("voteShort")}</span>
+            </button>
+          </li>
+        ))}
+      </ul>
 
       <Dialog
         open={open !== null}
@@ -258,7 +214,9 @@ export function Ecosystem({ header = true }: { header?: boolean }) {
       >
         {open ? (
           <div>
-            <span className="inline-flex rounded-pill bg-gold/15 px-3 py-1 text-xs text-accent">{t("dialogSoon")}</span>
+            <span className="inline-flex rounded-pill bg-sun px-3 py-1 text-sm font-semibold text-navy-900">
+              {t("dialogSoon")}
+            </span>
             <p className="mt-5 leading-relaxed text-fg-soft">{t(`modules.${open}.body`)}</p>
             <p className="mt-3 text-sm leading-relaxed text-fg-soft">{t("voteNote")}</p>
             <LaunchAlert key={open} module={open} />

@@ -30,7 +30,12 @@ export function MobileMenu() {
       }
     };
     document.addEventListener("keydown", onKeyDown);
-    return () => document.removeEventListener("keydown", onKeyDown);
+    // Le menu occupe tout l'écran : la page dessous ne défile plus.
+    document.documentElement.style.overflow = "hidden";
+    return () => {
+      document.removeEventListener("keydown", onKeyDown);
+      document.documentElement.style.overflow = "";
+    };
   }, [open]);
 
   return (
@@ -60,15 +65,17 @@ export function MobileMenu() {
       <div
         id={panelId}
         hidden={!open}
-        className="absolute inset-x-0 top-full border-b border-line bg-canvas px-4 pt-2 pb-6 shadow-2xl"
+        className="fixed inset-0 -z-10 overflow-y-auto overscroll-contain bg-canvas pt-[var(--header)]"
       >
-        <nav aria-label={t("label")}>
-          <NavLinks orientation="vertical" onNavigate={() => setOpen(false)} />
-        </nav>
-        <div className="mt-4 flex flex-col gap-3">
-          <AccountLinks source="menu" />
-          <div className="pt-2 text-center">
-            <LanguageSwitcher />
+        <div className="relative container-page flex min-h-full flex-col justify-between gap-10 pt-4 pb-8">
+          <nav aria-label={t("label")}>
+            <NavLinks orientation="vertical" onNavigate={() => setOpen(false)} />
+          </nav>
+          <div className="flex flex-col gap-3">
+            <AccountLinks source="menu" />
+            <div className="pt-2 text-center">
+              <LanguageSwitcher />
+            </div>
           </div>
         </div>
       </div>

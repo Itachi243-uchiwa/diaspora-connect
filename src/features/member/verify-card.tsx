@@ -54,8 +54,8 @@ export function VerifyCard() {
     <div
       role="status"
       className={cn(
-        "rounded-[28px] p-8 text-center text-white sm:p-12",
-        valid ? "bg-success" : state.status === "EXPIRED" ? "bg-gold-deep" : "bg-danger",
+        "rounded-card p-8 text-center text-white sm:p-12",
+        valid ? "bg-success" : state.status === "EXPIRED" ? "bg-warning" : "bg-danger",
       )}
     >
       <p aria-hidden="true" className="m-0 text-7xl leading-none">

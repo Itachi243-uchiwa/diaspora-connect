@@ -26,7 +26,11 @@ function withPlaceholders(text: string, label: string): ReactNode {
     const match = /^\[\[(.+)\]\]$/.exec(part);
     if (!match) return <Fragment key={index}>{part}</Fragment>;
     return (
-      <span key={index} className="rounded-md border border-dashed border-gold px-1.5 py-0.5 text-accent" title={label}>
+      <span
+        key={index}
+        className="rounded-md border border-dashed border-action px-1.5 py-0.5 text-accent"
+        title={label}
+      >
         {match[1]}
       </span>
     );
@@ -47,7 +51,7 @@ export async function LegalDocument({ slug }: { slug: LegalSlug }) {
 
   return (
     <article className="container-page grid gap-12 pt-20 pb-32 lg:grid-cols-[16rem_1fr] lg:gap-20 lg:pt-28">
-      <aside className="lg:sticky lg:top-28 lg:self-start">
+      <aside className="lg:sticky lg:top-32 lg:self-start">
         <p className="m-0 text-sm text-fg-soft">
           {t("updated", { date: format.dateTime(LEGAL_UPDATED, { dateStyle: "long", timeZone: "UTC" }) })}
         </p>

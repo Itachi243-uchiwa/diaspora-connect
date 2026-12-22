@@ -5,7 +5,6 @@ import { Closing } from "@/features/home/closing";
 import { DiasporaIdSection } from "@/features/home/diaspora-id-section";
 import { Ecosystem } from "@/features/home/ecosystem";
 import { EventBanner } from "@/features/home/event-banner";
-import { GoldThread } from "@/features/home/gold-thread";
 import { StickySignup } from "@/features/home/sticky-signup";
 import { FacesRibbon } from "@/features/home/faces-ribbon";
 import { Figures } from "@/features/home/figures";
@@ -25,30 +24,27 @@ export async function generateMetadata({ params }: PageProps<"/[locale]">): Prom
 export default async function HomePage({ params }: PageProps<"/[locale]">) {
   const { locale } = await params;
   setRequestLocale(locale as Locale);
-  // L'ordre raconte un trajet : l'accroche, la preuve, l'intention, l'identité, les services,
-  // la confiance, les services, les partenaires, la vision, l'arrivée.
+  // L'ordre répond aux questions d'un visiteur : qu'est-ce que c'est, qu'est-ce que j'y fais, qui le
+  // porte, comment j'entre, qu'advient-il de mes données, quels services, et pour quel pays.
   return (
-    <div className="relative overflow-x-clip">
+    <>
       <EventBanner />
       <Hero />
-      <Ministry />
       <Journeys />
-      {/* Téléphone : l'essentiel seulement. Chiffres et vision restent lisibles sur « À propos »,
-          l'offre aux partenaires sur « Diaspora ID ». */}
-      <div className="max-lg:hidden">
-        <Figures />
-      </div>
+      <Ministry />
       <FacesRibbon />
       <DiasporaIdSection />
       <Trust />
       <Ecosystem />
+      {/* Téléphone : l'essentiel seulement. Chiffres et vision restent lisibles sur « À propos »,
+          l'offre aux partenaires sur « Diaspora ID ». */}
       <div className="max-lg:hidden">
+        <Manifesto photo="youth" />
+        <Figures />
         <Partners />
-        <Manifesto />
       </div>
       <Closing />
-      <GoldThread />
       <StickySignup />
-    </div>
+    </>
   );
 }

@@ -38,8 +38,8 @@ export function MemberNav() {
                 href={href}
                 aria-current={pathname === href ? "page" : undefined}
                 className={cn(
-                  "flex flex-col items-center gap-1 rounded-2xl px-1 py-2 text-[11px] font-medium whitespace-nowrap no-underline transition-colors duration-300 sm:flex-row sm:gap-2 sm:rounded-pill sm:px-4 sm:text-sm",
-                  pathname === href ? "bg-fg text-canvas" : "text-fg-soft hover:bg-gold/15 hover:text-fg",
+                  "flex flex-col items-center gap-1 rounded-card px-1 py-2 text-[11px] font-medium whitespace-nowrap no-underline transition-colors duration-300 sm:flex-row sm:gap-2 sm:rounded-pill sm:px-4 sm:text-sm",
+                  pathname === href ? "bg-fg text-canvas" : "text-fg-soft hover:bg-sun/30 hover:text-fg",
                 )}
               >
                 <Icon name={icon} className="size-5" />

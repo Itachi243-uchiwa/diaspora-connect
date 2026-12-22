@@ -38,8 +38,8 @@ export function Dialog({ open, onClose, title, closeLabel, children, className }
         if (event.target === event.currentTarget) onClose();
       }}
       className={cn(
-        "m-auto w-[min(92vw,520px)] rounded-card border border-line bg-raised p-0 text-fg shadow-2xl",
-        "backdrop:bg-navy-950/60 backdrop:backdrop-blur-sm",
+        "m-auto w-[min(92vw,540px)] rounded-card border-0 bg-raised p-0 text-fg shadow-2xl",
+        "backdrop:bg-navy-950/60",
         className,
       )}
     >

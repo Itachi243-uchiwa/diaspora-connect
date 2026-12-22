@@ -22,10 +22,8 @@ export default async function EventsPage({ params }: PageProps<"/[locale]/evenem
   const t = await getTranslations("Home.event");
   return (
     <>
-      <PageIntro title={t("pageTitle")} lead={t("pageLead")} />
-      <div className="container-page pb-28">
-        <PitchCard />
-      </div>
+      <PageIntro title={t("pageTitle")} lead={t("pageLead")} tone="flame" />
+      <PitchCard />
     </>
   );
 }

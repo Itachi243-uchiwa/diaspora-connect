@@ -99,7 +99,7 @@ export function InstallPrompt() {
       className="fixed inset-x-3 bottom-3 z-40 mx-auto flex max-w-xl flex-col gap-3 rounded-card bg-raised p-4 text-fg-soft shadow-lg sm:flex-row sm:items-center"
     >
       <div className="flex-1">
-        <p id="install-title" className="m-0 font-display text-sm font-semibold text-white">
+        <p id="install-title" className="m-0 font-display text-sm font-normal text-fg">
           {t("title")}
         </p>
         <p className="m-0 mt-1 text-xs leading-relaxed">{t("body")}</p>

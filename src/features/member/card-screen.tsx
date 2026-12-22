@@ -2,6 +2,7 @@
 
 import { useFormatter, useTranslations } from "next-intl";
 import { useMemo, useRef, useState } from "react";
+import { TiltCard } from "@/features/voyage/tilt-card";
 import { Button, ButtonLink } from "@/components/ui/button";
 import { cardPdf, cardPng } from "./card-drawing";
 import { CardPreview, useCardLabels } from "./card-preview";
@@ -40,32 +41,38 @@ export function CardScreen() {
 
   return (
     <div>
-      <h1 className="m-0 text-[clamp(2rem,3.4vw,2.8rem)] leading-[1.1]">{t("title")}</h1>
-      <CardPreview card={card} className="mt-8" />
-      <div className="mt-8 flex flex-wrap gap-3">
-        <Button type="button" onClick={() => dialog.current?.showModal()}>
-          {t("fullscreen")}
-        </Button>
-        <Button type="button" variant="quiet" onClick={() => void download("png")}>
-          {t("png")}
-        </Button>
-        <Button type="button" variant="quiet" onClick={() => void download("pdf")}>
-          {t("pdf")}
-        </Button>
+      <h1 className="m-0 text-[clamp(2.4rem,4.4vw,4rem)] leading-[1.1]">{t("title")}</h1>
+      <div className="mt-8 grid items-center gap-10 lg:mt-12 lg:grid-cols-[1.45fr_1fr] lg:gap-16">
+        <TiltCard>
+          <CardPreview card={card} />
+        </TiltCard>
+        <div>
+          <div className="grid gap-3 lg:max-w-[320px]">
+            <Button type="button" onClick={() => dialog.current?.showModal()}>
+              {t("fullscreen")}
+            </Button>
+            <Button type="button" variant="quiet" onClick={() => void download("png")}>
+              {t("png")}
+            </Button>
+            <Button type="button" variant="quiet" onClick={() => void download("pdf")}>
+              {t("pdf")}
+            </Button>
+          </div>
+          {error ? (
+            <p role="alert" className="mt-4 mb-0 text-sm text-danger">
+              {t("downloadError")}
+            </p>
+          ) : null}
+          <p className="mt-6 mb-0 max-w-[60ch] text-sm leading-relaxed text-fg-soft">
+            {t("explain", { date: format.dateTime(new Date(card.qrExpiresAt), { dateStyle: "long" }) })}
+          </p>
+          {!card.photoRevision ? (
+            <ButtonLink href="/espace/profil" variant="quiet" size="sm" className="mt-6">
+              {t("addPhoto")}
+            </ButtonLink>
+          ) : null}
+        </div>
       </div>
-      {error ? (
-        <p role="alert" className="mt-4 mb-0 text-sm text-danger">
-          {t("downloadError")}
-        </p>
-      ) : null}
-      <p className="mt-6 mb-0 max-w-[60ch] text-sm leading-relaxed text-fg-soft">
-        {t("explain", { date: format.dateTime(new Date(card.qrExpiresAt), { dateStyle: "long" }) })}
-      </p>
-      {!card.photoRevision ? (
-        <ButtonLink href="/espace/profil" variant="quiet" size="sm" className="mt-6">
-          {t("addPhoto")}
-        </ButtonLink>
-      ) : null}
 
       {/* Toujours noir sur blanc, même en thème sombre : un QR inversé n'est pas lu par tous les lecteurs. */}
       <dialog

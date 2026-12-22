@@ -1,12 +1,13 @@
 "use client";
 
-import Image from "next/image";
 import { useTranslations } from "next-intl";
+import { Wax } from "@/features/voyage/shapes";
+import { TiltCard } from "@/features/voyage/tilt-card";
 import { ButtonLink } from "@/components/ui/button";
 import { Link } from "@/i18n/navigation";
 import { CardPreview } from "./card-preview";
 import { Completeness } from "./completeness";
-import { Icon, iconFor, Losange } from "@/components/ui/icons";
+import { Icon, iconFor, IconTile } from "@/components/ui/icons";
 import { Loading } from "./loading";
 import { Place, Route } from "./trip";
 import type { Card, Profile } from "./types";
@@ -25,54 +26,43 @@ export function Dashboard() {
 
   return (
     <div>
-      <section className="dark relative overflow-hidden rounded-[30px] bg-navy-900 text-white">
-        <Image
-          src="/images/kinshasa-boulevard-30-juin.jpg"
-          alt=""
-          fill
-          preload
-          sizes="(min-width: 1240px) 1180px, 100vw"
-          className="object-cover opacity-25 mix-blend-luminosity"
-        />
-        <div aria-hidden="true" className="absolute inset-0 bg-kuba opacity-[0.08]" />
-        <div className="relative grid items-center gap-10 p-7 sm:p-10 lg:grid-cols-[1.1fr_1fr] lg:gap-16 lg:p-14">
-          <div>
-            <h1 className="m-0 text-[clamp(2.4rem,4.4vw,3.8rem)] leading-[1.05]">
-              {t("hello", { name: profile.identity.firstName })}
-            </h1>
-            <div className="mt-8 min-h-[150px] max-w-[420px]">
-              {orientation ? (
-                <>
-                  <Route progress={orientation.trip.progress} />
-                  <div className="mt-2 flex items-start justify-between gap-6">
-                    <Place caption={trip("from")} name={orientation.trip.from} />
-                    <Place caption={trip("to")} name={orientation.trip.to ?? trip("drc")} end />
-                  </div>
-                </>
-              ) : null}
-            </div>
+      <section className="relative isolate grid overflow-clip rounded-[32px] flat-sun lg:grid-cols-[1fr_1.05fr]">
+        <Wax className="absolute -bottom-[60%] -left-[14%] -z-10 w-[64%] opacity-12" />
+        <div className="flex flex-col justify-between gap-10 p-6 sm:p-10">
+          <h1 className="m-0 text-[clamp(2.8rem,5.4vw,5rem)] leading-[0.98] tracking-[-0.02em]">
+            {t("hello", { name: profile.identity.firstName })}
+          </h1>
+          <div className="min-h-[150px] max-w-[460px]">
+            {orientation ? (
+              <>
+                <Route progress={orientation.trip.progress} />
+                <div className="mt-2 flex items-start justify-between gap-6">
+                  <Place caption={trip("from")} name={orientation.trip.from} />
+                  <Place caption={trip("to")} name={orientation.trip.to ?? trip("drc")} end />
+                </div>
+              </>
+            ) : null}
           </div>
-          <div>
-            {card ? (
-              <div className="card-in">
-                <CardPreview card={card} />
-              </div>
-            ) : (
-              <Loading failed={cardFailed} />
-            )}
-            <ButtonLink href="/espace/carte" variant="quiet" className="mt-6">
-              <Icon name="card" className="size-5" />
-              {t("openCard")}
-            </ButtonLink>
-          </div>
+        </div>
+        <div className="flat-sky p-6 sm:p-10">
+          {card ? (
+            <TiltCard>
+              <CardPreview card={card} />
+            </TiltCard>
+          ) : (
+            <Loading failed={cardFailed} />
+          )}
+          <ButtonLink href="/espace/carte" className="mt-6">
+            <Icon name="card" className="size-5" />
+            {t("openCard")}
+          </ButtonLink>
         </div>
       </section>
 
-      <div className="mt-8 grid items-start gap-8 lg:grid-cols-2">
+      <div className="mt-8 grid items-start gap-8 lg:mt-12 lg:grid-cols-2 lg:gap-12">
         <Completeness completeness={profile.completeness} />
         <Expected orientation={orientation} />
       </div>
-      <p className="mt-6 mb-0 text-xs text-fg-soft">{t("photoCredit")}</p>
     </div>
   );
 }
@@ -84,7 +74,7 @@ function Expected({ orientation }: { orientation: Orientation | null }) {
   const services = orientation?.choices("PRIORITY_SERVICES") ?? [];
 
   return (
-    <section aria-labelledby="a-venir" className="p-6 sm:p-8">
+    <section aria-labelledby="a-venir" className="py-2 lg:py-8">
       <h2 id="a-venir" className="m-0 text-2xl">
         {services.length > 0 ? t("expectedTitle") : t("comingTitle")}
       </h2>
@@ -93,10 +83,10 @@ function Expected({ orientation }: { orientation: Orientation | null }) {
         <ol className="m-0 mt-6 list-none border-t border-line p-0">
           {services.map((service) => (
             <li key={service.code} className="flex items-center gap-4 border-b border-line py-3">
-              <Losange>
+              <IconTile>
                 <Icon name={iconFor(service.code)} className="size-[22px]" />
-              </Losange>
-              <span className="flex-1 font-display text-lg">{service.label}</span>
+              </IconTile>
+              <span className="flex-1 font-display text-lg font-normal">{service.label}</span>
               <span className="text-sm text-fg-soft">{soon("soon")}</span>
             </li>
           ))}

@@ -6,7 +6,7 @@ import { absoluteUrl, languageAlternates, SITE_URL } from "./site";
 /** Images de public/og, produites par scripts/generate-share-images.mjs. */
 export type ShareImage = "accueil" | "pitch";
 /** À incrémenter quand les images changent : WhatsApp garde longtemps celles d'une même adresse. */
-const SHARE_VERSION = 1;
+const SHARE_VERSION = 3;
 
 /**
  * FE-A05 — titre, description, URL canonique, versions linguistiques et aperçu de partage

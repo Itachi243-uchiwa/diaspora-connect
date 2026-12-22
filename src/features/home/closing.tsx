@@ -1,22 +1,17 @@
 import { getTranslations } from "next-intl/server";
-import { BrandMark } from "@/components/layout/brand-mark";
+import { DrcSash } from "@/components/brand/drc-flag";
 import { ButtonLink } from "@/components/ui/button";
 import { signupStartAttributes } from "@/features/analytics/track";
 
+/** L'arrivée : la page se termine dans le drapeau. */
 export async function Closing() {
   const t = await getTranslations("Home.closing");
   return (
-    <section className="container-page pb-16 lg:pb-32">
-      <div className="flex flex-col items-start gap-7 border-t border-line pt-12 lg:flex-row lg:items-end lg:justify-between lg:pt-20">
-        <div className="flex items-start gap-6">
-          <span className="hidden text-fg sm:block">
-            <BrandMark size={72} />
-          </span>
-          <h2 data-reveal="rise" className="m-0 max-w-[24ch] text-[clamp(1.8rem,3.2vw,2.8rem)] leading-[1.12]">
-            {t("title")}
-          </h2>
-        </div>
-        <div className="flex w-full flex-wrap gap-3 lg:w-auto">
+    <section className="relative isolate overflow-clip flat-sky">
+      <DrcSash className="absolute right-0 bottom-0 -z-10 w-[62vw] max-w-[300px] overflow-visible lg:h-full lg:w-auto lg:max-w-none" />
+      <div className="container-page pt-16 pb-[64vw] sm:pb-72 lg:py-36">
+        <h2 className="m-0 max-w-[17ch] text-[clamp(2.4rem,4.8vw,4.5rem)] leading-[1.02]">{t("title")}</h2>
+        <div className="mt-10 flex flex-wrap gap-3 lg:mt-14">
           <ButtonLink href="/inscription" className="max-sm:w-full" {...signupStartAttributes("closing")}>
             {t("cta")}
           </ButtonLink>

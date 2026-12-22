@@ -196,7 +196,7 @@ export function SignupForm() {
             <span
               className={cn(
                 "block h-1 rounded-full transition-colors duration-500",
-                step >= index ? "bg-gold" : "bg-line",
+                step >= index ? "bg-sun" : "bg-line",
               )}
             />
             <span className={cn("mt-2 block text-xs", step === index ? "text-fg" : "text-fg-soft")}>
@@ -284,7 +284,7 @@ export function SignupForm() {
           <div className="grid gap-2">
             <label htmlFor="signup-country" className="text-sm font-semibold text-fg">
               {t("fields.country")}
-              <span aria-hidden="true" className="ml-0.5 text-gold">
+              <span aria-hidden="true" className="ml-0.5 text-flame dark:text-accent">
                 *
               </span>
             </label>
@@ -298,7 +298,7 @@ export function SignupForm() {
               aria-invalid={errorFor("countryCode") ? true : undefined}
               aria-describedby={errorFor("countryCode") ? "signup-country-error" : undefined}
               className={cn(
-                "rounded-card border bg-raised px-4 py-3 text-base text-fg focus:border-gold focus:ring-2 focus:ring-gold/30 focus:outline-none",
+                "rounded-card border bg-raised px-4 py-3 text-base text-fg focus:border-action focus:ring-2 focus:ring-action/30 focus:outline-none",
                 errorFor("countryCode") ? "border-danger" : "border-line",
               )}
             >
@@ -347,7 +347,7 @@ export function SignupForm() {
                 data-invalid={errorFor("terms") ? "true" : undefined}
                 aria-invalid={errorFor("terms") ? true : undefined}
                 aria-describedby={errorFor("terms") ? "signup-terms-error" : undefined}
-                className="mt-1 size-4 shrink-0 accent-[var(--color-gold)]"
+                className="mt-1 size-4 shrink-0 accent-action"
               />
               <span>
                 {t.rich("termsLabel", {
@@ -362,7 +362,7 @@ export function SignupForm() {
                     </Link>
                   ),
                 })}
-                <span aria-hidden="true" className="ml-0.5 text-gold">
+                <span aria-hidden="true" className="ml-0.5 text-flame dark:text-accent">
                   *
                 </span>
               </span>
@@ -377,7 +377,7 @@ export function SignupForm() {
                 type="checkbox"
                 checked={values.communications}
                 onChange={(e) => set("communications", e.target.checked)}
-                className="mt-1 size-4 shrink-0 accent-[var(--color-gold)]"
+                className="mt-1 size-4 shrink-0 accent-action"
               />
               <span>{t("communicationsLabel")}</span>
             </label>

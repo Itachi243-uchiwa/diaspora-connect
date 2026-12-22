@@ -41,7 +41,7 @@ export function CardPreview({ card, className }: { card: Card; className?: strin
         id: card.dcjId,
         country: labels?.country ?? "",
       })}
-      className={cn("block h-auto w-full drop-shadow-[0_24px_40px_rgb(4_12_34/0.35)]", className)}
+      className={cn("block h-auto w-full", className)}
     />
   );
 }

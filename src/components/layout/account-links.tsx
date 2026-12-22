@@ -10,7 +10,7 @@ export function AccountLinks({ source, size }: { source: string; size?: "sm" | "
   const t = useTranslations("Nav");
   if (useSignedIn())
     return (
-      <ButtonLink href="/espace" variant="gold" size={size}>
+      <ButtonLink href="/espace" size={size}>
         {t("space")}
       </ButtonLink>
     );
@@ -19,7 +19,7 @@ export function AccountLinks({ source, size }: { source: string; size?: "sm" | "
       <ButtonLink href="/connexion" variant="quiet" size={size}>
         {t("login")}
       </ButtonLink>
-      <ButtonLink href="/inscription" variant="gold" size={size} {...signupStartAttributes(source)}>
+      <ButtonLink href="/inscription" size={size} {...signupStartAttributes(source)}>
         {t("register")}
       </ButtonLink>
     </>

@@ -26,7 +26,7 @@ export function Field({ label, hint, error, requiredLabel, id, className, requir
         {label}
         {required && requiredLabel ? <span className="sr-only"> ({requiredLabel})</span> : null}
         {required ? (
-          <span aria-hidden="true" className="ml-0.5 text-gold">
+          <span aria-hidden="true" className="ml-0.5 text-flame dark:text-accent">
             *
           </span>
         ) : null}
@@ -38,7 +38,7 @@ export function Field({ label, hint, error, requiredLabel, id, className, requir
         aria-describedby={describedBy}
         className={cn(
           "rounded-card border bg-raised px-4 py-3 text-base text-fg placeholder:text-fg-soft/60",
-          "transition focus:border-gold focus:ring-2 focus:ring-gold/30 focus:outline-none",
+          "transition focus:border-action focus:ring-2 focus:ring-action/30 focus:outline-none",
           error ? "border-danger" : "border-line",
           className,
         )}

@@ -7,13 +7,14 @@ import { MobileMenu } from "./mobile-menu";
 import { NavLinks } from "./nav-links";
 import { DrcBand } from "@/components/brand/drc-flag";
 
+/** Une pastille posée sur la page : la couleur de chaque rubrique monte derrière elle. */
 export async function Header() {
   const t = await getTranslations("Nav");
 
   return (
-    <header className="sticky top-0 z-40 border-b border-line bg-canvas/95 backdrop-blur-xl backdrop-saturate-150 lg:bg-canvas/75">
+    <header className="pointer-events-none sticky top-0 z-50 h-[var(--header)] text-fg">
       <DrcBand />
-      <div className="relative container-page flex h-16 items-center justify-between gap-3 sm:gap-6 lg:h-[72px]">
+      <div className="pointer-events-auto mx-auto mt-2.5 flex h-16 w-[calc(100%-1.25rem)] max-w-[1320px] items-center justify-between gap-3 rounded-full border border-line bg-canvas pr-3 pl-5 sm:gap-6 sm:pl-7">
         <Brand />
         <nav aria-label={t("label")} className="hidden xl:block">
           <NavLinks />

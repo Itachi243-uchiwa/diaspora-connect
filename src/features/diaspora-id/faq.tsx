@@ -10,7 +10,7 @@ export async function Faq() {
   return (
     <section aria-labelledby="faq" className="container-page py-24 lg:py-32">
       <div className="grid gap-12 lg:grid-cols-[1fr_1.6fr] lg:gap-24">
-        <h2 id="faq" data-reveal="rise" className="m-0 max-w-[14ch] text-[clamp(2rem,3.4vw,3.2rem)] leading-[1.08]">
+        <h2 id="faq" className="m-0 max-w-[14ch] text-[clamp(2rem,3.4vw,3.2rem)] leading-[1.08]">
           {t("title")}
         </h2>
         <div className="border-t border-line">

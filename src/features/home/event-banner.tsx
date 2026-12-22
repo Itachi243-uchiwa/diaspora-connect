@@ -28,10 +28,7 @@ export function EventBanner() {
         href={PITCH_PATH}
         className="group container-page flex min-h-11 items-center gap-3 py-2 text-sm text-fg no-underline"
       >
-        <span className="relative flex size-2 shrink-0">
-          <span className="absolute inset-0 animate-ping rounded-full bg-gold opacity-60 motion-reduce:hidden" />
-          <span className="relative size-2 rounded-full bg-gold" />
-        </span>
+        <span aria-hidden="true" className="size-2 shrink-0 bg-flame" />
         <span>{t("banner")}</span>
         <span className="ml-auto hidden shrink-0 text-accent underline-offset-4 group-hover:underline sm:inline">
           {t("bannerCta")}

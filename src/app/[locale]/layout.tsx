@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Fraunces, Montserrat, Plus_Jakarta_Sans } from "next/font/google";
+import { Figtree, Gloock, Montserrat } from "next/font/google";
 import { notFound } from "next/navigation";
 import { hasLocale, NextIntlClientProvider } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
@@ -8,8 +8,6 @@ import { Header } from "@/components/layout/header";
 import { OrganizationJsonLd } from "@/components/seo/organization-json-ld";
 import { Analytics } from "@/features/analytics/analytics";
 import { ThemeProvider } from "@/components/theme/theme-provider";
-import { RevealObserver } from "@/features/motion/reveal-observer";
-import { SmoothScroll } from "@/features/motion/smooth-scroll";
 import { InstallPrompt } from "@/features/pwa/install-prompt";
 import { ServiceWorkerRegistrar } from "@/features/pwa/service-worker-registrar";
 import { routing } from "@/i18n/routing";
@@ -25,20 +23,9 @@ const montserrat = Montserrat({
   display: "swap",
 });
 
-// Titres : un caractère à empattements, chaleureux et lisible dès la graisse normale.
-const fraunces = Fraunces({
-  subsets: ["latin"],
-  axes: ["opsz", "SOFT"],
-  variable: "--font-fraunces",
-  display: "swap",
-});
-
-const jakarta = Plus_Jakarta_Sans({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  variable: "--font-jakarta",
-  display: "swap",
-});
+// Gloock pour les titres, Figtree pour tout le reste.
+const gloock = Gloock({ subsets: ["latin"], weight: "400", variable: "--font-gloock", display: "swap" });
+const figtree = Figtree({ subsets: ["latin"], variable: "--font-figtree", display: "swap" });
 
 export const viewport: Viewport = { themeColor: BRAND.navy900 };
 
@@ -69,7 +56,7 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
   return (
     <html
       lang={locale}
-      className={`${montserrat.variable} ${fraunces.variable} ${jakarta.variable}`}
+      className={`${montserrat.variable} ${gloock.variable} ${figtree.variable}`}
       suppressHydrationWarning
     >
       <body className="flex min-h-dvh flex-col">
@@ -77,7 +64,7 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
           <NextIntlClientProvider>
             <a
               href="#contenu"
-              className="sr-only z-50 rounded-pill bg-gold px-4 py-2 font-semibold text-navy-950 focus:not-sr-only focus:fixed focus:top-4 focus:left-4"
+              className="sr-only z-50 rounded-pill bg-sun px-4 py-2 font-semibold text-navy-950 focus:not-sr-only focus:fixed focus:top-4 focus:left-4"
             >
               {t("skipToContent")}
             </a>
@@ -87,8 +74,6 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
             </main>
             <Footer />
             <InstallPrompt />
-            <SmoothScroll />
-            <RevealObserver />
             <Analytics />
           </NextIntlClientProvider>
         </ThemeProvider>

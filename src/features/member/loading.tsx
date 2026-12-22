@@ -17,10 +17,7 @@ export function Loading({ failed }: { failed: boolean }) {
     );
   return (
     <div role="status" className="flex items-center gap-4">
-      <span
-        aria-hidden="true"
-        className="size-5 animate-spin rounded-full border-2 border-gold border-t-transparent motion-reduce:animate-none"
-      />
+      <span aria-hidden="true" className="size-6 animate-spin rounded-full border-3 border-line border-t-action" />
       <span>{t("loading")}</span>
     </div>
   );

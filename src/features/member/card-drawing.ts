@@ -48,8 +48,8 @@ function fitText(
 /** @param rounded coins transparents (écran, PNG) ou pleins (PDF, qui ne connaît pas la transparence du JPEG) */
 export async function drawCard(canvas: HTMLCanvasElement, card: Card, labels: CardLabels, rounded = true) {
   const brand = family("--font-montserrat", "sans-serif");
-  const display = family("--font-fraunces", "serif");
-  const sans = family("--font-jakarta", "sans-serif");
+  const display = family("--font-gloock", "serif");
+  const sans = family("--font-figtree", "sans-serif");
   const [photo] = await Promise.all([
     card.photoRevision ? loadImage(photoUrl("large", card.photoRevision)) : null,
     // Sans cela, le premier dessin se ferait avec la police de repli. `allSettled` : la liste contient
@@ -72,10 +72,7 @@ export async function drawCard(canvas: HTMLCanvasElement, card: Card, labels: Ca
     context.roundRect(0, 0, CARD_WIDTH, CARD_HEIGHT, 64);
     context.clip();
   }
-  const night = context.createLinearGradient(0, 0, CARD_WIDTH, CARD_HEIGHT);
-  night.addColorStop(0, BRAND_NAVY);
-  night.addColorStop(1, "#040c22");
-  context.fillStyle = night;
+  context.fillStyle = BRAND_NAVY;
   context.fillRect(0, 0, CARD_WIDTH, CARD_HEIGHT);
 
   // Bande aux couleurs de la RDC, comme en tête du site.

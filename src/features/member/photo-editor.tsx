@@ -76,7 +76,7 @@ export function PhotoEditor({ profile, onChange }: { profile: Profile; onChange:
       onDrop={drop}
       className={cn(
         "flex flex-wrap items-center gap-6 rounded-card border border-dashed p-5 transition-colors",
-        over ? "border-gold bg-gold/10" : "border-line",
+        over ? "border-action bg-sun/20" : "border-line",
       )}
     >
       {profile.photoRevision ? (
@@ -86,12 +86,12 @@ export function PhotoEditor({ profile, onChange }: { profile: Profile; onChange:
           alt={t("alt")}
           width={112}
           height={112}
-          className="size-28 rounded-2xl object-cover"
+          className="size-28 rounded-card object-cover"
         />
       ) : (
         <span
           aria-hidden="true"
-          className="grid size-28 place-items-center rounded-2xl bg-navy-700 font-display text-3xl text-gold-soft"
+          className="grid size-28 place-items-center rounded-card bg-sky font-display text-3xl font-normal text-navy-900"
         >
           {[...profile.identity.firstName][0]}
           {[...profile.identity.lastName][0]}
@@ -226,7 +226,7 @@ function Cropper({ source, busy, onSave }: { source: ImageBitmap; busy: boolean;
         onPointerUp={() => (drag.current = null)}
         onPointerCancel={() => (drag.current = null)}
         onKeyDown={onKeyDown}
-        className="mx-auto block aspect-square w-full max-w-[320px] cursor-grab touch-none rounded-2xl focus:ring-2 focus:ring-gold focus:outline-none active:cursor-grabbing"
+        className="mx-auto block aspect-square w-full max-w-[320px] cursor-grab touch-none rounded-card focus:ring-2 focus:ring-action focus:outline-none active:cursor-grabbing"
       />
       <label className="grid gap-2 text-sm font-semibold">
         {t("zoom")}
@@ -237,7 +237,7 @@ function Cropper({ source, busy, onSave }: { source: ImageBitmap; busy: boolean;
           step={0.05}
           value={frame.zoom}
           onChange={(event) => setFrame((now) => ({ ...now, zoom: Number(event.target.value) }))}
-          className="accent-[var(--color-gold)]"
+          className="accent-action"
         />
       </label>
       <Button

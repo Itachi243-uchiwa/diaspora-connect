@@ -7,7 +7,7 @@ import { signupStore } from "@/features/signup/signup-store";
 import { apiPut } from "@/lib/api/client";
 import { cn } from "@/lib/cn";
 import { CountryPicker } from "./country-picker";
-import { Icon, iconFor, Losange } from "@/components/ui/icons";
+import { Icon, iconFor, IconTile } from "@/components/ui/icons";
 import { Loading } from "./loading";
 import { ProvinceMap } from "./province-map";
 import { buildTrip, RouteStrip, TravelPass } from "./trip";
@@ -70,7 +70,7 @@ export function Questionnaire() {
         <RouteStrip trip={trip} />
       </div>
       <div className="min-w-0 overflow-x-clip px-1 pb-2">{screen}</div>
-      <aside className="sticky top-28 hidden lg:block">
+      <aside className="sticky top-32 hidden lg:block">
         <TravelPass trip={trip} />
       </aside>
     </div>
@@ -203,7 +203,7 @@ function QuestionScreen({
         className="mt-3 h-1.5 overflow-hidden rounded-full bg-line"
       >
         <div
-          className="h-full rounded-full bg-gold transition-[width] duration-500 motion-reduce:transition-none"
+          className="h-full rounded-full bg-sun transition-[width] duration-500 motion-reduce:transition-none"
           style={{ width: `${((position - 1) / total) * 100}%` }}
         />
       </div>
@@ -246,19 +246,19 @@ function QuestionScreen({
                   onClick={() => choose(option.code)}
                   style={{ "--delay": `${index * 30}ms` } as CSSProperties}
                   className={cn(
-                    "group relative flex tile-in items-center gap-4 rounded-card border text-left transition-colors duration-300 max-sm:flex-col max-sm:justify-center max-sm:gap-2 max-sm:text-center",
+                    "group relative flex items-center gap-4 rounded-card border text-left transition-colors duration-300 max-sm:flex-col max-sm:justify-center max-sm:gap-2 max-sm:text-center",
                     dense ? "min-h-16 px-3 py-2 text-sm" : "min-h-20 px-4 py-3 text-base",
-                    active ? "border-gold bg-gold/15" : "border-line bg-raised hover:border-gold",
+                    active ? "border-action bg-sun/30" : "border-line bg-raised hover:border-action",
                     "disabled:opacity-50",
                   )}
                 >
-                  <Losange active={active}>
+                  <IconTile active={active}>
                     <Icon name={iconFor(option.code)} className="size-[22px]" />
-                  </Losange>
+                  </IconTile>
                   <span className="sm:flex-1">{option.label}</span>
                   {active ? (
                     <span
-                      className="grid size-7 shrink-0 place-items-center rounded-full bg-gold text-sm font-semibold text-navy-950 max-sm:absolute max-sm:top-2 max-sm:right-2 max-sm:size-6"
+                      className="grid size-7 shrink-0 place-items-center rounded-full bg-sun text-sm font-semibold text-navy-950 max-sm:absolute max-sm:top-2 max-sm:right-2 max-sm:size-6"
                       aria-label={ranking ? t("rank", { rank: rank + 1 }) : undefined}
                       aria-hidden={ranking ? undefined : true}
                     >
@@ -336,19 +336,21 @@ function Summary({
       {services.length > 0 ? (
         <>
           <p className="mt-4 mb-0 text-lg text-fg-soft">{t("servicesIntro")}</p>
-          <ol className="m-0 mt-6 grid list-none gap-3 p-0">
+          <ol className="m-0 mt-6 grid list-none grid-cols-[minmax(0,1fr)] gap-3 p-0">
             {services.map((service, index) => (
               <li
                 key={service.code}
                 style={{ "--delay": `${200 + index * 140}ms` } as CSSProperties}
-                className="flex tile-in items-center gap-4 rounded-card border border-line bg-raised px-5 py-4 text-lg"
+                className="flex items-center gap-4 rounded-card border border-line bg-raised px-4 py-4 sm:px-5 sm:text-lg"
               >
-                <span className="font-display text-2xl text-accent tabular-nums">{index + 1}</span>
-                <Losange active>
+                <span className="font-display text-2xl font-normal text-accent tabular-nums">{index + 1}</span>
+                <IconTile active>
                   <Icon name={iconFor(service.code)} className="size-[22px]" />
-                </Losange>
-                <span className="flex-1">{service.label}</span>
-                <span className="rounded-pill bg-gold/15 px-3 py-1 text-xs text-accent">{t("soon")}</span>
+                </IconTile>
+                <span className="min-w-0 flex-1">{service.label}</span>
+                <span className="rounded-pill bg-sun px-3 py-1 text-center text-xs text-navy-900 max-sm:max-w-24">
+                  {t("soon")}
+                </span>
               </li>
             ))}
           </ol>

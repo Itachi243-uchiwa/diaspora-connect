@@ -1,5 +1,5 @@
 /**
- * Grandes villes de la diaspora congolaise : origine des fils d'or du globe, et choix proposés
+ * Grandes villes de la diaspora congolaise : choix proposés
  * dans la phrase du hero. Le code pays pré-remplit le pays de résidence à l'inscription.
  */
 export const DIASPORA_CITIES = [

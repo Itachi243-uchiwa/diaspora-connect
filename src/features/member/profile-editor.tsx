@@ -7,16 +7,16 @@ import { Field } from "@/components/ui/field";
 import { countryOptions } from "@/features/signup/countries";
 import { apiPatch } from "@/lib/api/client";
 import { cn } from "@/lib/cn";
-import { Icon, iconFor, Losange, type IconName } from "@/components/ui/icons";
+import { Icon, iconFor, IconTile, type IconName } from "@/components/ui/icons";
 import { Loading } from "./loading";
 import { PhotoEditor } from "./photo-editor";
 import { photoUrl, type Profile, type ProfileItem } from "./types";
 import { goToLogin, useMemberData } from "./use-member-data";
 import { useOrientation } from "./use-orientation";
-import { Weave } from "./weave";
+import { ProfileTiles } from "./profile-tiles";
 
 const CONTROL =
-  "rounded-card border border-line bg-raised px-4 py-3 text-base text-fg focus:border-gold focus:ring-2 focus:ring-gold/30 focus:outline-none";
+  "rounded-card border border-line bg-raised px-4 py-3 text-base text-fg focus:border-action focus:ring-2 focus:ring-action/30 focus:outline-none";
 
 /**
  * FE-F02 — le profil, section par section. Chacune s'enregistre seule ; en cas d'échec, la saisie
@@ -47,7 +47,7 @@ export function ProfileEditor() {
       </div>
 
       <div className="mt-10 grid grid-cols-[minmax(0,1fr)] items-start gap-8 lg:grid-cols-[minmax(0,1fr)_340px] lg:gap-12">
-        <aside className="lg:sticky lg:top-28 lg:order-last">
+        <aside className="lg:sticky lg:top-32 lg:order-last">
           <Portrait
             profile={profile}
             country={countries.find(({ code }) => code === identity.countryCode)?.name}
@@ -167,7 +167,7 @@ export function ProfileEditor() {
                     {languages.items.map((language) => (
                       <label
                         key={language.code}
-                        className="group flex h-11 cursor-pointer items-center gap-2 rounded-pill border border-line px-4 text-sm transition-colors duration-300 hover:border-gold has-checked:border-gold has-checked:bg-gold has-checked:text-navy-950 has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-gold"
+                        className="group flex h-11 cursor-pointer items-center gap-2 rounded-pill border border-line px-4 text-sm transition-colors duration-300 hover:border-action has-checked:border-action has-checked:bg-sun has-checked:text-navy-950 has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-gold"
                       >
                         <input
                           type="checkbox"
@@ -221,8 +221,7 @@ function Portrait({
     .map(({ label }) => label)
     .join(", ");
   return (
-    <div className="dark relative overflow-hidden rounded-[30px] bg-navy-900 p-7 text-white">
-      <div aria-hidden="true" className="absolute inset-0 bg-kuba opacity-[0.09]" />
+    <div className="relative rounded-[28px] bg-sunken p-7">
       <div className="relative">
         <div className="flex items-center gap-5 lg:block">
           {photoRevision ? (
@@ -231,42 +230,42 @@ function Portrait({
               key={photoRevision}
               src={photoUrl("medium", photoRevision)}
               alt=""
-              className="size-24 tile-in rounded-[28px] object-cover lg:size-36"
+              className="size-24 rounded-card object-cover lg:size-36"
             />
           ) : (
             <span
               aria-hidden="true"
-              className="grid size-24 shrink-0 place-items-center rounded-[28px] bg-navy-700 font-display text-4xl text-gold-soft lg:size-36 lg:text-5xl"
+              className="grid size-24 shrink-0 place-items-center rounded-card bg-sky font-display text-4xl font-normal text-navy-900 lg:size-36 lg:text-5xl"
             >
               {[...identity.firstName][0]}
               {[...identity.lastName][0]}
             </span>
           )}
           <div className="min-w-0 lg:mt-6">
-            <p className="m-0 font-display text-2xl leading-tight break-words">
+            <p className="m-0 font-display text-2xl leading-tight font-normal break-words">
               {identity.firstName} {identity.lastName}
             </p>
             {presentation.headline ? (
-              <p className="mt-1 mb-0 text-sm break-words text-navy-200">{presentation.headline}</p>
+              <p className="mt-1 mb-0 text-sm break-words text-fg-soft">{presentation.headline}</p>
             ) : null}
           </div>
         </div>
         <ul className="m-0 mt-6 grid list-none gap-3 p-0 text-sm">
           {place ? (
             <li className="flex items-start gap-3">
-              <Icon name="pin" className="size-5 text-gold-soft" />
+              <Icon name="pin" className="size-5 text-accent" />
               {place}
             </li>
           ) : null}
           {spoken ? (
             <li className="flex items-start gap-3">
-              <Icon name="chat" className="size-5 text-gold-soft" />
+              <Icon name="chat" className="size-5 text-accent" />
               {spoken}
             </li>
           ) : null}
         </ul>
         <div className="mt-7">
-          <Weave items={completeness.items} />
+          <ProfileTiles items={completeness.items} />
         </div>
       </div>
     </div>
@@ -286,7 +285,7 @@ function Goals({ profile }: { profile: Profile }) {
   return (
     <ul className="m-0 flex list-none flex-wrap gap-3 p-0">
       {chosen.map(({ question, code, label }) => (
-        <li key={question + code} className="flex items-center gap-2 rounded-pill bg-gold/15 py-2 pr-4 pl-3 text-sm">
+        <li key={question + code} className="flex items-center gap-2 rounded-pill bg-sun/30 py-2 pr-4 pl-3 text-sm">
           <Icon name={question === "TARGET_PROVINCE" ? "pin" : iconFor(code)} className="size-[18px] text-accent" />
           {label}
         </li>
@@ -311,13 +310,13 @@ function Panel({
   return (
     <section
       aria-labelledby={id}
-      className="grid grid-cols-[minmax(0,1fr)] gap-6 rounded-[22px] border border-line bg-raised p-6 sm:p-8"
+      className="grid grid-cols-[minmax(0,1fr)] gap-6 rounded-card border border-line bg-raised p-6 sm:p-8"
     >
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-3">
-          <Losange active={missing.length === 0}>
+          <IconTile active={missing.length === 0}>
             <Icon name={icon} className="size-[22px]" />
-          </Losange>
+          </IconTile>
           <h2 id={id} className="m-0 text-2xl">
             {title}
           </h2>
@@ -397,7 +396,7 @@ function Section({
               state === "saved" ? "text-success dark:text-fg" : "text-danger",
             )}
           >
-            {state === "saved" ? <Icon name="check" className="size-5 tile-in" /> : null}
+            {state === "saved" ? <Icon name="check" className="size-5" /> : null}
             {state === "saved" || state === "invalid" || state === "failed" ? t(`state.${state}`) : ""}
           </p>
         </div>
